@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="t2-title t2-desc">
+  <title id="t2-title">Derechos y Deberes Fundamentales en España</title>
+  <desc id="t2-desc">Esquema educativo original del Título I de la Constitución Española: igualdad ante la ley, mayoría de edad, derechos esenciales y deberes ciudadanos.</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FBFE"/>
+      <stop offset="100%" stop-color="#EBF3FA"/>
+    </linearGradient>
+    <filter id="sh2" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="460" rx="24" fill="url(#bg2)"/>
+  <rect x="16" y="16" width="768" height="428" rx="18" fill="none" stroke="#CFE0F0" stroke-width="1.5"/>
+
+  <text x="400" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1E293B">Derechos y Deberes Fundamentales</text>
+  <text x="400" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#64748B">Título I de la Constitución Española · Garantías del ciudadano</text>
+
+  <!-- Center Pillar -->
+  <g filter="url(#sh2)">
+    <rect x="290" y="100" width="220" height="62" rx="31" fill="#2B5B84"/>
+    <text x="400" y="127" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">ARTÍCULO 14</text>
+    <text x="400" y="147" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#DBEAFE">Igualdad ante la ley sin discriminación</text>
+  </g>
+
+  <!-- 4 Cards Grid -->
+  <g filter="url(#sh2)">
+    <rect x="48" y="188" width="336" height="104" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <circle cx="88" cy="240" r="24" fill="#E6F0F8"/>
+    <text x="88" y="247" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#2B5B84">18</text>
+    <text x="128" y="222" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#1E293B">Mayoría de edad y voto</text>
+    <text x="128" y="244" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Se alcanza a los 18 años (Art. 12).</text>
+    <text x="128" y="264" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Sufragio universal, libre y secreto.</text>
+  </g>
+
+  <g filter="url(#sh2)">
+    <rect x="416" y="188" width="336" height="104" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <circle cx="456" cy="240" r="24" fill="#E5F5EE"/>
+    <path d="M446 240 L453 247 L468 232" stroke="#2D8A68" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="496" y="222" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#1E293B">Libertades protegidas</text>
+    <text x="496" y="244" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Libertad de expresión, ideología, religión,</text>
+    <text x="496" y="264" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">reunión pacífica e inviolabilidad del domicilio.</text>
+  </g>
+
+  <g filter="url(#sh2)">
+    <rect x="48" y="308" width="336" height="104" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <circle cx="88" cy="360" r="24" fill="#FDECE6"/>
+    <text x="88" y="366" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#D95D39">72h</text>
+    <text x="128" y="342" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#1E293B">Garantías judiciales</text>
+    <text x="128" y="364" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Detención preventiva máxima de 72 horas.</text>
+    <text x="128" y="384" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Defensor del Pueblo y recurso de amparo.</text>
+  </g>
+
+  <g filter="url(#sh2)">
+    <rect x="416" y="308" width="336" height="104" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <circle cx="456" cy="360" r="24" fill="#FCF4E2"/>
+    <text x="456" y="366" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#C98A1A">€</text>
+    <text x="496" y="342" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#1E293B">Deberes ciudadanos</text>
+    <text x="496" y="364" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Contribuir al sostenimiento público (impuestos)</text>
+    <text x="496" y="384" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">y respetar las leyes y el medio ambiente.</text>
+  </g>
+
+  <text x="400" y="434" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">CCSE Studio · Recurso gráfico educativo original (Tarea 2)</text>
+</svg>

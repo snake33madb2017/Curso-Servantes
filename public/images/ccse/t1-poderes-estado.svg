@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="t1-title t1-desc">
+  <title id="t1-title">Separación de poderes en España</title>
+  <desc id="t1-desc">Diagrama educativo original sobre la Monarquía Parlamentaria y los tres poderes del Estado según la Constitución Española de 1978.</desc>
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F7EFE6"/>
+    </linearGradient>
+    <filter id="sh1" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="460" rx="24" fill="url(#bg1)"/>
+  <rect x="16" y="16" width="768" height="428" rx="18" fill="none" stroke="#E8DCCE" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="400" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#1E293B">Organización de los Poderes del Estado</text>
+  <text x="400" y="78" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#64748B">Constitución Española de 1978 · Monarquía Parlamentaria (Art. 1.3)</text>
+
+  <!-- Crown Box -->
+  <g filter="url(#sh1)">
+    <rect x="240" y="98" width="320" height="72" rx="14" fill="#FFFFFF" stroke="#D99B26" stroke-width="2.5"/>
+    <circle cx="282" cy="134" r="20" fill="#FEF5E4"/>
+    <path d="M270 142 L274 126 L282 134 L290 126 L294 142 Z" fill="#D99B26"/>
+    <text x="314" y="128" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#1E293B">Jefatura del Estado: El Rey</text>
+    <text x="314" y="150" font-family="system-ui, sans-serif" font-size="12.5" fill="#475569">Símbolo de unidad · Arbitra y modera</text>
+  </g>
+
+  <!-- Connectors -->
+  <path d="M400 170 L400 198 M145 198 L655 198 M145 198 L145 220 M400 198 L400 220 M655 198 L655 220" stroke="#CBD5E1" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Poder Legislativo -->
+  <g filter="url(#sh1)">
+    <rect x="42" y="220" width="214" height="190" rx="16" fill="#FFFFFF" stroke="#D95D39" stroke-width="2"/>
+    <rect x="42" y="220" width="214" height="44" rx="16" fill="#D95D39"/>
+    <rect x="42" y="246" width="214" height="18" fill="#D95D39"/>
+    <text x="149" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">PODER LEGISLATIVO</text>
+    <text x="149" y="290" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1E293B">Cortes Generales</text>
+    <rect x="62" y="304" width="174" height="28" rx="8" fill="#FDECE6"/>
+    <text x="149" y="322" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#B54424">Congreso (350) + Senado</text>
+    <text x="149" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Elabora y aprueba leyes</text>
+    <text x="149" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Aprueba Presupuestos</text>
+    <text x="149" y="394" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Controla al Gobierno</text>
+  </g>
+
+  <!-- Poder Ejecutivo -->
+  <g filter="url(#sh1)">
+    <rect x="293" y="220" width="214" height="190" rx="16" fill="#FFFFFF" stroke="#2B5B84" stroke-width="2"/>
+    <rect x="293" y="220" width="214" height="44" rx="16" fill="#2B5B84"/>
+    <rect x="293" y="246" width="214" height="18" fill="#2B5B84"/>
+    <text x="400" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">PODER EJECUTIVO</text>
+    <text x="400" y="290" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1E293B">El Gobierno</text>
+    <rect x="313" y="304" width="174" height="28" rx="8" fill="#E6F0F8"/>
+    <text x="400" y="322" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1F4566">Presidente y Ministros</text>
+    <text x="400" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Dirige política interior</text>
+    <text x="400" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Política exterior y defensa</text>
+    <text x="400" y="394" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Aplica las leyes</text>
+  </g>
+
+  <!-- Poder Judicial -->
+  <g filter="url(#sh1)">
+    <rect x="544" y="220" width="214" height="190" rx="16" fill="#FFFFFF" stroke="#2D8A68" stroke-width="2"/>
+    <rect x="544" y="220" width="214" height="44" rx="16" fill="#2D8A68"/>
+    <rect x="544" y="246" width="214" height="18" fill="#2D8A68"/>
+    <text x="651" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">PODER JUDICIAL</text>
+    <text x="651" y="290" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1E293B">Jueces y Tribunales</text>
+    <rect x="564" y="304" width="174" height="28" rx="8" fill="#E5F5EE"/>
+    <text x="651" y="322" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1F664B">Independientes · CGPJ</text>
+    <text x="651" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Juzga y ejecuta sentencias</text>
+    <text x="651" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Tribunal Supremo (cúspide)</text>
+    <text x="651" y="394" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Justicia emana del pueblo</text>
+  </g>
+
+  <text x="400" y="434" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">CCSE Studio · Recurso gráfico educativo original (Tarea 1)</text>
+</svg>

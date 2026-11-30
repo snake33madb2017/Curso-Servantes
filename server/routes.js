@@ -1,0 +1,862 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const express = require('express');
+const {
+  hydrateQuestion,
+  getLocalDateString,
+  getYesterdayDateString,
+  computeEffectiveStreak
+} = require('./db');
+const { TAREAS, DAILY_GOALS, SIMULACRO_CONFIG, XP_RULES } = require('./constants');
+const { ensureVapidKeys, sendNotificationToProfile } = require('./push');
+
+const IMAGES_DIR = path.join(__dirname, '..', 'public', 'images', 'ccse');
+const SUPPORTED_IMG_EXTS = new Set(['.svg', '.webp', '.png', '.jpg', '.jpeg']);
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function addDaysIso(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString();
+}
+
+function getProfileSummary(db, profileRow) {
+  if (!profileRow) return null;
+  const today = getLocalDateString();
+  const todayActivity = db
+    .prepare('SELECT questions_answered, correct_answers, xp_earned, goal_completed FROM daily_activity WHERE profile_id = ? AND activity_date = ?')
+    .get(profileRow.id, today);
+
+  const reviewCountRow = db
+    .prepare(`
+      SELECT COUNT(*) as c FROM user_question_progress
+      WHERE profile_id = ? AND (is_failed = 1 OR (next_review_at IS NOT NULL AND next_review_at <= datetime('now')))
+    `)
+    .get(profileRow.id);
+
+  const subCountRow = db
+    .prepare('SELECT COUNT(*) as c FROM push_subscriptions WHERE profile_id = ?')
+    .get(profileRow.id);
+
+  const answeredToday = todayActivity ? todayActivity.questions_answered : 0;
+  const goalQuestions = profileRow.daily_goal_questions || 10;
+
+  return {
+    id: profileRow.id,
+    name: profileRow.name,
+    avatar: profileRow.avatar,
+    color: profileRow.color,
+    daily_goal_questions: goalQuestions,
+    xp: profileRow.xp,
+    streak_current: computeEffectiveStreak(profileRow),
+    streak_best: profileRow.streak_best,
+    last_goal_completed_date: profileRow.last_goal_completed_date,
+    notification_enabled: Boolean(profileRow.notification_enabled),
+    notification_time: profileRow.notification_time || '17:30',
+    push_subscribed: (subCountRow ? subCountRow.c : 0) > 0,
+    today: {
+      date: today,
+      questions_answered: answeredToday,
+      correct_answers: todayActivity ? todayActivity.correct_answers : 0,
+      xp_earned: todayActivity ? todayActivity.xp_earned : 0,
+      goal_completed: Boolean(todayActivity && todayActivity.goal_completed === 1),
+      progress_pct: Math.min(100, Math.round((answeredToday / goalQuestions) * 100))
+    },
+    review_due_count: reviewCountRow ? reviewCountRow.c : 0
+  };
+}
+
+function recordAnswerInDb(db, profileId, { questionId, selectedIndex, isCorrect, answeredAt }) {
+  const profile = db.prepare('SELECT * FROM profiles WHERE id = ?').get(profileId);
+  if (!profile) {
+    throw new Error('Perfil no encontrado');
+  }
+
+  const question = db.prepare('SELECT id, respuesta_correcta FROM questions WHERE id = ?').get(questionId);
+  if (!question) {
+    throw new Error('Pregunta no encontrada');
+  }
+
+  const correct =
+    typeof isCorrect === 'boolean'
+      ? isCorrect
+      : Number(selectedIndex) === Number(question.respuesta_correcta);
+
+  const nowDate = answeredAt ? new Date(answeredAt) : new Date();
+  const today = getLocalDateString(nowDate);
+  const yesterday = getYesterdayDateString(nowDate);
+
+  const existing = db
+    .prepare('SELECT * FROM user_question_progress WHERE profile_id = ? AND question_id = ?')
+    .get(profileId, questionId);
+
+  let attempts = 1;
+  let correctCount = correct ? 1 : 0;
+  let wrongCount = correct ? 0 : 1;
+  let consecutiveCorrect = correct ? 1 : 0;
+  let easeFactor = 2.5;
+  let intervalDays = 1;
+  let isFailed = correct ? 0 : 1;
+
+  if (existing) {
+    attempts = existing.attempts + 1;
+    correctCount = existing.correct_count + (correct ? 1 : 0);
+    wrongCount = existing.wrong_count + (correct ? 0 : 1);
+
+    if (correct) {
+      consecutiveCorrect = existing.consecutive_correct + 1;
+      easeFactor = Math.min(3.0, Number((existing.ease_factor + 0.1).toFixed(2)));
+      if (consecutiveCorrect === 1) intervalDays = 1;
+      else if (consecutiveCorrect === 2) intervalDays = 3;
+      else intervalDays = Math.min(30, Math.round((existing.interval_days || 3) * easeFactor));
+
+      // Gradúa un fallo después de 2 aciertos seguidos (o 1 si nunca estuvo fallada)
+      isFailed = existing.is_failed === 1 && consecutiveCorrect < 2 ? 1 : 0;
+    } else {
+      consecutiveCorrect = 0;
+      easeFactor = Math.max(1.3, Number((existing.ease_factor - 0.25).toFixed(2)));
+      intervalDays = 0;
+      isFailed = 1;
+    }
+  }
+
+  const nextReviewAt = correct ? addDaysIso(intervalDays) : new Date().toISOString();
+
+  db.prepare(`
+    INSERT INTO user_question_progress (
+      profile_id, question_id, attempts, correct_count, wrong_count,
+      consecutive_correct, ease_factor, interval_days, next_review_at, last_answered_at, is_failed
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), ?)
+    ON CONFLICT(profile_id, question_id) DO UPDATE SET
+      attempts = excluded.attempts,
+      correct_count = excluded.correct_count,
+      wrong_count = excluded.wrong_count,
+      consecutive_correct = excluded.consecutive_correct,
+      ease_factor = excluded.ease_factor,
+      interval_days = excluded.interval_days,
+      next_review_at = excluded.next_review_at,
+      last_answered_at = datetime('now'),
+      is_failed = excluded.is_failed
+  `).run(
+    profileId,
+    questionId,
+    attempts,
+    correctCount,
+    wrongCount,
+    consecutiveCorrect,
+    easeFactor,
+    intervalDays,
+    nextReviewAt,
+    isFailed
+  );
+
+  // Actualizar actividad diaria y racha
+  let xpAwarded = correct ? XP_RULES.correctAnswer : XP_RULES.wrongAnswer;
+
+  const prevDaily = db
+    .prepare('SELECT * FROM daily_activity WHERE profile_id = ? AND activity_date = ?')
+    .get(profileId, today);
+
+  const newQuestionsAnswered = (prevDaily ? prevDaily.questions_answered : 0) + 1;
+  const newCorrectAnswers = (prevDaily ? prevDaily.correct_answers : 0) + (correct ? 1 : 0);
+  const wasGoalCompleted = Boolean(prevDaily && prevDaily.goal_completed === 1);
+  const isGoalCompletedNow = wasGoalCompleted || newQuestionsAnswered >= (profile.daily_goal_questions || 10);
+  const goalJustCompleted = !wasGoalCompleted && isGoalCompletedNow;
+
+  let newStreak = computeEffectiveStreak(profile);
+  let newBestStreak = profile.streak_best || 0;
+  let lastGoalDate = profile.last_goal_completed_date;
+
+  if (goalJustCompleted) {
+    xpAwarded += XP_RULES.dailyGoalBonus;
+    if (profile.last_goal_completed_date === yesterday) {
+      newStreak = (profile.streak_current || 0) + 1;
+    } else if (profile.last_goal_completed_date === today) {
+      newStreak = profile.streak_current || 1;
+    } else {
+      newStreak = 1;
+    }
+    newBestStreak = Math.max(newBestStreak, newStreak);
+    lastGoalDate = today;
+  }
+
+  const newDailyXp = (prevDaily ? prevDaily.xp_earned : 0) + xpAwarded;
+
+  db.prepare(`
+    INSERT INTO daily_activity (profile_id, activity_date, questions_answered, correct_answers, xp_earned, goal_completed)
+    VALUES (?, ?, ?, ?, ?, ?)
+    ON CONFLICT(profile_id, activity_date) DO UPDATE SET
+      questions_answered = excluded.questions_answered,
+      correct_answers = excluded.correct_answers,
+      xp_earned = excluded.xp_earned,
+      goal_completed = excluded.goal_completed
+  `).run(profileId, today, newQuestionsAnswered, newCorrectAnswers, newDailyXp, isGoalCompletedNow ? 1 : 0);
+
+  db.prepare(`
+    UPDATE profiles
+    SET xp = xp + ?,
+        streak_current = ?,
+        streak_best = ?,
+        last_goal_completed_date = ?
+    WHERE id = ?
+  `).run(xpAwarded, newStreak, newBestStreak, lastGoalDate, profileId);
+
+  const updatedProfile = db.prepare('SELECT * FROM profiles WHERE id = ?').get(profileId);
+
+  return {
+    correct,
+    xpAwarded,
+    goalJustCompleted,
+    profile: getProfileSummary(db, updatedProfile)
+  };
+}
+
+function createApiRouter(db) {
+  const router = express.Router();
+
+  // Healthcheck
+  router.get('/health', (_req, res) => {
+    const questionCount = db.prepare('SELECT COUNT(*) as c FROM questions').get().c;
+    const profileCount = db.prepare('SELECT COUNT(*) as c FROM profiles').get().c;
+    res.json({
+      status: 'ok',
+      app: 'CCSE Studio',
+      questions: questionCount,
+      profiles: profileCount,
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  // App config + metadata + VAPID public key
+  router.get('/config', (_req, res) => {
+    const vapid = ensureVapidKeys();
+    const totalQuestions = db.prepare('SELECT COUNT(*) as c FROM questions').get().c;
+    res.json({
+      tareas: TAREAS,
+      dailyGoals: DAILY_GOALS,
+      simulacro: SIMULACRO_CONFIG,
+      xpRules: XP_RULES,
+      totalQuestions,
+      vapidPublicKey: vapid.publicKey
+    });
+  });
+
+  // Dynamic list of local educational visual assets for Service Worker offline precache
+  router.get('/assets/images', (_req, res) => {
+    try {
+      if (!fs.existsSync(IMAGES_DIR)) {
+        return res.json({ images: [] });
+      }
+      const files = fs
+        .readdirSync(IMAGES_DIR)
+        .filter((f) => SUPPORTED_IMG_EXTS.has(path.extname(f).toLowerCase()))
+        .sort()
+        .map((f) => `/images/ccse/${f}`);
+      res.json({ images: files });
+    } catch (err) {
+      res.status(500).json({ error: 'No se pudieron listar los recursos visuales', detail: err.message });
+    }
+  });
+
+  // All questions (used by UI and offline IndexedDB sync)
+  router.get('/questions', (req, res) => {
+    const tarea = req.query.tarea ? Number(req.query.tarea) : null;
+    let rows;
+    if (tarea && tarea >= 1 && tarea <= 5) {
+      rows = db.prepare('SELECT * FROM questions WHERE tarea = ? ORDER BY id ASC').all(tarea);
+    } else {
+      rows = db.prepare('SELECT * FROM questions ORDER BY tarea ASC, id ASC').all();
+    }
+    res.json({
+      total: rows.length,
+      questions: rows.map(hydrateQuestion)
+    });
+  });
+
+  // Smart question selector for Quick / Tarea / Review / Simulacro
+  router.get('/questions/session', (req, res) => {
+    const mode = String(req.query.mode || 'quick');
+    const profileId = Number(req.query.profileId || 1);
+    const tarea = req.query.tarea ? Number(req.query.tarea) : null;
+    const requestedCount = Math.min(50, Math.max(1, Number(req.query.count || 10)));
+
+    const allRows = db.prepare('SELECT * FROM questions ORDER BY id ASC').all();
+    if (allRows.length === 0) {
+      return res.status(404).json({ error: 'No hay preguntas cargadas en la base de datos.' });
+    }
+
+    const progressRows = db
+      .prepare('SELECT * FROM user_question_progress WHERE profile_id = ?')
+      .all(profileId);
+    const progressMap = new Map(progressRows.map((p) => [p.question_id, p]));
+    const nowIso = new Date().toISOString();
+
+    let selected = [];
+
+    if (mode === 'simulacro') {
+      const byTarea = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+      allRows.forEach((r) => byTarea[r.tarea]?.push(r));
+
+      const chosenIds = new Set();
+      // Intentar respetar los pesos oficiales del Instituto Cervantes (10/3/2/3/7)
+      for (const t of TAREAS) {
+        const pool = shuffle(byTarea[t.id] || []);
+        const take = pool.slice(0, t.pesoSimulacro);
+        take.forEach((q) => {
+          selected.push(q);
+          chosenIds.add(q.id);
+        });
+      }
+
+      // Si el banco aún es de muestra (ej. 25 preguntas = 5 por tarea), completar hasta 25 sin repetir
+      if (selected.length < SIMULACRO_CONFIG.totalQuestions) {
+        const remainingPool = shuffle(allRows.filter((r) => !chosenIds.has(r.id)));
+        const needed = SIMULACRO_CONFIG.totalQuestions - selected.length;
+        selected.push(...remainingPool.slice(0, needed));
+      }
+
+      selected = shuffle(selected).slice(0, SIMULACRO_CONFIG.totalQuestions);
+    } else if (mode === 'review') {
+      const failed = [];
+      const due = [];
+
+      for (const row of allRows) {
+        const p = progressMap.get(row.id);
+        if (!p) continue;
+        if (p.is_failed === 1) failed.push(row);
+        else if (p.next_review_at && p.next_review_at <= nowIso) due.push(row);
+      }
+
+      selected = [...shuffle(failed), ...shuffle(due)].slice(0, requestedCount);
+    } else if (mode === 'tarea' && tarea >= 1 && tarea <= 5) {
+      const tareaRows = allRows.filter((r) => r.tarea === tarea);
+      const failed = [];
+      const unseen = [];
+      const seen = [];
+
+      for (const row of tareaRows) {
+        const p = progressMap.get(row.id);
+        if (!p) unseen.push(row);
+        else if (p.is_failed === 1) failed.push(row);
+        else seen.push(row);
+      }
+
+      selected = [...shuffle(failed), ...shuffle(unseen), ...shuffle(seen)].slice(0, requestedCount);
+    } else {
+      // Modo "quick" (Lección de 3 minutos): mezcla inteligente de fallos/repaso + nuevas + refuerzo
+      const failedOrDue = [];
+      const unseen = [];
+      const practiced = [];
+
+      for (const row of allRows) {
+        const p = progressMap.get(row.id);
+        if (!p) {
+          unseen.push(row);
+        } else if (p.is_failed === 1 || (p.next_review_at && p.next_review_at <= nowIso)) {
+          failedOrDue.push(row);
+        } else {
+          practiced.push(row);
+        }
+      }
+
+      const targetReview = Math.min(failedOrDue.length, Math.ceil(requestedCount * 0.4));
+      const targetNew = Math.min(unseen.length, Math.ceil(requestedCount * 0.45));
+
+      const chosen = [
+        ...shuffle(failedOrDue).slice(0, targetReview),
+        ...shuffle(unseen).slice(0, targetNew)
+      ];
+      const chosenIds = new Set(chosen.map((q) => q.id));
+
+      if (chosen.length < requestedCount) {
+        const rest = shuffle(
+          [...failedOrDue, ...unseen, ...practiced].filter((q) => !chosenIds.has(q.id))
+        );
+        chosen.push(...rest.slice(0, requestedCount - chosen.length));
+      }
+
+      selected = shuffle(chosen).slice(0, requestedCount);
+    }
+
+    res.json({
+      mode,
+      tarea,
+      count: selected.length,
+      questions: selected.map((row) => {
+        const p = progressMap.get(row.id);
+        return {
+          ...hydrateQuestion(row),
+          isReviewItem: Boolean(p && p.is_failed === 1)
+        };
+      })
+    });
+  });
+
+  // ================= PROFILES =================
+  router.get('/profiles', (_req, res) => {
+    const rows = db.prepare('SELECT * FROM profiles ORDER BY id ASC').all();
+    res.json({ profiles: rows.map((r) => getProfileSummary(db, r)) });
+  });
+
+  router.post('/profiles', (req, res) => {
+    const name = String(req.body.name || '').trim();
+    const avatar = String(req.body.avatar || '🌟').trim().slice(0, 8);
+    const color = String(req.body.color || '#D95D39').trim();
+    const dailyGoal = Number(req.body.daily_goal_questions || 10);
+    const notificationTime = String(req.body.notification_time || '17:30').trim();
+
+    if (name.length < 1 || name.length > 32) {
+      return res.status(400).json({ error: 'El nombre debe tener entre 1 y 32 caracteres.' });
+    }
+
+    const result = db
+      .prepare(`
+        INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time)
+        VALUES (?, ?, ?, ?, ?)
+      `)
+      .run(name, avatar, color, [10, 20, 30].includes(dailyGoal) ? dailyGoal : 10, notificationTime);
+
+    const created = db.prepare('SELECT * FROM profiles WHERE id = ?').get(result.lastInsertRowid);
+    res.status(201).json({ profile: getProfileSummary(db, created) });
+  });
+
+  router.put('/profiles/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const existing = db.prepare('SELECT * FROM profiles WHERE id = ?').get(id);
+    if (!existing) return res.status(404).json({ error: 'Perfil no encontrado.' });
+
+    const name = req.body.name !== undefined ? String(req.body.name).trim() : existing.name;
+    const avatar = req.body.avatar !== undefined ? String(req.body.avatar).trim().slice(0, 8) : existing.avatar;
+    const color = req.body.color !== undefined ? String(req.body.color).trim() : existing.color;
+    const dailyGoal =
+      req.body.daily_goal_questions !== undefined
+        ? Math.max(5, Math.min(100, Number(req.body.daily_goal_questions)))
+        : existing.daily_goal_questions;
+    const notificationEnabled =
+      req.body.notification_enabled !== undefined
+        ? req.body.notification_enabled ? 1 : 0
+        : existing.notification_enabled;
+    const notificationTime =
+      req.body.notification_time !== undefined
+        ? String(req.body.notification_time).trim()
+        : existing.notification_time;
+
+    if (name.length < 1 || name.length > 32) {
+      return res.status(400).json({ error: 'El nombre debe tener entre 1 y 32 caracteres.' });
+    }
+
+    db.prepare(`
+      UPDATE profiles
+      SET name = ?, avatar = ?, color = ?, daily_goal_questions = ?, notification_enabled = ?, notification_time = ?
+      WHERE id = ?
+    `).run(name, avatar, color, dailyGoal, notificationEnabled, notificationTime, id);
+
+    const updated = db.prepare('SELECT * FROM profiles WHERE id = ?').get(id);
+    res.json({ profile: getProfileSummary(db, updated) });
+  });
+
+  router.delete('/profiles/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const count = db.prepare('SELECT COUNT(*) as c FROM profiles').get().c;
+    if (count <= 1) {
+      return res.status(400).json({ error: 'Debe quedar al menos un perfil activo en el dispositivo.' });
+    }
+    const info = db.prepare('DELETE FROM profiles WHERE id = ?').run(id);
+    if (info.changes === 0) return res.status(404).json({ error: 'Perfil no encontrado.' });
+    res.json({ deleted: true, id });
+  });
+
+  // ================= DASHBOARD & STATS =================
+  router.get('/profiles/:id/dashboard', (req, res) => {
+    const profileId = Number(req.params.id);
+    const profileRow = db.prepare('SELECT * FROM profiles WHERE id = ?').get(profileId);
+    if (!profileRow) return res.status(404).json({ error: 'Perfil no encontrado.' });
+
+    const profile = getProfileSummary(db, profileRow);
+
+    // Estadísticas por cada una de las 5 tareas oficiales
+    const tareaStatsRows = db
+      .prepare(`
+        SELECT
+          q.tarea,
+          COUNT(q.id) as total_questions,
+          COUNT(p.question_id) as seen_questions,
+          SUM(CASE WHEN p.correct_count > 0 AND p.is_failed = 0 THEN 1 ELSE 0 END) as mastered_questions,
+          COALESCE(SUM(p.attempts), 0) as total_attempts,
+          COALESCE(SUM(p.correct_count), 0) as total_correct,
+          SUM(CASE WHEN p.is_failed = 1 THEN 1 ELSE 0 END) as failed_questions
+        FROM questions q
+        LEFT JOIN user_question_progress p
+          ON p.question_id = q.id AND p.profile_id = ?
+        GROUP BY q.tarea
+        ORDER BY q.tarea ASC
+      `)
+      .all(profileId);
+
+    const statsByTareaId = new Map(tareaStatsRows.map((r) => [r.tarea, r]));
+
+    const tareas = TAREAS.map((t) => {
+      const s = statsByTareaId.get(t.id) || {
+        total_questions: 0,
+        seen_questions: 0,
+        mastered_questions: 0,
+        total_attempts: 0,
+        total_correct: 0,
+        failed_questions: 0
+      };
+      const masteryPct =
+        s.total_questions > 0 ? Math.round((s.mastered_questions / s.total_questions) * 100) : 0;
+      const accuracyPct =
+        s.total_attempts > 0 ? Math.round((s.total_correct / s.total_attempts) * 100) : null;
+      const level = Math.min(5, Math.floor(masteryPct / 20));
+
+      return {
+        ...t,
+        total_questions: s.total_questions,
+        seen_questions: s.seen_questions,
+        mastered_questions: s.mastered_questions,
+        failed_questions: s.failed_questions || 0,
+        mastery_pct: masteryPct,
+        accuracy_pct: accuracyPct,
+        level
+      };
+    });
+
+    // Diagnóstico del área más débil
+    const weakestTarea = [...tareas]
+      .filter((t) => t.total_questions > 0)
+      .sort((a, b) => {
+        if (a.failed_questions !== b.failed_questions) return b.failed_questions - a.failed_questions;
+        if (a.mastery_pct !== b.mastery_pct) return a.mastery_pct - b.mastery_pct;
+        return (a.accuracy_pct ?? 0) - (b.accuracy_pct ?? 0);
+      })[0] || null;
+
+    // Evolución últimos 7 días
+    const last7Days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const dateStr = getLocalDateString(d);
+      const row = db
+        .prepare('SELECT questions_answered, correct_answers, xp_earned, goal_completed FROM daily_activity WHERE profile_id = ? AND activity_date = ?')
+        .get(profileId, dateStr);
+      const weekday = d.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '');
+      last7Days.push({
+        date: dateStr,
+        label: weekday.charAt(0).toUpperCase() + weekday.slice(1),
+        questions_answered: row ? row.questions_answered : 0,
+        correct_answers: row ? row.correct_answers : 0,
+        accuracy_pct:
+          row && row.questions_answered > 0
+            ? Math.round((row.correct_answers / row.questions_answered) * 100)
+            : 0,
+        xp_earned: row ? row.xp_earned : 0,
+        goal_completed: Boolean(row && row.goal_completed === 1)
+      });
+    }
+
+    // Simulacros recientes
+    const recentSimulacros = db
+      .prepare(`
+        SELECT id, total_questions, correct_answers, passed, duration_seconds, xp_earned, breakdown_json, completed_at
+        FROM study_sessions
+        WHERE profile_id = ? AND mode = 'simulacro'
+        ORDER BY completed_at DESC
+        LIMIT 8
+      `)
+      .all(profileId)
+      .map((s) => ({
+        ...s,
+        passed: Boolean(s.passed),
+        breakdown: s.breakdown_json ? JSON.parse(s.breakdown_json) : null
+      }));
+
+    // Progreso global del banco
+    const totalBank = tareas.reduce((acc, t) => acc + t.total_questions, 0);
+    const totalMastered = tareas.reduce((acc, t) => acc + t.mastered_questions, 0);
+    const totalAttemptsRow = db
+      .prepare('SELECT COALESCE(SUM(attempts), 0) as a, COALESCE(SUM(correct_count), 0) as c FROM user_question_progress WHERE profile_id = ?')
+      .get(profileId);
+
+    res.json({
+      profile,
+      summary: {
+        total_questions: totalBank,
+        mastered_questions: totalMastered,
+        overall_mastery_pct: totalBank > 0 ? Math.round((totalMastered / totalBank) * 100) : 0,
+        global_accuracy_pct:
+          totalAttemptsRow.a > 0 ? Math.round((totalAttemptsRow.c / totalAttemptsRow.a) * 100) : 0,
+        total_attempts: totalAttemptsRow.a
+      },
+      tareas,
+      weakestTarea,
+      last7Days,
+      recentSimulacros
+    });
+  });
+
+  // ================= RECORD ANSWERS & OFFLINE SYNC =================
+  router.post('/profiles/:id/answer', (req, res) => {
+    try {
+      const profileId = Number(req.params.id);
+      const result = recordAnswerInDb(db, profileId, {
+        questionId: Number(req.body.questionId),
+        selectedIndex: req.body.selectedIndex,
+        isCorrect: req.body.isCorrect,
+        answeredAt: req.body.answeredAt
+      });
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({ error: err.message });
+    }
+  });
+
+  // Sincronización en lote de respuestas realizadas en modo offline (IndexedDB)
+  router.post('/profiles/:id/sync', (req, res) => {
+    const profileId = Number(req.params.id);
+    const answers = Array.isArray(req.body.answers) ? req.body.answers : [];
+    const sessions = Array.isArray(req.body.sessions) ? req.body.sessions : [];
+
+    try {
+      const tx = db.transaction(() => {
+        let syncedAnswers = 0;
+        for (const a of answers) {
+          recordAnswerInDb(db, profileId, {
+            questionId: Number(a.questionId),
+            selectedIndex: a.selectedIndex,
+            isCorrect: a.isCorrect,
+            answeredAt: a.answeredAt
+          });
+          syncedAnswers++;
+        }
+
+        let syncedSessions = 0;
+        const insertSess = db.prepare(`
+          INSERT INTO study_sessions (profile_id, mode, tarea_filter, total_questions, correct_answers, passed, duration_seconds, xp_earned, breakdown_json, completed_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, datetime('now')))
+        `);
+
+        for (const s of sessions) {
+          insertSess.run(
+            profileId,
+            s.mode || 'quick',
+            s.tareaFilter || null,
+            Number(s.totalQuestions || 0),
+            Number(s.correctAnswers || 0),
+            s.passed === undefined || s.passed === null ? null : s.passed ? 1 : 0,
+            Number(s.durationSeconds || 0),
+            Number(s.xpEarned || 0),
+            s.breakdown ? JSON.stringify(s.breakdown) : null,
+            s.completedAt || null
+          );
+          syncedSessions++;
+        }
+
+        return { syncedAnswers, syncedSessions };
+      });
+
+      const outcome = tx();
+      const updatedProfile = db.prepare('SELECT * FROM profiles WHERE id = ?').get(profileId);
+      res.json({
+        ...outcome,
+        profile: getProfileSummary(db, updatedProfile)
+      });
+    } catch (err) {
+      res.status(400).json({ error: 'Error sincronizando datos offline', detail: err.message });
+    }
+  });
+
+  // Guardar sesión finalizada (incluyendo simulacro completo con desglose)
+  router.post('/profiles/:id/sessions', (req, res) => {
+    const profileId = Number(req.params.id);
+    const profile = db.prepare('SELECT * FROM profiles WHERE id = ?').get(profileId);
+    if (!profile) return res.status(404).json({ error: 'Perfil no encontrado.' });
+
+    const mode = String(req.body.mode || 'quick');
+    const tareaFilter = req.body.tareaFilter ? Number(req.body.tareaFilter) : null;
+    const totalQuestions = Number(req.body.totalQuestions || 0);
+    const correctAnswers = Number(req.body.correctAnswers || 0);
+    const durationSeconds = Number(req.body.durationSeconds || 0);
+    const breakdown = req.body.breakdown || null;
+    const answers = Array.isArray(req.body.answers) ? req.body.answers : [];
+
+    const passed =
+      mode === 'simulacro' ? correctAnswers >= SIMULACRO_CONFIG.passingScore : null;
+
+    let bonusXp = XP_RULES.sessionBonus;
+    if (mode === 'simulacro' && passed) {
+      bonusXp += XP_RULES.simulacroPassBonus;
+    }
+
+    const tx = db.transaction(() => {
+      let goalJustCompleted = false;
+      // Si se envían las respuestas al finalizar (ej. Simulacro), registrarlas en progreso y actividad
+      for (const a of answers) {
+        const r = recordAnswerInDb(db, profileId, {
+          questionId: Number(a.questionId),
+          selectedIndex: a.selectedIndex,
+          isCorrect: a.isCorrect
+        });
+        if (r.goalJustCompleted) goalJustCompleted = true;
+      }
+
+      db.prepare('UPDATE profiles SET xp = xp + ? WHERE id = ?').run(bonusXp, profileId);
+
+      const info = db
+        .prepare(`
+          INSERT INTO study_sessions (
+            profile_id, mode, tarea_filter, total_questions, correct_answers,
+            passed, duration_seconds, xp_earned, breakdown_json
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `)
+        .run(
+          profileId,
+          mode,
+          tareaFilter,
+          totalQuestions,
+          correctAnswers,
+          passed === null ? null : passed ? 1 : 0,
+          durationSeconds,
+          bonusXp,
+          breakdown ? JSON.stringify(breakdown) : null
+        );
+
+      return { sessionId: info.lastInsertRowid, bonusXp, passed, goalJustCompleted };
+    });
+
+    const outcome = tx();
+    const updatedProfile = db.prepare('SELECT * FROM profiles WHERE id = ?').get(profileId);
+
+    res.status(201).json({
+      ...outcome,
+      profile: getProfileSummary(db, updatedProfile)
+    });
+  });
+
+  // ================= WEB PUSH NOTIFICATIONS =================
+  router.get('/push/vapid-public-key', (_req, res) => {
+    const keys = ensureVapidKeys();
+    res.json({ publicKey: keys.publicKey });
+  });
+
+  router.post('/push/subscribe', (req, res) => {
+    const profileId = Number(req.body.profileId || 1);
+    const subscription = req.body.subscription;
+
+    if (!subscription || !subscription.endpoint || !subscription.keys?.p256dh || !subscription.keys?.auth) {
+      return res.status(400).json({ error: 'Suscripción push inválida o incompleta.' });
+    }
+
+    db.prepare(`
+      INSERT INTO push_subscriptions (profile_id, endpoint, p256dh, auth, user_agent)
+      VALUES (?, ?, ?, ?, ?)
+      ON CONFLICT(endpoint) DO UPDATE SET
+        profile_id = excluded.profile_id,
+        p256dh = excluded.p256dh,
+        auth = excluded.auth,
+        user_agent = excluded.user_agent
+    `).run(
+      profileId,
+      subscription.endpoint,
+      subscription.keys.p256dh,
+      subscription.keys.auth,
+      req.headers['user-agent'] || ''
+    );
+
+    db.prepare('UPDATE profiles SET notification_enabled = 1 WHERE id = ?').run(profileId);
+    const updated = db.prepare('SELECT * FROM profiles WHERE id = ?').get(profileId);
+
+    res.status(201).json({
+      subscribed: true,
+      profile: getProfileSummary(db, updated)
+    });
+  });
+
+  router.post('/push/unsubscribe', (req, res) => {
+    const endpoint = req.body.endpoint;
+    const profileId = req.body.profileId ? Number(req.body.profileId) : null;
+
+    if (endpoint) {
+      db.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?').run(endpoint);
+    } else if (profileId) {
+      db.prepare('DELETE FROM push_subscriptions WHERE profile_id = ?').run(profileId);
+    }
+
+    if (profileId) {
+      const remaining = db
+        .prepare('SELECT COUNT(*) as c FROM push_subscriptions WHERE profile_id = ?')
+        .get(profileId).c;
+      if (remaining === 0) {
+        db.prepare('UPDATE profiles SET notification_enabled = 0 WHERE id = ?').run(profileId);
+      }
+    }
+
+    res.json({ unsubscribed: true });
+  });
+
+  router.put('/profiles/:id/notifications', (req, res) => {
+    const id = Number(req.params.id);
+    const existing = db.prepare('SELECT * FROM profiles WHERE id = ?').get(id);
+    if (!existing) return res.status(404).json({ error: 'Perfil no encontrado.' });
+
+    const enabled = req.body.notification_enabled !== undefined ? (req.body.notification_enabled ? 1 : 0) : existing.notification_enabled;
+    const time = req.body.notification_time ? String(req.body.notification_time).trim() : existing.notification_time;
+
+    if (!/^([01]\d|2[0-3]):([0-5]\d)$/.test(time)) {
+      return res.status(400).json({ error: 'Formato de hora inválido. Usa HH:MM (ej. 17:30).' });
+    }
+
+    db.prepare('UPDATE profiles SET notification_enabled = ?, notification_time = ? WHERE id = ?')
+      .run(enabled, time, id);
+
+    const updated = db.prepare('SELECT * FROM profiles WHERE id = ?').get(id);
+    res.json({ profile: getProfileSummary(db, updated) });
+  });
+
+  router.post('/push/test', async (req, res) => {
+    const profileId = Number(req.body.profileId || 1);
+    const profile = db.prepare('SELECT * FROM profiles WHERE id = ?').get(profileId);
+    if (!profile) return res.status(404).json({ error: 'Perfil no encontrado.' });
+
+    const streak = computeEffectiveStreak(profile);
+    const result = await sendNotificationToProfile(db, profileId, {
+      title: `✅ Notificación de prueba · CCSE Studio`,
+      body:
+        streak > 0
+          ? `¡Todo listo, ${profile.name}! Tu recordatorio diario está programado a las ${profile.notification_time} (racha actual: ${streak} días).`
+          : `¡Todo listo, ${profile.name}! Te avisaremos a las ${profile.notification_time} solo si aún no completaste tu meta diaria.`,
+      icon: '/icons/icon-192.png',
+      badge: '/icons/icon-192.png',
+      tag: `ccse-test-${Date.now()}`,
+      data: {
+        url: '/?launch=quick',
+        profileId
+      }
+    });
+
+    if (result.total === 0) {
+      return res.status(400).json({
+        error: 'Este perfil aún no tiene una suscripción push activa en este navegador. Pulsa primero "Activar notificaciones push".'
+      });
+    }
+
+    res.json({
+      ok: result.sent > 0,
+      ...result
+    });
+  });
+
+  return router;
+}
+
+module.exports = { createApiRouter };

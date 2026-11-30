@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="t3-title t3-desc">
+  <title id="t3-title">Organización Territorial de España</title>
+  <desc id="t3-desc">Mapa esquemático conceptual original de España mostrando las 17 Comunidades Autónomas, 2 Ciudades Autónomas, 50 provincias y los dos archipiélagos.</desc>
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4FBF7"/>
+      <stop offset="100%" stop-color="#E6F4EC"/>
+    </linearGradient>
+    <filter id="sh3" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="460" rx="24" fill="url(#bg3)"/>
+  <rect x="16" y="16" width="768" height="428" rx="18" fill="none" stroke="#C5E5D5" stroke-width="1.5"/>
+
+  <text x="400" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1E293B">Organización Territorial de España</text>
+  <text x="400" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#64748B">Esquema conceptual · Península, Archipiélagos y Norte de África</text>
+
+  <!-- Stylized Geometric Schematic Map of Spain (100% original geometric silhouette) -->
+  <g filter="url(#sh3)" transform="translate(55, 102)">
+    <rect x="0" y="0" width="380" height="296" rx="18" fill="#FFFFFF" stroke="#CBE5D7" stroke-width="1.5"/>
+    <!-- Sea backdrop -->
+    <rect x="12" y="12" width="356" height="272" rx="12" fill="#EDF7FC"/>
+    <!-- Peninsula geometric polygon -->
+    <path d="M58 58 L138 48 L244 54 L300 84 L286 146 L252 204 L182 232 L114 226 L98 188 L108 112 L68 104 Z" fill="#2D8A68" opacity="0.88" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- Portugal subtle hint -->
+    <path d="M68 104 L108 112 L98 188 L114 226 L76 218 L66 154 Z" fill="#CBD5E1" opacity="0.55" stroke="#FFFFFF" stroke-width="1.5"/>
+    <!-- Madrid Capital Star -->
+    <circle cx="178" cy="134" r="7" fill="#D95D39" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="192" y="138" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">Madrid</text>
+    <!-- Cantabrian & Med labels -->
+    <text x="176" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#3B82A6">Mar Cantábrico</text>
+    <text x="314" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#3B82A6">Mediterráneo</text>
+    <!-- Balearic Islands -->
+    <g fill="#2D8A68" stroke="#FFFFFF" stroke-width="1.5">
+      <ellipse cx="326" cy="148" rx="12" ry="7"/>
+      <ellipse cx="344" cy="142" rx="6" ry="4"/>
+      <ellipse cx="308" cy="162" rx="6" ry="4"/>
+    </g>
+    <text x="326" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1F664B">I. Baleares</text>
+    <!-- Ceuta & Melilla -->
+    <circle cx="146" cy="248" r="5" fill="#D99B26" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="204" cy="256" r="5" fill="#D99B26" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="176" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#9A6B11">Ceuta y Melilla</text>
+    <!-- Canary Islands Inset -->
+    <rect x="20" y="226" width="96" height="50" rx="8" fill="#FFFFFF" stroke="#93C5DF" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <g fill="#2D8A68">
+      <circle cx="38" cy="248" r="4"/>
+      <circle cx="52" cy="246" r="5"/>
+      <circle cx="66" cy="250" r="5"/>
+      <circle cx="82" cy="246" r="4.5"/>
+      <circle cx="96" cy="242" r="4"/>
+    </g>
+    <text x="68" y="269" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1F664B">Islas Canarias</text>
+  </g>
+
+  <!-- Key Numbers Right Column -->
+  <g filter="url(#sh3)">
+    <rect x="462" y="102" width="286" height="88" rx="16" fill="#FFFFFF" stroke="#2D8A68" stroke-width="2"/>
+    <text x="502" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#2D8A68">17</text>
+    <text x="542" y="138" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#1E293B">Comunidades Autónomas</text>
+    <text x="542" y="160" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Con Estatuto de Autonomía propio</text>
+  </g>
+
+  <g filter="url(#sh3)">
+    <rect x="462" y="206" width="286" height="88" rx="16" fill="#FFFFFF" stroke="#D99B26" stroke-width="2"/>
+    <text x="502" y="260" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#C98A1A">2</text>
+    <text x="542" y="242" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#1E293B">Ciudades Autónomas</text>
+    <text x="542" y="264" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Ceuta y Melilla (Norte de África)</text>
+  </g>
+
+  <g filter="url(#sh3)">
+    <rect x="462" y="310" width="286" height="88" rx="16" fill="#FFFFFF" stroke="#2B5B84" stroke-width="2"/>
+    <text x="502" y="364" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#2B5B84">50</text>
+    <text x="542" y="346" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#1E293B">Provincias</text>
+    <text x="542" y="368" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Más de 8.100 municipios locales</text>
+  </g>
+
+  <text x="400" y="434" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">CCSE Studio · Mapa esquemático educativo original (Tarea 3)</text>
+</svg>

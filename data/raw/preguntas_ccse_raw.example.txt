@@ -1,0 +1,55 @@
+# Ejemplo de archivo de entrada para `npm run build-questions`
+# Copia o renombra este archivo a `preguntas_ccse_raw.txt` y sustituye su contenido
+# por las 300 preguntas oficiales del examen CCSE.
+
+TAREA 1: Gobierno, legislación y participación ciudadana
+
+1001. Según la Constitución Española, la forma política del Estado español es la...
+a) monarquía parlamentaria. *
+b) república parlamentaria.
+c) monarquía absoluta.
+Explicación: El artículo 1.3 de la Constitución de 1978 define a España como una monarquía parlamentaria.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1002. ¿Quién ejerce el poder legislativo en España?
+a) El Gobierno.
+b) Las Cortes Generales.
+c) El Tribunal Constitucional.
+Respuesta: b
+Explicación: Las Cortes Generales, formadas por el Congreso de los Diputados y el Senado, ejercen la potestad legislativa.
+
+TAREA 2: Derechos y deberes fundamentales
+
+2001. La mayoría de edad en España se alcanza a los...
+a) 16 años.
+b) 18 años. *
+c) 21 años.
+Explicación: El artículo 12 de la Constitución fija la mayoría de edad en los 18 años.
+Imagen: images/ccse/t2-derechos-constitucion.svg
+
+TAREA 3: Organización territorial y geografía
+
+3001. ¿Cuántas Comunidades Autónomas integran España?
+a) 15.
+b) 17. *
+c) 19.
+Explicación: España está organizada territorialmente en 17 Comunidades Autónomas y 2 Ciudades Autónomas: Ceuta y Melilla.
+Imagen: images/ccse/t3-organizacion-territorial.svg
+
+TAREA 4: Cultura e historia
+
+4001. ¿Quién escribió la novela "Don Quijote de la Mancha"?
+a) Lope de Vega.
+b) Miguel de Cervantes. *
+c) Federico García Lorca.
+Explicación: Miguel de Cervantes publicó la primera parte de El Quijote en 1605 y la segunda en 1615.
+Imagen: images/ccse/t4-linea-tiempo-cultura.svg
+
+TAREA 5: Sociedad española
+
+5001. ¿Cuál es el número de teléfono gratuito y único de emergencias en toda España y la Unión Europea?
+a) 091.
+b) 112. *
+c) 061.
+Explicación: El 112 coordina emergencias sanitarias, policía y bomberos las 24 horas en todo el territorio.
+Imagen: images/ccse/t5-servicios-sociedad.svg

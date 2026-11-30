@@ -1,0 +1,138 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const express = require('express');
+const { initDb } = require('./db');
+const { createApiRouter } = require('./routes');
+const { startPushScheduler } = require('./push');
+
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '0.0.0.0';
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+const BUNDLED_QUESTIONS_JSON = path.join(__dirname, '..', 'data', 'preguntas_ccse.json');
+
+function ensureDefaultProfile(db) {
+  const count = db.prepare('SELECT COUNT(*) as c FROM profiles').get().c;
+  if (count === 0) {
+    const insert = db.prepare(`
+      INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time)
+      VALUES (?, ?, ?, ?, ?)
+    `);
+    insert.run('Sofía', '🌟', '#D95D39', 10, '17:30');
+    insert.run('Mateo', '🧭', '#2B5B84', 20, '17:45');
+  }
+}
+
+function ensureQuestionsLoaded(db) {
+  const count = db.prepare('SELECT COUNT(*) as c FROM questions').get().c;
+  if (count > 0) return count;
+
+  if (!fs.existsSync(BUNDLED_QUESTIONS_JSON)) {
+    return 0;
+  }
+
+  try {
+    const items = JSON.parse(fs.readFileSync(BUNDLED_QUESTIONS_JSON, 'utf8'));
+    if (!Array.isArray(items) || items.length === 0) return 0;
+
+    const upsert = db.prepare(`
+      INSERT INTO questions (id, tarea, pregunta, opciones_json, respuesta_correcta, explicacion_corta, imagen, imagen_alt, updated_at)
+      VALUES (@id, @tarea, @pregunta, @opciones_json, @respuesta_correcta, @explicacion_corta, @imagen, @imagen_alt, datetime('now'))
+      ON CONFLICT(id) DO UPDATE SET
+        tarea = excluded.tarea,
+        pregunta = excluded.pregunta,
+        opciones_json = excluded.opciones_json,
+        respuesta_correcta = excluded.respuesta_correcta,
+        explicacion_corta = excluded.explicacion_corta,
+        imagen = excluded.imagen,
+        imagen_alt = excluded.imagen_alt,
+        updated_at = datetime('now')
+    `);
+
+    db.transaction((rows) => {
+      for (const q of rows) {
+        upsert.run({
+          id: Number(q.id),
+          tarea: Number(q.tarea),
+          pregunta: String(q.pregunta || '').trim(),
+          opciones_json: JSON.stringify(Array.isArray(q.opciones) ? q.opciones : []),
+          respuesta_correcta: Number(q.respuesta_correcta),
+          explicacion_corta: String(q.explicacion_corta || '').trim(),
+          imagen: q.imagen || null,
+          imagen_alt: q.imagen_alt || null
+        });
+      }
+    })(items);
+
+    console.log(`📚 Auto-carga inicial completada: ${items.length} preguntas importadas desde data/preguntas_ccse.json`);
+    return items.length;
+  } catch (err) {
+    console.error('⚠️  Error en la auto-carga inicial de preguntas:', err.message);
+    return 0;
+  }
+}
+
+function createApp() {
+  const db = initDb();
+  ensureQuestionsLoaded(db);
+  ensureDefaultProfile(db);
+
+  const app = express();
+  app.use(express.json({ limit: '2mb' }));
+
+  // Evitar caché agresivo del Service Worker para asegurar actualizaciones limpias
+  app.get('/service-worker.js', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.sendFile(path.join(PUBLIC_DIR, 'service-worker.js'));
+  });
+
+  app.get('/manifest.json', (_req, res) => {
+    res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+    res.sendFile(path.join(PUBLIC_DIR, 'manifest.json'));
+  });
+
+  // API REST local
+  app.use('/api', createApiRouter(db));
+
+  // Archivos estáticos de la PWA (HTML, CSS, JS, iconos e imágenes originales en public/images/ccse/)
+  app.use(
+    express.static(PUBLIC_DIR, {
+      maxAge: '1h',
+      setHeaders(res, filePath) {
+        if (filePath.endsWith('.html')) {
+          res.setHeader('Cache-Control', 'no-cache');
+        }
+      }
+    })
+  );
+
+  // Fallback SPA para rutas del frontend
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/')) return next();
+    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  });
+
+  return { app, db };
+}
+
+if (require.main === module) {
+  const { app, db } = createApp();
+  startPushScheduler(db);
+
+  const questionCount = db.prepare('SELECT COUNT(*) as c FROM questions').get().c;
+
+  app.listen(PORT, HOST, () => {
+    console.log('\n╔════════════════════════════════════════════════════════╗');
+    console.log('║               🇪🇸  CCSE STUDIO — PWA LOCAL              ║');
+    console.log('╚════════════════════════════════════════════════════════╝');
+    console.log(`  🌐 Servidor activo:  http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
+    console.log(`  📚 Preguntas en DB:  ${questionCount}`);
+    if (questionCount === 0) {
+      console.log('  ⚠️  Base de datos vacía. Ejecuta: npm run seed');
+    }
+    console.log('  📶 Modo offline:     Service Worker + IndexedDB activos\n');
+  });
+}
+
+module.exports = { createApp };

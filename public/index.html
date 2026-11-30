@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#D95D39" />
+  <meta name="description" content="CCSE Studio — PWA offline-first para preparar el examen de nacionalidad española (CCSE) con ruta por niveles, simulacros y repaso inteligente." />
+  <title>CCSE Studio — Prepara tu Nacionalidad Española</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button class="brand" id="brand-home-btn" aria-label="Ir al inicio de CCSE Studio">
+        <span class="brand-mark" aria-hidden="true">🇪🇸</span>
+        <span>CCSE Studio</span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button class="desktop-nav-btn active" data-nav="home">Ruta</button>
+        <button class="desktop-nav-btn" data-nav="simulacro">Simulacro</button>
+        <button class="desktop-nav-btn" data-nav="stats">Progreso</button>
+        <button class="desktop-nav-btn" data-nav="settings">Ajustes</button>
+      </nav>
+
+      <div class="header-stats">
+        <span class="stat-pill streak" id="hdr-streak" title="Racha de días consecutivos">🔥 0</span>
+        <span class="stat-pill xp" id="hdr-xp" title="Puntos de experiencia">⚡ 0 XP</span>
+        <button class="profile-pill" id="hdr-profile-btn" aria-label="Cambiar perfil local">
+          <span class="profile-avatar" id="hdr-avatar" style="background:#D95D39">🌟</span>
+          <span class="profile-name-short" id="hdr-name">Perfil</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Offline / Sync Status Banner -->
+  <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- Main Workspace -->
+  <main class="app-main" id="app-main">
+    <!-- VIEW 1: HOME / SKILL TREE -->
+    <section id="view-home" class="view-section"></section>
+
+    <!-- VIEW 2: SIMULACRO -->
+    <section id="view-simulacro" class="view-section hidden"></section>
+
+    <!-- VIEW 3: PROGRESO / ANALÍTICA -->
+    <section id="view-stats" class="view-section hidden"></section>
+
+    <!-- VIEW 4: AJUSTES, PERFILES Y PUSH -->
+    <section id="view-settings" class="view-section hidden"></section>
+  </main>
+
+  <!-- Bottom Mobile Navigation -->
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <button class="mobile-nav-btn active" data-nav="home">
+      <span class="nav-ico" aria-hidden="true">🗺️</span>
+      <span>Ruta</span>
+    </button>
+    <button class="mobile-nav-btn" data-nav="simulacro">
+      <span class="nav-ico" aria-hidden="true">⏱️</span>
+      <span>Simulacro</span>
+    </button>
+    <button class="mobile-nav-btn" data-nav="stats">
+      <span class="nav-ico" aria-hidden="true">📊</span>
+      <span>Progreso</span>
+    </button>
+    <button class="mobile-nav-btn" data-nav="settings">
+      <span class="nav-ico" aria-hidden="true">⚙️</span>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <!-- STUDY / SIMULACRO OVERLAY ARENA -->
+  <div id="study-arena" class="arena-overlay hidden" role="dialog" aria-modal="true" aria-label="Sesión de estudio CCSE"></div>
+
+  <!-- PROFILE SWITCHER / CREATE MODAL -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card" id="profile-modal-content"></div>
+  </div>
+
+  <!-- ACCESSIBLE IMAGE LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Vista ampliada del recurso visual educativo">
+    <div class="lightbox-card">
+      <div class="lightbox-header">
+        <div>
+          <span class="badge badge-cobalt">Recurso visual educativo original</span>
+          <span id="lightbox-caption" class="muted" style="margin-left:8px; font-size:0.84rem;"></span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="lightbox-close-btn" aria-label="Cerrar imagen ampliada">✕ Cerrar</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Celebration confetti canvas -->
+  <canvas id="confetti-canvas" class="hidden"></canvas>
+
+  <script src="/js/offline-db.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

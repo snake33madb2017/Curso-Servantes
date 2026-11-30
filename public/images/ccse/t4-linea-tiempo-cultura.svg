@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="t4-title t4-desc">
+  <title id="t4-title">Línea de tiempo cultural e histórica de España</title>
+  <desc id="t4-desc">Infografía original con cinco fechas fundamentales de la cultura y la historia española para el examen CCSE.</desc>
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF9FE"/>
+      <stop offset="100%" stop-color="#F3E8F7"/>
+    </linearGradient>
+    <filter id="sh4" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="460" rx="24" fill="url(#bg4)"/>
+  <rect x="16" y="16" width="768" height="428" rx="18" fill="none" stroke="#E0CAE8" stroke-width="1.5"/>
+
+  <text x="400" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1E293B">Hitos Clave de Cultura e Historia</text>
+  <text x="400" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#64748B">Cronología esencial de referencia para el examen CCSE</text>
+
+  <!-- Timeline axis -->
+  <line x1="68" y1="244" x2="732" y2="244" stroke="#8E4B9E" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Node 1: 1605 (Top) -->
+  <line x1="112" y1="200" x2="112" y2="244" stroke="#8E4B9E" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="112" cy="244" r="10" fill="#8E4B9E" stroke="#FFFFFF" stroke-width="3"/>
+  <g filter="url(#sh4)">
+    <rect x="44" y="108" width="136" height="92" rx="12" fill="#FFFFFF" stroke="#8E4B9E" stroke-width="1.8"/>
+    <text x="112" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="900" fill="#8E4B9E">1605</text>
+    <text x="112" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">El Quijote</text>
+    <text x="112" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Miguel de Cervantes</text>
+    <text x="112" y="189" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Siglo de Oro</text>
+  </g>
+
+  <!-- Node 2: 1812 (Bottom) -->
+  <line x1="256" y1="244" x2="256" y2="288" stroke="#D95D39" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="256" cy="244" r="10" fill="#D95D39" stroke="#FFFFFF" stroke-width="3"/>
+  <g filter="url(#sh4)">
+    <rect x="188" y="288" width="136" height="96" rx="12" fill="#FFFFFF" stroke="#D95D39" stroke-width="1.8"/>
+    <text x="256" y="314" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="900" fill="#D95D39">1812</text>
+    <text x="256" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">«La Pepa»</text>
+    <text x="256" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Primera Constitución</text>
+    <text x="256" y="369" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Cortes de Cádiz</text>
+  </g>
+
+  <!-- Node 3: 1927 (Top) -->
+  <line x1="400" y1="200" x2="400" y2="244" stroke="#2B5B84" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="400" cy="244" r="10" fill="#2B5B84" stroke="#FFFFFF" stroke-width="3"/>
+  <g filter="url(#sh4)">
+    <rect x="332" y="108" width="136" height="92" rx="12" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.8"/>
+    <text x="400" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="900" fill="#2B5B84">1927</text>
+    <text x="400" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Generación del 27</text>
+    <text x="400" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Federico García Lorca</text>
+    <text x="400" y="189" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Edad de Plata</text>
+  </g>
+
+  <!-- Node 4: 1978 (Bottom) -->
+  <line x1="544" y1="244" x2="544" y2="288" stroke="#2D8A68" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="544" cy="244" r="10" fill="#2D8A68" stroke="#FFFFFF" stroke-width="3"/>
+  <g filter="url(#sh4)">
+    <rect x="476" y="288" width="136" height="96" rx="12" fill="#FFFFFF" stroke="#2D8A68" stroke-width="1.8"/>
+    <text x="544" y="314" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="900" fill="#2D8A68">1978</text>
+    <text x="544" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Constitución</text>
+    <text x="544" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">6 de diciembre</text>
+    <text x="544" y="369" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Estado democrático</text>
+  </g>
+
+  <!-- Node 5: 1986 (Top) -->
+  <line x1="688" y1="200" x2="688" y2="244" stroke="#C98A1A" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="688" cy="244" r="10" fill="#C98A1A" stroke="#FFFFFF" stroke-width="3"/>
+  <g filter="url(#sh4)">
+    <rect x="620" y="108" width="136" height="92" rx="12" fill="#FFFFFF" stroke="#C98A1A" stroke-width="1.8"/>
+    <text x="688" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="900" fill="#C98A1A">1986</text>
+    <text x="688" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Ingreso en la UE</text>
+    <text x="688" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">1 de enero (CEE)</text>
+    <text x="688" y="189" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Euro en 2002</text>
+  </g>
+
+  <text x="400" y="434" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">CCSE Studio · Línea de tiempo educativa original (Tarea 4)</text>
+</svg>
