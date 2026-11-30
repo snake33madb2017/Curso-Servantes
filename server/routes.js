@@ -221,6 +221,29 @@ function recordAnswerInDb(db, profileId, { questionId, selectedIndex, isCorrect,
   };
 }
 
+const FREE_QUESTION_LIMIT = 5;
+const PACK_PRICE_EUR = 14.99;
+const VALID_TEST_CODES = new Set(['CCSE2026', 'DEMO1499', 'PRUEBA', 'TESTPREMIUM']);
+
+function formatUser(row) {
+  if (!row) return null;
+  const isPremium = Boolean(row.is_premium);
+  const used = Number(row.preguntas_gratis_usadas || 0);
+  return {
+    id: row.id,
+    nombre: row.nombre,
+    apellidos: row.apellidos,
+    email: row.email,
+    telefono: row.telefono,
+    auth_provider: row.auth_provider || 'email',
+    is_premium: isPremium,
+    preguntas_gratis_usadas: used,
+    free_limit: FREE_QUESTION_LIMIT,
+    free_remaining: isPremium ? null : Math.max(0, FREE_QUESTION_LIMIT - used),
+    created_at: row.created_at
+  };
+}
+
 function createApiRouter(db) {
   const router = express.Router();
 
@@ -853,6 +876,170 @@ function createApiRouter(db) {
     res.json({
       ok: result.sent > 0,
       ...result
+    });
+  });
+
+  // ================= REGISTRO RÁPIDO, GANCHO (5 PREG.) Y PAYWALL (14,99 €) =================
+  router.get('/auth/user/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const row = db.prepare('SELECT * FROM users WHERE id = ?').get(id);
+    if (!row) return res.status(404).json({ error: 'Usuario no encontrado.' });
+    res.json({ user: formatUser(row) });
+  });
+
+  router.post('/auth/register', (req, res) => {
+    const nombre = String(req.body.nombre || '').trim();
+    const apellidos = String(req.body.apellidos || '').trim();
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const telefono = String(req.body.telefono || '').trim();
+    const rawProvider = String(req.body.auth_provider || 'email').trim().toLowerCase();
+    const authProvider = ['google', 'apple', 'email'].includes(rawProvider) ? rawProvider : 'email';
+    const guestUsed = Math.max(0, Math.min(FREE_QUESTION_LIMIT, Number(req.body.preguntas_gratis_usadas || 0)));
+
+    if (nombre.length < 2 || nombre.length > 60) {
+      return res.status(400).json({ error: 'Introduce un nombre válido (mínimo 2 caracteres).' });
+    }
+    if (apellidos.length < 2 || apellidos.length > 80) {
+      return res.status(400).json({ error: 'Introduce tus apellidos (mínimo 2 caracteres).' });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
+    }
+    if (!/^[+\d\s().-]{6,22}$/.test(telefono)) {
+      return res.status(400).json({ error: 'Introduce un número de teléfono válido.' });
+    }
+
+    const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+    if (existing) {
+      const mergedUsed = Math.max(existing.preguntas_gratis_usadas || 0, guestUsed);
+      db.prepare(`
+        UPDATE users
+        SET nombre = ?, apellidos = ?, telefono = ?, auth_provider = ?, preguntas_gratis_usadas = ?
+        WHERE id = ?
+      `).run(nombre, apellidos, telefono, authProvider, mergedUsed, existing.id);
+      const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(existing.id);
+      return res.json({ user: formatUser(updated), existing: true });
+    }
+
+    const info = db
+      .prepare(`
+        INSERT INTO users (nombre, apellidos, email, telefono, auth_provider, is_premium, preguntas_gratis_usadas)
+        VALUES (?, ?, ?, ?, ?, 0, ?)
+      `)
+      .run(nombre, apellidos, email, telefono, authProvider, guestUsed);
+
+    const created = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
+    res.status(201).json({ user: formatUser(created), existing: false });
+  });
+
+  router.post('/auth/login', (req, res) => {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
+    }
+    const row = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+    if (!row) {
+      return res.status(404).json({ error: 'No existe una cuenta registrada con ese correo. Completa el registro rápido.' });
+    }
+    res.json({ user: formatUser(row) });
+  });
+
+  // Endpoint preparado para OAuth real (Google / Apple) cuando se configuren credenciales en producción
+  router.get('/auth/oauth/:provider', (req, res) => {
+    const provider = String(req.params.provider || '').toLowerCase();
+    if (!['google', 'apple'].includes(provider)) {
+      return res.status(400).json({ error: 'Proveedor OAuth no soportado.' });
+    }
+    const configured =
+      provider === 'google'
+        ? Boolean(process.env.GOOGLE_CLIENT_ID)
+        : Boolean(process.env.APPLE_CLIENT_ID);
+    res.json({
+      provider,
+      oauthReady: true,
+      configured,
+      mode: configured ? 'redirect' : 'minimal_capture'
+    });
+  });
+
+  router.post('/auth/consume-question', (req, res) => {
+    const userId = Number(req.body.userId || 0);
+    if (!userId) {
+      return res.status(400).json({ error: 'userId requerido.' });
+    }
+    const row = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+    if (!row) {
+      return res.status(404).json({ error: 'Usuario no encontrado.' });
+    }
+    if (row.is_premium === 1) {
+      return res.json({ allowed: true, paywall_required: false, user: formatUser(row) });
+    }
+
+    const nextCount = (row.preguntas_gratis_usadas || 0) + 1;
+    db.prepare('UPDATE users SET preguntas_gratis_usadas = ? WHERE id = ?').run(nextCount, userId);
+    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+
+    res.json({
+      allowed: nextCount <= FREE_QUESTION_LIMIT,
+      paywall_required: nextCount >= FREE_QUESTION_LIMIT,
+      user: formatUser(updated)
+    });
+  });
+
+  // Pasarela de pago lista (Stripe Payment Link / Redsys vía env var) + resumen del Pack Completo 14,99 €
+  router.post('/billing/checkout', (req, res) => {
+    const userId = req.body.userId ? Number(req.body.userId) : null;
+    const user = userId ? db.prepare('SELECT * FROM users WHERE id = ?').get(userId) : null;
+    const paymentLink = process.env.STRIPE_PAYMENT_LINK || process.env.PAYMENT_GATEWAY_URL || null;
+
+    if (paymentLink) {
+      const separator = paymentLink.includes('?') ? '&' : '?';
+      const checkoutUrl = user
+        ? `${paymentLink}${separator}prefilled_email=${encodeURIComponent(user.email)}&client_reference_id=${user.id}`
+        : paymentLink;
+      return res.json({
+        gatewayConfigured: true,
+        checkoutUrl,
+        priceEur: PACK_PRICE_EUR
+      });
+    }
+
+    res.json({
+      gatewayConfigured: false,
+      checkoutUrl: null,
+      priceEur: PACK_PRICE_EUR,
+      product: 'CCSE Studio — Pack Completo (Pago único, sin mensualidades)',
+      message: 'Pasarela lista para conectar (configura STRIPE_PAYMENT_LINK o PAYMENT_GATEWAY_URL en las variables de entorno, o usa el botón/código de prueba local).'
+    });
+  });
+
+  // Desbloqueo local de pruebas (is_premium = 1) mediante código o botón de prueba
+  router.post('/billing/unlock-test', (req, res) => {
+    const userId = Number(req.body.userId || 0);
+    const code = String(req.body.code || '').trim().toUpperCase();
+    const directTest = Boolean(req.body.testMode);
+
+    if (!directTest && !VALID_TEST_CODES.has(code)) {
+      return res.status(400).json({
+        error: 'Código de prueba no válido. Usa CCSE2026 o DEMO1499 (o el botón de desbloqueo de prueba).'
+      });
+    }
+
+    if (!userId) {
+      return res.json({ unlocked: true, localOnly: true, is_premium: true });
+    }
+
+    const row = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+    if (!row) {
+      return res.status(404).json({ error: 'Usuario no encontrado.' });
+    }
+
+    db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(userId);
+    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+
+    res.json({
+      unlocked: true,
+      user: formatUser(updated)
     });
   });
 

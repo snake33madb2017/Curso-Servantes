@@ -1606,6 +1606,247 @@ kbd {
   pointer-events: none;
 }
 
+/* ================= PLAN STRIP, AUTH, PAYWALL & LEGAL FOOTER ================= */
+.plan-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.plan-strip.is-premium {
+  border-color: #b7dfd0;
+  background: #f5fbf8;
+}
+
+.plan-strip-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--ink-soft);
+}
+
+.plan-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* OAuth Provider Buttons */
+.oauth-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.btn-oauth {
+  width: 100%;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--border-strong);
+  font-weight: 700;
+  min-height: 44px;
+}
+
+.btn-oauth:hover {
+  background: var(--bg-subtle);
+  border-color: var(--primary);
+}
+
+.btn-oauth.is-apple {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.btn-oauth.is-apple:hover {
+  background: #1e293b;
+}
+
+.btn-oauth.active-provider {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-soft);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* Paywall Modal */
+.paywall-modal-card {
+  max-width: 520px;
+  border-top: 4px solid var(--primary);
+}
+
+.paywall-price-box {
+  background: var(--primary-soft);
+  border: 1px solid #cddbee;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 14px 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.paywall-price {
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.paywall-price-note {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.paywall-features {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.paywall-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.paywall-features li .ico {
+  color: var(--success);
+  margin-top: 2px;
+}
+
+.paywall-test-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.paywall-test-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Legal Footer & Legal Modal */
+.app-footer {
+  margin-top: 28px;
+  padding: 18px 14px 8px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.footer-disclaimer {
+  max-width: 720px;
+  margin: 0 auto 10px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-link-btn:hover {
+  color: var(--primary);
+}
+
+.footer-sep {
+  color: var(--border-strong);
+}
+
+.legal-modal-card {
+  max-width: 600px;
+}
+
+.legal-content {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.62;
+}
+
+.legal-content h3 {
+  margin: 14px 0 6px;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.legal-content p,
+.legal-content ul {
+  margin: 0 0 10px;
+}
+
+.legal-content ul {
+  padding-left: 18px;
+}
+
+@media (min-width: 540px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* ================= SMALL MOBILE POLISH (< 440px) ================= */
 @media (max-width: 440px) {
   .brand span:last-child {

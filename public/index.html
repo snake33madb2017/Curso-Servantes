@@ -65,6 +65,20 @@
     <section id="view-simulacro" class="view-section hidden"></section>
     <section id="view-stats" class="view-section hidden"></section>
     <section id="view-settings" class="view-section hidden"></section>
+
+    <!-- Footer Legal y Aviso de Independencia -->
+    <footer class="app-footer" role="contentinfo">
+      <p class="footer-disclaimer">
+        CCSE Studio es una herramienta educativa independiente de estudio y apoyo. No está afiliada, patrocinada ni avalada oficialmente por el Instituto Cervantes ni por ningún organismo público.
+      </p>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-legal="terms">Términos y Condiciones</button>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" data-legal="independence">Aviso de Independencia</button>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" data-legal="privacy">Política de Privacidad</button>
+      </div>
+    </footer>
   </main>
 
   <!-- Bottom Mobile Navigation -->
@@ -93,6 +107,21 @@
   <!-- PROFILE SWITCHER / CREATE MODAL -->
   <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
     <div class="modal-card" id="profile-modal-content"></div>
+  </div>
+
+  <!-- QUICK SIGNUP / AUTH MODAL (Google, Apple, Email) -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card" id="auth-modal-content"></div>
+  </div>
+
+  <!-- PAYWALL MODAL (Pack Completo 14,99 € pago único) -->
+  <div id="paywall-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="paywall-modal-title">
+    <div class="modal-card paywall-modal-card" id="paywall-modal-content"></div>
+  </div>
+
+  <!-- LEGAL MODAL (Términos, Aviso de Independencia, Privacidad) -->
+  <div id="legal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-card legal-modal-card" id="legal-modal-content"></div>
   </div>
 
   <!-- ACCESSIBLE HIGH-DPI IMAGE LIGHTBOX MODAL WITH ZOOM -->

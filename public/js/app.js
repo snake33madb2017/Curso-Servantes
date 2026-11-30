@@ -9,11 +9,14 @@
   const PUSH_TIME_PRESETS = ['17:00', '17:15', '17:30', '17:45', '18:00'];
   const ico = (name, size = 17, cls = '') => CCSEIcons.icon(name, size, cls);
 
+  const FREE_QUESTION_LIMIT = 5;
+
   const state = {
     online: navigator.onLine,
     config: null,
     profiles: [],
     activeProfileId: null,
+    user: null, // Cuenta registrada en tabla SQLite `users`
     dashboard: null,
     currentView: 'home',
     cachedQuestionCount: 0,
@@ -22,8 +25,73 @@
     deferredInstallPrompt: null,
     swRegistration: null,
     lightboxZoomLevel: 0, // 0 = fit, 1 = 150%, 2 = 220%
+    pendingPaywallResume: null,
     session: null
   };
+
+  function isPremiumUser() {
+    if (state.user && state.user.is_premium) return true;
+    if (!state.user && localStorage.getItem('ccse_local_premium') === '1') return true;
+    return false;
+  }
+
+  function getFreeQuestionsUsed() {
+    if (state.user) return Number(state.user.preguntas_gratis_usadas || 0);
+    return Number(localStorage.getItem('ccse_guest_free_used') || 0);
+  }
+
+  function saveUserCache(user) {
+    state.user = user || null;
+    if (user) {
+      localStorage.setItem('ccse_user_id', String(user.id));
+      localStorage.setItem('ccse_user_cache', JSON.stringify(user));
+      localStorage.setItem('ccse_guest_free_used', String(user.preguntas_gratis_usadas || 0));
+      if (user.is_premium) localStorage.setItem('ccse_local_premium', '1');
+    } else {
+      localStorage.removeItem('ccse_user_id');
+      localStorage.removeItem('ccse_user_cache');
+    }
+  }
+
+  async function loadSavedUser() {
+    const savedId = Number(localStorage.getItem('ccse_user_id') || 0);
+    const cachedRaw = localStorage.getItem('ccse_user_cache');
+    if (cachedRaw) {
+      try {
+        state.user = JSON.parse(cachedRaw);
+      } catch {
+        state.user = null;
+      }
+    }
+    if (!savedId) return;
+    try {
+      const res = await apiFetch(`/api/auth/user/${savedId}`);
+      if (res.user) saveUserCache(res.user);
+    } catch {
+      /* Mantener caché offline si no hay red o reiniciar si DB efímera cambió */
+    }
+  }
+
+  async function consumeFreeQuestion() {
+    if (isPremiumUser()) return;
+    const nextLocal = getFreeQuestionsUsed() + 1;
+    localStorage.setItem('ccse_guest_free_used', String(nextLocal));
+
+    if (state.user && state.user.id) {
+      state.user.preguntas_gratis_usadas = nextLocal;
+      state.user.free_remaining = Math.max(0, FREE_QUESTION_LIMIT - nextLocal);
+      saveUserCache(state.user);
+      try {
+        const res = await apiFetch('/api/auth/consume-question', {
+          method: 'POST',
+          body: JSON.stringify({ userId: state.user.id })
+        });
+        if (res.user) saveUserCache(res.user);
+      } catch {
+        /* Mantener contador local si está offline */
+      }
+    }
+  }
 
   // ================= UTILITIES =================
   function escapeHtml(str) {
@@ -255,6 +323,7 @@
     const pending = await OfflineDB.getPendingSyncItems();
     state.pendingSyncCount = pending.length;
 
+    await loadSavedUser();
     await loadDashboard();
     updateStatusBanner();
 
@@ -360,6 +429,54 @@
     return '';
   }
 
+  function renderPlanStripHtml() {
+    const premium = isPremiumUser();
+    const used = Math.min(FREE_QUESTION_LIMIT, getFreeQuestionsUsed());
+    const remaining = Math.max(0, FREE_QUESTION_LIMIT - used);
+    const userLabel = state.user ? `${escapeHtml(state.user.nombre)} ${escapeHtml(state.user.apellidos)}` : null;
+
+    if (premium) {
+      return `
+        <div class="plan-strip is-premium">
+          <div class="plan-strip-info">
+            <span class="badge badge-success">${ico('unlock', 13)} Pack Completo Activo</span>
+            <span>${userLabel ? `${userLabel} · ` : ''}Acceso ilimitado a las 300 preguntas y simulacros</span>
+          </div>
+          <div class="plan-strip-actions">
+            ${
+              !state.user
+                ? `<button class="btn btn-secondary btn-sm" id="btn-strip-auth">${ico('user', 14)} Guardar cuenta</button>`
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="plan-strip">
+        <div class="plan-strip-info">
+          <span class="badge badge-amber">${ico('lock', 13)} Prueba gratuita: ${used}/${FREE_QUESTION_LIMIT}</span>
+          <span>
+            ${
+              userLabel
+                ? `<strong>${userLabel}</strong> · `
+                : ''
+            }${remaining > 0 ? `Te quedan ${remaining} ${remaining === 1 ? 'pregunta gratuita' : 'preguntas gratuitas'}.` : 'Has completado las 5 preguntas gratuitas.'}
+          </span>
+        </div>
+        <div class="plan-strip-actions">
+          ${
+            !state.user
+              ? `<button class="btn btn-secondary btn-sm" id="btn-strip-auth">${ico('user', 14)} Acceso rápido</button>`
+              : ''
+          }
+          <button class="btn btn-primary btn-sm" id="btn-strip-upgrade">${ico('creditCard', 14)} Pack Completo · 14,99 €</button>
+        </div>
+      </div>
+    `;
+  }
+
   // ================= VIEW 1: HOME & SKILL TREE =================
   function renderHomeView() {
     const container = document.getElementById('view-home');
@@ -377,6 +494,7 @@
 
     container.innerHTML = `
       ${renderInstallBannerHtml()}
+      ${renderPlanStripHtml()}
       <div class="card hero-card">
         <div class="hero-top">
           <div style="min-width:0;">
@@ -497,6 +615,11 @@
     document.getElementById('btn-launch-quick').addEventListener('click', () => startSession('quick'));
     document.getElementById('btn-launch-sim-home').addEventListener('click', () => startSession('simulacro'));
     document.getElementById('btn-launch-review').addEventListener('click', () => startSession('review'));
+
+    const stripAuthBtn = document.getElementById('btn-strip-auth');
+    if (stripAuthBtn) stripAuthBtn.addEventListener('click', () => openAuthModal('register'));
+    const stripUpgradeBtn = document.getElementById('btn-strip-upgrade');
+    if (stripUpgradeBtn) stripUpgradeBtn.addEventListener('click', () => openPaywallModal('upgrade'));
 
     const bannerInstallBtn = document.getElementById('btn-banner-install');
     if (bannerInstallBtn) {
@@ -670,10 +793,45 @@
 
     const pushSupported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
     const pushPerm = pushSupported ? Notification.permission : 'unsupported';
+    const premium = isPremiumUser();
+    const freeUsed = Math.min(FREE_QUESTION_LIMIT, getFreeQuestionsUsed());
+    const providerNames = { google: 'Google / Gmail', apple: 'Apple / iPhone', email: 'Correo electrónico' };
 
     container.innerHTML = `
-      <!-- Daily Goal -->
+      <!-- Cuenta y Pack Completo -->
       <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">${ico('user', 18)} Cuenta de acceso y Pack Completo</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.82rem;">
+              ${
+                state.user
+                  ? `${escapeHtml(state.user.nombre)} ${escapeHtml(state.user.apellidos)} · ${escapeHtml(state.user.email)} · ${escapeHtml(state.user.telefono)} (${providerNames[state.user.auth_provider] || 'Correo'})`
+                  : 'Regístrate con Google, Apple o correo electrónico (solo nombre, apellidos, correo y teléfono).'
+              }
+            </p>
+          </div>
+          <span class="badge ${premium ? 'badge-success' : 'badge-amber'}">
+            ${premium ? 'Pack Completo · Activo' : `Prueba gratuita (${freeUsed}/${FREE_QUESTION_LIMIT})`}
+          </span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          ${
+            !state.user
+              ? `<button class="btn btn-secondary" id="btn-settings-auth">${ico('user', 16)} Registro rápido / Acceder</button>`
+              : `<button class="btn btn-secondary btn-sm" id="btn-settings-auth">${ico('user', 15)} Actualizar datos</button>
+                 <button class="btn btn-ghost btn-sm" id="btn-settings-logout">Cerrar sesión</button>`
+          }
+          ${
+            !premium
+              ? `<button class="btn btn-primary" id="btn-settings-upgrade">${ico('creditCard', 16)} Desbloquear Pack Completo (14,99 €)</button>`
+              : ''
+          }
+        </div>
+      </div>
+
+      <!-- Daily Goal -->
+      <div class="card section-gap">
         <div class="section-header">
           <div>
             <h2 class="section-title">${ico('target', 18)} Meta diaria de estudio</h2>
@@ -817,6 +975,20 @@
         </div>
       </div>
     `;
+
+    const settingsAuthBtn = document.getElementById('btn-settings-auth');
+    if (settingsAuthBtn) settingsAuthBtn.addEventListener('click', () => openAuthModal('register'));
+    const settingsUpgradeBtn = document.getElementById('btn-settings-upgrade');
+    if (settingsUpgradeBtn) settingsUpgradeBtn.addEventListener('click', () => openPaywallModal('upgrade'));
+    const settingsLogoutBtn = document.getElementById('btn-settings-logout');
+    if (settingsLogoutBtn) {
+      settingsLogoutBtn.addEventListener('click', () => {
+        saveUserCache(null);
+        localStorage.removeItem('ccse_local_premium');
+        showToast('Sesión cerrada en este dispositivo.', 'info');
+        renderCurrentView();
+      });
+    }
 
     container.querySelectorAll('[data-goal]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -1147,8 +1319,408 @@
     document.getElementById('lightbox-modal').classList.add('hidden');
   }
 
+  // ================= QUICK AUTH, PAYWALL (14,99 €) & LEGAL MODALS =================
+  function openAuthModal(initialTab = 'register', onSuccess = null) {
+    const modal = document.getElementById('auth-modal');
+    const content = document.getElementById('auth-modal-content');
+    let mode = initialTab === 'login' ? 'login' : 'register';
+    let provider = state.user?.auth_provider || 'email';
+
+    function render() {
+      if (mode === 'login') {
+        content.innerHTML = `
+          <div class="section-header">
+            <h2 class="section-title" id="auth-modal-title">${ico('user', 18)} Acceder a tu cuenta</h2>
+            <button class="btn btn-ghost btn-sm" id="close-auth-modal" aria-label="Cerrar">${ico('x', 16)}</button>
+          </div>
+          <p class="muted" style="margin:0 0 14px; font-size:0.84rem;">
+            Introduce el correo con el que te registraste para recuperar tu estado de acceso.
+          </p>
+          <form id="auth-login-form">
+            <div class="form-row">
+              <label for="login-email" style="font-weight:700; font-size:0.84rem;">Correo electrónico</label>
+              <input id="login-email" class="form-input" type="email" required placeholder="tu@correo.com" value="${escapeHtml(state.user?.email || '')}" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="margin-top:8px;">Acceder</button>
+          </form>
+          <div style="text-align:center; margin-top:14px;">
+            <button type="button" class="footer-link-btn" id="btn-auth-switch-register">¿No tienes cuenta? Registro rápido</button>
+          </div>
+        `;
+
+        document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
+        document.getElementById('btn-auth-switch-register').addEventListener('click', () => {
+          mode = 'register';
+          render();
+        });
+        document.getElementById('auth-login-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('login-email').value.trim();
+          try {
+            const res = await apiFetch('/api/auth/login', {
+              method: 'POST',
+              body: JSON.stringify({ email })
+            });
+            saveUserCache(res.user);
+            closeAuthModal();
+            renderCurrentView();
+            showToast(`Sesión iniciada como ${res.user.nombre} ${res.user.apellidos}.`, 'success');
+            if (typeof onSuccess === 'function') onSuccess(res.user);
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        });
+        return;
+      }
+
+      const providerBadge =
+        provider === 'google'
+          ? 'Google / Gmail seleccionado (OAuth listo)'
+          : provider === 'apple'
+          ? 'Apple / iPhone seleccionado (OAuth listo)'
+          : 'Registro con correo electrónico';
+
+      content.innerHTML = `
+        <div class="section-header">
+          <h2 class="section-title" id="auth-modal-title">${ico('user', 18)} Registro rápido</h2>
+          <button class="btn btn-ghost btn-sm" id="close-auth-modal" aria-label="Cerrar">${ico('x', 16)}</button>
+        </div>
+        <p class="muted" style="margin:0 0 12px; font-size:0.83rem;">
+          Elige tu método de acceso y completa únicamente tus 4 datos básicos.
+        </p>
+
+        <div class="oauth-stack">
+          <button type="button" class="btn btn-oauth ${provider === 'google' ? 'active-provider' : ''}" data-oauth="google">
+            ${ico('google', 16)} Continuar con Google / Gmail
+          </button>
+          <button type="button" class="btn btn-oauth is-apple ${provider === 'apple' ? 'active-provider' : ''}" data-oauth="apple">
+            ${ico('apple', 17)} Continuar con Apple / iPhone
+          </button>
+          <button type="button" class="btn btn-oauth ${provider === 'email' ? 'active-provider' : ''}" data-oauth="email">
+            ${ico('mail', 16)} Continuar con correo electrónico
+          </button>
+        </div>
+
+        <div class="auth-divider">${providerBadge}</div>
+
+        <form id="auth-register-form">
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="reg-nombre" style="font-weight:700; font-size:0.84rem;">Nombre</label>
+              <input id="reg-nombre" class="form-input" type="text" required maxlength="60" placeholder="Ej. Natalia" value="${escapeHtml(state.user?.nombre || '')}" />
+            </div>
+            <div class="form-row">
+              <label for="reg-apellidos" style="font-weight:700; font-size:0.84rem;">Apellidos</label>
+              <input id="reg-apellidos" class="form-input" type="text" required maxlength="80" placeholder="Ej. García López" value="${escapeHtml(state.user?.apellidos || '')}" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="reg-email" style="font-weight:700; font-size:0.84rem;">Correo electrónico</label>
+            <input id="reg-email" class="form-input" type="email" required placeholder="tu@correo.com" value="${escapeHtml(state.user?.email || '')}" />
+          </div>
+          <div class="form-row">
+            <label for="reg-telefono" style="font-weight:700; font-size:0.84rem;">Teléfono</label>
+            <input id="reg-telefono" class="form-input" type="tel" required placeholder="+34 600 000 000" value="${escapeHtml(state.user?.telefono || '')}" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="margin-top:6px;">Guardar y continuar</button>
+        </form>
+
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" class="footer-link-btn" id="btn-auth-switch-login">¿Ya tienes cuenta? Acceder por correo</button>
+        </div>
+      `;
+
+      document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
+      document.getElementById('btn-auth-switch-login').addEventListener('click', () => {
+        mode = 'login';
+        render();
+      });
+
+      content.querySelectorAll('[data-oauth]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          provider = btn.dataset.oauth;
+          if (provider === 'google' || provider === 'apple') {
+            try {
+              await apiFetch(`/api/auth/oauth/${provider}`);
+            } catch {
+              /* Continuar con captura mínima local */
+            }
+          }
+          render();
+          const nombreEl = document.getElementById('reg-nombre');
+          if (nombreEl) nombreEl.focus();
+        });
+      });
+
+      document.getElementById('auth-register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          nombre: document.getElementById('reg-nombre').value.trim(),
+          apellidos: document.getElementById('reg-apellidos').value.trim(),
+          email: document.getElementById('reg-email').value.trim(),
+          telefono: document.getElementById('reg-telefono').value.trim(),
+          auth_provider: provider,
+          preguntas_gratis_usadas: getFreeQuestionsUsed()
+        };
+        try {
+          const res = await apiFetch('/api/auth/register', {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          saveUserCache(res.user);
+          closeAuthModal();
+          renderCurrentView();
+          showToast(`Cuenta registrada correctamente para ${res.user.nombre}.`, 'success');
+          if (typeof onSuccess === 'function') onSuccess(res.user);
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    }
+
+    render();
+    modal.classList.remove('hidden');
+  }
+
+  function closeAuthModal() {
+    document.getElementById('auth-modal').classList.add('hidden');
+  }
+
+  function openPaywallModal(trigger = 'question6') {
+    const modal = document.getElementById('paywall-modal');
+    const content = document.getElementById('paywall-modal-content');
+
+    const subtitle =
+      trigger === 'simulacro'
+        ? 'El Simulacro Oficial completo (25 preguntas · 45 minutos) forma parte del Pack Completo.'
+        : trigger === 'question6' || trigger === 'limit'
+        ? 'Has completado las 5 preguntas gratuitas de prueba. Desbloquea el acceso completo para continuar con la pregunta 6 y las 300 preguntas oficiales.'
+        : 'Accede a todo el contenido oficial del examen CCSE sin límites ni cuotas recurrentes.';
+
+    content.innerHTML = `
+      <div class="section-header" style="margin-bottom:8px;">
+        <span class="badge badge-primary">${ico('shield', 13)} PACK COMPLETO · PAGO ÚNICO</span>
+        <button class="btn btn-ghost btn-sm" id="close-paywall-modal" aria-label="Cerrar">${ico('x', 16)}</button>
+      </div>
+
+      <h2 class="section-title" id="paywall-modal-title" style="font-size:1.22rem; margin-bottom:6px;">
+        Desbloquea CCSE Studio al completo
+      </h2>
+      <p class="muted" style="margin:0; font-size:0.86rem;">${subtitle}</p>
+
+      <div class="paywall-price-box">
+        <div>
+          <div class="paywall-price">14,99 €</div>
+          <div class="paywall-price-note">Pago único · Sin mensualidades ni renovaciones</div>
+        </div>
+        <span class="badge badge-success">Acceso completo</span>
+      </div>
+
+      <ul class="paywall-features">
+        <li>${ico('checkCircle', 16)}<span><strong>300 preguntas oficiales</strong> explicadas de las 5 tareas del CCSE</span></li>
+        <li>${ico('checkCircle', 16)}<span><strong>Simulacros oficiales ilimitados</strong> (25 preguntas · 45 min · criterio APTO 15/25)</span></li>
+        <li>${ico('checkCircle', 16)}<span><strong>Recursos visuales originales</strong> (mapas conceptuales vectoriales e ilustraciones IA)</span></li>
+        <li>${ico('checkCircle', 16)}<span><strong>Modo 100% offline</strong> en móvil y escritorio + repaso inteligente de fallos</span></li>
+        <li>${ico('checkCircle', 16)}<span><strong>Notificaciones push diarias</strong> anti-spam (17:00 – 18:00)</span></li>
+        <li>${ico('checkCircle', 16)}<span><strong>Soporte técnico</strong> ante incidencias de la aplicación</span></li>
+      </ul>
+
+      <button type="button" class="btn btn-primary btn-lg" id="btn-paywall-checkout">
+        ${ico('creditCard', 18)} Desbloquear Pack Completo — 14,99 €
+      </button>
+
+      ${
+        !state.user
+          ? `<button type="button" class="btn btn-secondary btn-lg" id="btn-paywall-register" style="margin-top:8px;">
+               ${ico('user', 16)} Registrar mis datos antes de pagar
+             </button>`
+          : `<p class="muted" style="text-align:center; font-size:0.78rem; margin:8px 0 0;">Cuenta activa: ${escapeHtml(state.user.email)}</p>`
+      }
+
+      <div class="paywall-test-box">
+        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">Modo prueba local (desbloqueo inmediato para test)</div>
+        <div class="paywall-test-row">
+          <input type="text" id="paywall-test-code" class="form-input" placeholder="Código: CCSE2026 o DEMO1499" />
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-paywall-apply-code">Aplicar</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-paywall-direct-test" style="margin-top:8px; width:100%;">
+          ${ico('unlock', 14)} Desbloquear en modo prueba local (is_premium = 1)
+        </button>
+      </div>
+    `;
+
+    document.getElementById('close-paywall-modal').addEventListener('click', closePaywallModal);
+
+    const regBtn = document.getElementById('btn-paywall-register');
+    if (regBtn) {
+      regBtn.addEventListener('click', () => {
+        closePaywallModal();
+        openAuthModal('register', () => openPaywallModal(trigger));
+      });
+    }
+
+    async function completeUnlock({ code = '', testMode = false }) {
+      try {
+        const res = await apiFetch('/api/billing/unlock-test', {
+          method: 'POST',
+          body: JSON.stringify({
+            userId: state.user?.id || null,
+            code,
+            testMode
+          })
+        });
+        if (res.user) {
+          saveUserCache(res.user);
+        } else {
+          localStorage.setItem('ccse_local_premium', '1');
+        }
+        closePaywallModal();
+        launchConfetti();
+        showToast('Pack Completo desbloqueado. Acceso ilimitado a las 300 preguntas y simulacros.', 'success');
+        renderCurrentView();
+
+        // Reanudar sesión o simulacro donde el usuario se quedó
+        if (state.pendingPaywallResume) {
+          const action = state.pendingPaywallResume;
+          state.pendingPaywallResume = null;
+          action();
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    document.getElementById('btn-paywall-checkout').addEventListener('click', async () => {
+      if (!state.user) {
+        closePaywallModal();
+        openAuthModal('register', () => openPaywallModal(trigger));
+        return;
+      }
+      try {
+        const res = await apiFetch('/api/billing/checkout', {
+          method: 'POST',
+          body: JSON.stringify({ userId: state.user.id })
+        });
+        if (res.gatewayConfigured && res.checkoutUrl) {
+          window.open(res.checkoutUrl, '_blank', 'noopener');
+        } else {
+          showToast(res.message || 'Pasarela lista para conectar (14,99 € pago único). Usa el desbloqueo local abajo para probar.', 'info');
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('btn-paywall-apply-code').addEventListener('click', () => {
+      const code = document.getElementById('paywall-test-code').value.trim();
+      if (!code) {
+        showToast('Introduce un código de prueba (ej. CCSE2026).', 'error');
+        return;
+      }
+      completeUnlock({ code, testMode: false });
+    });
+
+    document.getElementById('btn-paywall-direct-test').addEventListener('click', () => {
+      completeUnlock({ testMode: true });
+    });
+
+    modal.classList.remove('hidden');
+  }
+
+  function closePaywallModal() {
+    document.getElementById('paywall-modal').classList.add('hidden');
+  }
+
+  function openLegalModal(docType) {
+    const modal = document.getElementById('legal-modal');
+    const content = document.getElementById('legal-modal-content');
+
+    const docs = {
+      terms: {
+        title: 'Términos y Condiciones de Uso',
+        body: `
+          <h3>1. Objeto del servicio</h3>
+          <p>CCSE Studio es una aplicación educativa independiente diseñada para practicar y preparar los contenidos del examen de Conocimientos Constitucionales y Socioculturales de España (CCSE).</p>
+          <h3>2. Modalidad de acceso y precio (Pago único de 14,99 €)</h3>
+          <ul>
+            <li><strong>Prueba gratuita:</strong> Acceso sin coste a 5 preguntas interactivas con corrección inmediata y explicación.</li>
+            <li><strong>Pack Completo — 14,99 € (IVA incluido):</strong> Pago único, <strong>sin cuotas mensuales, sin suscripciones recurrentes y sin renovaciones automáticas</strong>. Incluye acceso a las 300 preguntas explicadas, simulacros oficiales ilimitados, recursos visuales originales, modo offline y notificaciones diarias.</li>
+          </ul>
+          <h3>3. Alcance del soporte técnico</h3>
+          <p>El acceso incluye <strong>soporte técnico exclusivamente ante incidencias de funcionamiento de la aplicación</strong> (instalación, acceso, sincronización o errores técnicos). En ningún caso incluye asesoría jurídica, tramitación de nacionalidad ni gestiones administrativas ante organismos públicos.</p>
+          <h3>4. Uso personal y propiedad intelectual</h3>
+          <p>La licencia de uso es personal e intransferible. Los diagramas vectoriales, ilustraciones generadas con IA, interfaz y código fuente de CCSE Studio son originales y están protegidos por la normativa de propiedad intelectual.</p>
+        `
+      },
+      independence: {
+        title: 'Aviso de Independencia',
+        body: `
+          <p><strong>CCSE Studio es una herramienta educativa independiente de estudio y apoyo.</strong> No está afiliada, patrocinada, asociada ni avalada oficialmente por el <strong>Instituto Cervantes</strong>, el Ministerio de Justicia ni ningún organismo o administración pública de España.</p>
+          <h3>Sobre el contenido educativo y recursos visuales</h3>
+          <ul>
+            <li>El programa temático de estudio se organiza en torno a las 5 tareas públicas del examen CCSE con fines exclusivamente formativos y de práctica autónoma.</li>
+            <li>Todos los mapas conceptuales vectoriales, diagramas institucionales e ilustraciones de apoyo incluidos en la aplicación son <strong>recursos originales</strong> creados específicamente para CCSE Studio, sin reproducir gráficos ni maquetación del manual oficial en PDF.</li>
+            <li>Para inscripción oficial al examen, tasas, fechas de convocatoria y trámites legales de nacionalidad, consulta siempre los canales oficiales del Instituto Cervantes y del Ministerio de Justicia.</li>
+          </ul>
+        `
+      },
+      privacy: {
+        title: 'Política de Privacidad',
+        body: `
+          <h3>1. Datos mínimos recopilados</h3>
+          <p>En CCSE Studio aplicamos el principio de minimización de datos. Para crear tu cuenta únicamente solicitamos cuatro datos:</p>
+          <ul>
+            <li>Nombre y Apellidos</li>
+            <li>Correo electrónico</li>
+            <li>Teléfono de contacto</li>
+          </ul>
+          <h3>2. Finalidad del tratamiento</h3>
+          <p>Estos datos se utilizan exclusivamente para identificar tu cuenta, recordar el desbloqueo del <strong>Pack Completo (pago único de 14,99 € sin cuotas mensuales)</strong> y atender exclusivamente solicitudes de <strong>soporte técnico por incidencias de la aplicación</strong>.</p>
+          <h3>3. Almacenamiento y no cesión a terceros</h3>
+          <p>Tus datos de registro y progreso se almacenan en la base de datos local de la aplicación (SQLite) y caché local de tu dispositivo (IndexedDB) para permitir el estudio offline. No vendemos ni cedemos tus datos personales a terceros con fines comerciales.</p>
+          <h3>4. Derechos del usuario</h3>
+          <p>Puedes ejercer en cualquier momento tus derechos de acceso, rectificación o supresión de tus datos desde la sección de Ajustes o escribiendo al canal de soporte técnico de la aplicación.</p>
+        `
+      }
+    };
+
+    const selected = docs[docType] || docs.terms;
+    content.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title" id="legal-modal-title">${ico('fileText', 18)} ${selected.title}</h2>
+        <button class="btn btn-ghost btn-sm" id="close-legal-modal" aria-label="Cerrar">${ico('x', 16)}</button>
+      </div>
+      <div class="legal-content">${selected.body}</div>
+      <div style="margin-top:16px; text-align:right;">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-legal-ok">Entendido</button>
+      </div>
+    `;
+
+    document.getElementById('close-legal-modal').addEventListener('click', closeLegalModal);
+    document.getElementById('btn-legal-ok').addEventListener('click', closeLegalModal);
+    modal.classList.remove('hidden');
+  }
+
+  function closeLegalModal() {
+    document.getElementById('legal-modal').classList.add('hidden');
+  }
+
   // ================= STUDY & SIMULACRO ENGINE =================
   async function startSession(mode, tarea = null) {
+    // Control del gancho gratuito (5 preguntas) y acceso al Simulacro completo
+    if (!isPremiumUser()) {
+      if (mode === 'simulacro') {
+        state.pendingPaywallResume = () => startSession('simulacro');
+        openPaywallModal('simulacro');
+        return;
+      }
+      if (getFreeQuestionsUsed() >= FREE_QUESTION_LIMIT) {
+        state.pendingPaywallResume = () => startSession(mode, tarea);
+        openPaywallModal('limit');
+        return;
+      }
+    }
+
     const count = mode === 'simulacro' ? 25 : mode === 'review' ? 15 : 10;
     let questions = [];
 
@@ -1458,6 +2030,7 @@
     };
     sess.revealed = true;
     sess.xpEarned += isCorrect ? 10 : 2;
+    await consumeFreeQuestion();
     renderArena();
 
     await OfflineDB.recordLocalProgress(state.activeProfileId, q.id, isCorrect);
@@ -1500,6 +2073,18 @@
     const sess = state.session;
     if (!sess) return;
     if (sess.index + 1 < sess.questions.length) {
+      // Gancho de 5 preguntas gratuitas: al intentar avanzar hacia la pregunta 6, mostrar Paywall (14,99 €)
+      if (!isPremiumUser() && getFreeQuestionsUsed() >= FREE_QUESTION_LIMIT) {
+        state.pendingPaywallResume = () => {
+          if (state.session && !state.session.finished) {
+            state.session.index++;
+            state.session.revealed = false;
+            renderArena();
+          }
+        };
+        openPaywallModal('question6');
+        return;
+      }
       sess.index++;
       sess.revealed = false;
       renderArena();
@@ -1731,6 +2316,18 @@
     document.getElementById('profile-modal').addEventListener('click', (e) => {
       if (e.target.id === 'profile-modal') closeProfileModal();
     });
+    document.getElementById('auth-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'auth-modal') closeAuthModal();
+    });
+    document.getElementById('paywall-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'paywall-modal') closePaywallModal();
+    });
+    document.getElementById('legal-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'legal-modal') closeLegalModal();
+    });
+    document.querySelectorAll('[data-legal]').forEach((btn) => {
+      btn.addEventListener('click', () => openLegalModal(btn.dataset.legal));
+    });
 
     document.getElementById('lightbox-close-btn').addEventListener('click', closeLightbox);
     document.getElementById('lightbox-zoom-btn').addEventListener('click', () => {
@@ -1766,6 +2363,18 @@
       if (e.key === 'Escape') {
         if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
           closeLightbox();
+          return;
+        }
+        if (!document.getElementById('legal-modal').classList.contains('hidden')) {
+          closeLegalModal();
+          return;
+        }
+        if (!document.getElementById('paywall-modal').classList.contains('hidden')) {
+          closePaywallModal();
+          return;
+        }
+        if (!document.getElementById('auth-modal').classList.contains('hidden')) {
+          closeAuthModal();
           return;
         }
         if (!document.getElementById('profile-modal').classList.contains('hidden')) {

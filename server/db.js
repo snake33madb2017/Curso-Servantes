@@ -122,6 +122,20 @@ function initDb(customPath) {
       last_notified_date TEXT DEFAULT NULL,
       FOREIGN KEY (profile_id) REFERENCES profiles(id) ON DELETE CASCADE
     );
+
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nombre TEXT NOT NULL,
+      apellidos TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      telefono TEXT NOT NULL,
+      auth_provider TEXT NOT NULL DEFAULT 'email',
+      is_premium INTEGER NOT NULL DEFAULT 0,
+      preguntas_gratis_usadas INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
   `);
 
   if (!customPath) {

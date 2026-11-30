@@ -1,4 +1,4 @@
-const APP_CACHE = 'ccse-studio-shell-v4';
+const APP_CACHE = 'ccse-studio-shell-v5';
 const IMAGES_CACHE = 'ccse-studio-images-v3';
 const API_CACHE = 'ccse-studio-api-v1';
 
