@@ -31,34 +31,92 @@ TAREA_TITLES = {
     5: 'Sociedad española',
 }
 
-# Mapeo por palabras clave para asociar nuestros 5 diagramas SVG educativos 100% originales
-# (sin copiar ninguna imagen del PDF oficial) a preguntas relevantes de cada tarea.
+# Mapeo ordenado por prioridad temática para asociar nuestros 13 recursos visuales 100% originales
+# (5 diagramas SVG propios + 8 ilustraciones editoriales generadas con IA en public/images/ccse/,
+# sin copiar ninguna imagen del PDF oficial).
 ORIGINAL_VISUAL_RULES = {
-    1: (
-        'images/ccse/t1-poderes-estado.svg',
-        ['monarquía parlamentaria', 'cortes generales', 'poder legislativo', 'poder ejecutivo',
-         'poder judicial', 'jefe del estado', 'constitución española', 'gobierno', 'congreso de los diputados', 'senado'],
-    ),
-    2: (
-        'images/ccse/t2-derechos-constitucion.svg',
-        ['mayoría de edad', 'discriminación', 'igualdad', 'huelga', 'enseñanza básica',
-         'educación primaria', 'vivienda', 'detención', 'defensor del pueblo', 'libertad ideológica'],
-    ),
-    3: (
-        'images/ccse/t3-organizacion-territorial.svg',
-        ['comunidades autónomas', 'ciudades autónomas', 'provincias', 'baleares', 'canarias',
-         'ceuta', 'melilla', 'capital', 'comunidad autónoma', 'península ibérica'],
-    ),
-    4: (
-        'images/ccse/t4-linea-tiempo-cultura.svg',
-        ['quijote', 'cervantes', 'constitución', '1812', 'generación del 27', 'garcía lorca',
-         'unión europea', '1986', 'siglo de oro', 'fiesta nacional'],
-    ),
-    5: (
-        'images/ccse/t5-servicios-sociedad.svg',
-        ['112', 'empadronamiento', 'dni', 'tie', 'extranjero', 'sanidad', 'tarjeta sanitaria',
-         'educación obligatoria', 'ayuntamiento', 'seguridad social', '016'],
-    ),
+    1: [
+        (
+            'images/ccse/t1-poderes-estado.svg',
+            ['monarquía parlamentaria', 'cortes generales', 'poder legislativo', 'poder ejecutivo',
+             'poder judicial', 'jefe del estado', 'tribunal constitucional', 'tribunal supremo'],
+        ),
+        (
+            'images/ccse/ai-t1-congreso-instituciones.jpg',
+            ['congreso', 'senado', 'constitución', 'gobierno', 'moncloa', 'zarzuela', 'rey',
+             'elecciones', 'voto', 'votar', 'partido político', 'ley', 'diputados', 'ministros', 'presupuestos'],
+        ),
+        (
+            'images/ccse/ai-t1-europa-civica.jpg',
+            ['unión europea', 'europea', 'onu', 'otan', 'internacional', 'bandera', 'lengua',
+             'cooficial', 'ayuntamiento', 'alcalde', 'policía', 'guardia civil', 'fuerzas armadas',
+             'defensor del pueblo', 'instituto', 'academia', 'sede electrónica'],
+        ),
+    ],
+    2: [
+        (
+            'images/ccse/t2-derechos-constitucion.svg',
+            ['mayoría de edad', 'detención', 'defensor del pueblo', 'impuestos', 'tributario',
+             'tortura', 'pena de muerte', 'jueces'],
+        ),
+        (
+            'images/ccse/ai-t2-derechos-igualdad.jpg',
+            ['igualdad', 'discriminación', 'libertad', 'huelga', 'religión', 'vivienda', 'salud',
+             'medio ambiente', 'enseñanza', 'educación', 'seguridad social', 'nacionalidad',
+             'ciudadanos', 'derecho', 'constitución'],
+        ),
+    ],
+    3: [
+        (
+            'images/ccse/ai-t3-geografia-paisajes.jpg',
+            ['río', 'monte', 'pico', 'teide', 'mulhacén', 'cordillera', 'pirineos', 'meseta',
+             'parque nacional', 'mar ', 'océano', 'clima', 'llanura', 'baleares', 'canarias', 'islas', 'montaña'],
+        ),
+        (
+            'images/ccse/t3-organizacion-territorial.svg',
+            ['comunidad autónoma', 'comunidades autónomas', 'ciudad autónoma', 'ciudades autónomas',
+             'provincia', 'capital', 'ceuta', 'melilla', 'dónde está', 'dónde están', 'península'],
+        ),
+    ],
+    4: [
+        (
+            'images/ccse/ai-t4-fiestas-gastronomia.jpg',
+            ['paella', 'tortilla', 'jamón', 'gazpacho', 'uvas', 'san juan', 'fallas', 'feria',
+             'san fermín', 'semana santa', 'navidad', 'reyes', 'fiesta', 'turrón', 'tapa',
+             'vino', 'aceite', 'gastronomía', 'plato', 'bebida', 'hogueras', 'carnaval'],
+        ),
+        (
+            'images/ccse/t4-linea-tiempo-cultura.svg',
+            ['quijote', 'cervantes', '1812', '1978', '1986', 'generación del 27', 'garcía lorca',
+             'siglo de oro', 'fiesta nacional', 'constitución', 'historia', 'transición'],
+        ),
+        (
+            'images/ccse/ai-t4-patrimonio-cultura.jpg',
+            ['alhambra', 'sagrada familia', 'gaudí', 'prado', 'velázquez', 'goya', 'picasso', 'dalí',
+             'cine', 'directora', 'actor', 'flamenco', 'guitarra', 'música', 'compositor', 'teatro',
+             'museo', 'patrimonio', 'catedral', 'novela', 'escritor', 'premio', 'tenis', 'deporte', 'científica'],
+        ),
+    ],
+    5: [
+        (
+            'images/ccse/t5-servicios-sociedad.svg',
+            ['112', '016', 'emergencias', 'empadronamiento', 'padrón', 'tarjeta sanitaria',
+             'educación obligatoria', '6 a 16', 'dni'],
+        ),
+        (
+            'images/ccse/ai-t5-tramites-movilidad.jpg',
+            ['tie', 'extranjero', 'conducir', 'carné', 'coche', 'dgt', 'ave', 'tren', 'metro',
+             'transporte', 'aeropuerto', 'pasaporte', 'registro civil', 'libro de familia',
+             'certificado', 'ayuntamiento', 'trámite', 'permiso'],
+        ),
+        (
+            'images/ccse/ai-t5-sanidad-educacion.jpg',
+            ['médico', 'hospital', 'centro de salud', 'farmacia', 'sanidad', 'escuela', 'escolar',
+             'universidad', 'eso', 'bachillerato', 'idiomas', 'trabajo', 'trabajadores', 'convenio',
+             'seguridad social', 'cotización', 'jubilación', 'reciclaje', 'consumidor', 'vivienda',
+             'horario', 'turismo', 'familia', 'niños'],
+        ),
+    ],
 }
 
 
@@ -241,14 +299,12 @@ def parse_questions_from_lines(all_lines):
 
 
 def pick_original_visual(tarea: int, pregunta: str, opciones: list) -> str | None:
-    rule = ORIGINAL_VISUAL_RULES.get(tarea)
-    if not rule:
-        return None
-    img_path, keywords = rule
+    rules = ORIGINAL_VISUAL_RULES.get(tarea, [])
     haystack = (pregunta + ' ' + ' '.join(opciones)).lower()
-    for kw in keywords:
-        if kw in haystack:
-            return img_path
+    for img_path, keywords in rules:
+        for kw in keywords:
+            if kw in haystack:
+                return img_path
     return None
 
 

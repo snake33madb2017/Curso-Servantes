@@ -1,301 +1,301 @@
 ﻿id,tarea,pregunta,opcion_a,opcion_b,opcion_c,respuesta_correcta,explicacion_corta,imagen
 1001,1,España es…,una monarquía parlamentaria.,una república federal.,una monarquía federal.,0,,images/ccse/t1-poderes-estado.svg
-1002,1,La ley fundamental de España se llama…,Constitución.,Ley básica.,Ordenamiento esencial.,0,,
-1003,1,"Según la Constitución española, la soberanía nacional reside en…",el pueblo español.,el Gobierno del Estado.,el Congreso de los Diputados.,0,,images/ccse/t1-poderes-estado.svg
-1004,1,El Instituto de las Mujeres es…,una institución europea.,un organismo español.,una ONG.,1,,
-1005,1,¿Cuándo puedo hacer los trámites en la sede electrónica?,En cualquier horario.,Únicamente por la mañana.,De lunes a viernes.,0,,
-1006,1,El castellano o español es lengua oficial…,en toda España.,solo donde no hay otras lenguas.,en toda la península ibérica.,0,,
-1007,1,¿Cuál de estas fuerzas de seguridad es de ámbito autonómico?,Policía local.,Guardia Civil.,Policía Foral de Navarra.,2,,
-1008,1,¿Qué fuerza de seguridad está en toda España?,La Policía Foral de Navarra.,El Cuerpo Nacional de Policía.,Los Mossos d’Esquadra.,1,,
+1002,1,La ley fundamental de España se llama…,Constitución.,Ley básica.,Ordenamiento esencial.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1003,1,"Según la Constitución española, la soberanía nacional reside en…",el pueblo español.,el Gobierno del Estado.,el Congreso de los Diputados.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1004,1,El Instituto de las Mujeres es…,una institución europea.,un organismo español.,una ONG.,1,,images/ccse/ai-t1-europa-civica.jpg
+1005,1,¿Cuándo puedo hacer los trámites en la sede electrónica?,En cualquier horario.,Únicamente por la mañana.,De lunes a viernes.,0,,images/ccse/ai-t1-europa-civica.jpg
+1006,1,El castellano o español es lengua oficial…,en toda España.,solo donde no hay otras lenguas.,en toda la península ibérica.,0,,images/ccse/ai-t1-europa-civica.jpg
+1007,1,¿Cuál de estas fuerzas de seguridad es de ámbito autonómico?,Policía local.,Guardia Civil.,Policía Foral de Navarra.,2,,images/ccse/ai-t1-europa-civica.jpg
+1008,1,¿Qué fuerza de seguridad está en toda España?,La Policía Foral de Navarra.,El Cuerpo Nacional de Policía.,Los Mossos d’Esquadra.,1,,images/ccse/ai-t1-europa-civica.jpg
 1009,1,"En la Constitución se establece la separación de poderes: el poder ejecutivo, el legislativo y el…",judicial.,informativo.,político.,0,,images/ccse/t1-poderes-estado.svg
-1010,1,La bandera de España debe utilizarse…,solo los días de fiesta oficial.,en todos los edificios públicos.,solo en actos del Gobierno español.,1,,images/ccse/t1-poderes-estado.svg
+1010,1,La bandera de España debe utilizarse…,solo los días de fiesta oficial.,en todos los edificios públicos.,solo en actos del Gobierno español.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
 1011,1,¿Quién es el jefe del Estado en España?,El presidente del Gobierno.,El rey.,El ministro de Economía.,1,,images/ccse/t1-poderes-estado.svg
-1012,1,La gestión de la sanidad es competencia de…,el Estado.,las comunidades autónomas.,los ayuntamientos.,1,,
-1013,1,¿Quién fue el primer presidente del Gobierno de España en democracia?,Mariano Rajoy.,Adolfo Suárez.,José Luis Rodríguez Zapatero.,1,,images/ccse/t1-poderes-estado.svg
+1012,1,La gestión de la sanidad es competencia de…,el Estado.,las comunidades autónomas.,los ayuntamientos.,1,,images/ccse/ai-t1-europa-civica.jpg
+1013,1,¿Quién fue el primer presidente del Gobierno de España en democracia?,Mariano Rajoy.,Adolfo Suárez.,José Luis Rodríguez Zapatero.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
 1014,1,¿Cuál de estos organismos se encarga de interpretar la Constitución?,El Poder Constitucional.,El Tribunal Constitucional.,El Consejo General del Poder Judicial.,1,,images/ccse/t1-poderes-estado.svg
-1015,1,¿Quién modera el funcionamiento de las instituciones españolas?,El presidente del Gobierno.,El rey.,El director de la Real Academia Española.,1,,images/ccse/t1-poderes-estado.svg
-1016,1,¿Cómo se llama la cámara de representación territorial en España?,Senado.,Diputación permanente.,Congreso de los Diputados.,0,,images/ccse/t1-poderes-estado.svg
+1015,1,¿Quién modera el funcionamiento de las instituciones españolas?,El presidente del Gobierno.,El rey.,El director de la Real Academia Española.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
+1016,1,¿Cómo se llama la cámara de representación territorial en España?,Senado.,Diputación permanente.,Congreso de los Diputados.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
 1017,1,¿Qué se necesita para hacer trámites por internet con la Administración?,Un pasaporte válido.,Una firma electrónica.,Una firma en papel.,1,,
-1018,1,¿Cómo se aprobó la Constitución?,Por imposición legal.,Por referéndum.,Por el Tribunal Constitucional.,1,,
-1019,1,¿Cómo se llama la ley más importante de cada comunidad autónoma?,Estatuto de Autonomía.,Normativa autonómica.,Ley de la comunidad.,0,,
-1020,1,Las instalaciones culturales y deportivas públicas son competencia del…,Ayuntamiento.,"Ministerio de Educación, Formación Profesional y Deportes.",Ministerio de Igualdad.,0,,
+1018,1,¿Cómo se aprobó la Constitución?,Por imposición legal.,Por referéndum.,Por el Tribunal Constitucional.,1,,images/ccse/t1-poderes-estado.svg
+1019,1,¿Cómo se llama la ley más importante de cada comunidad autónoma?,Estatuto de Autonomía.,Normativa autonómica.,Ley de la comunidad.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1020,1,Las instalaciones culturales y deportivas públicas son competencia del…,Ayuntamiento.,"Ministerio de Educación, Formación Profesional y Deportes.",Ministerio de Igualdad.,0,,images/ccse/ai-t1-europa-civica.jpg
 1021,1,¿Quién dirige la administración militar de España?,Los ayuntamientos.,El Gobierno.,Las Cortes Generales.,1,,images/ccse/t1-poderes-estado.svg
-1022,1,"¿Qué hay en las Islas Baleares, en vez de diputaciones?",Cabildos.,Consejos insulares.,Centros de diputados.,1,,
+1022,1,"¿Qué hay en las Islas Baleares, en vez de diputaciones?",Cabildos.,Consejos insulares.,Centros de diputados.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
 1023,1,¿Qué ciudad tiene más habitantes?,Sevilla.,Barcelona.,Zaragoza.,1,,
 1024,1,Las Cortes Generales representan…,al pueblo español.,a los partidos políticos.,a los ministros.,0,,images/ccse/t1-poderes-estado.svg
-1025,1,El Congreso de los Diputados y el Senado constituyen el poder…,ejecutivo.,legislativo.,judicial.,1,,images/ccse/t1-poderes-estado.svg
-1026,1,¿Cómo pueden los ciudadanos proponer nuevas leyes al Congreso?,Reuniendo 500 000 firmas.,Solicitándolo al rey.,Creando una asociación.,0,,
+1025,1,El Congreso de los Diputados y el Senado constituyen el poder…,ejecutivo.,legislativo.,judicial.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
+1026,1,¿Cómo pueden los ciudadanos proponer nuevas leyes al Congreso?,Reuniendo 500 000 firmas.,Solicitándolo al rey.,Creando una asociación.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
 1027,1,¿Cuántas comunidades autónomas hay en España?,8.,17.,25.,1,,
-1028,1,Los colores de la bandera española son…,blanco y rojo.,rojo y amarillo.,amarillo y blanco.,1,,
-1029,1,¿Dónde está la sede del Gobierno de España?,En Madrid.,En Barcelona.,En Sevilla.,0,,images/ccse/t1-poderes-estado.svg
-1030,1,La bandera azul con 12 estrellas amarillas en círculo es la bandera de…,la Unión Europea.,el Parlamento Europeo.,la Comisión de Europa.,0,,
-1031,1,En las elecciones municiales se vota a…,alcaldes y concejales,ministros y ministras.,diputados y senadores.,0,,images/ccse/t1-poderes-estado.svg
-1032,1,¿Qué lengua es oficial en el País Vasco?,El bable.,El aragonés.,El euskera.,2,,
-1033,1,Todos los españoles tienen el deber de conocer la lengua…,autonómica del Estado.,oficial del Estado.,local del Estado.,1,,
-1034,1,El aranés es una lengua cooficial que se habla en un pequeño territorio de…,Cataluña.,La Rioja.,Aragón.,0,,
-1035,1,"Las instituciones de una comunidad autónoma son: el consejo de gobierno, el presidente y…",el ayuntamiento.,la asamblea legislativa.,la delegación de gobierno.,1,,images/ccse/t1-poderes-estado.svg
-1036,1,¿Cuál de estas opciones es una lengua cooficial en alguna comunidad autónoma?,El gallego.,El aragonés.,El murciano.,0,,
-1037,1,¿Qué institución tiene como fin la promoción de la enseñanza de la lengua española y la difusión de la cultura en español?,El Instituto Nacional de Administración Pública.,El Instituto Nacional de Estadística.,El Instituto Cervantes.,2,,
-1038,1,¿Cuál de los siguientes organismos trabaja para conseguir la normalización lingüística?,El Institut Ramon Llull.,El Instituto Cervantes.,La Real Academia Española.,2,,
-1039,1,¿Dónde vive el presidente del Gobierno?,En el Palacio Real.,En el Palacio de la Zarzuela.,En el Palacio de la Moncloa.,2,,images/ccse/t1-poderes-estado.svg
-1040,1,¿Cuál de los siguientes cuerpos forma parte de las Fuerzas Armadas de España?,La Policía Foral.,La Guardia Civil.,El Ejército del Aire.,2,,
-1041,1,¿Quiénes forman parte del Gobierno?,Los ministros.,Los concejales.,Los alcaldes.,0,,images/ccse/t1-poderes-estado.svg
+1028,1,Los colores de la bandera española son…,blanco y rojo.,rojo y amarillo.,amarillo y blanco.,1,,images/ccse/ai-t1-europa-civica.jpg
+1029,1,¿Dónde está la sede del Gobierno de España?,En Madrid.,En Barcelona.,En Sevilla.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1030,1,La bandera azul con 12 estrellas amarillas en círculo es la bandera de…,la Unión Europea.,el Parlamento Europeo.,la Comisión de Europa.,0,,images/ccse/ai-t1-europa-civica.jpg
+1031,1,En las elecciones municiales se vota a…,alcaldes y concejales,ministros y ministras.,diputados y senadores.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1032,1,¿Qué lengua es oficial en el País Vasco?,El bable.,El aragonés.,El euskera.,2,,images/ccse/ai-t1-europa-civica.jpg
+1033,1,Todos los españoles tienen el deber de conocer la lengua…,autonómica del Estado.,oficial del Estado.,local del Estado.,1,,images/ccse/ai-t1-europa-civica.jpg
+1034,1,El aranés es una lengua cooficial que se habla en un pequeño territorio de…,Cataluña.,La Rioja.,Aragón.,0,,images/ccse/ai-t1-europa-civica.jpg
+1035,1,"Las instituciones de una comunidad autónoma son: el consejo de gobierno, el presidente y…",el ayuntamiento.,la asamblea legislativa.,la delegación de gobierno.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
+1036,1,¿Cuál de estas opciones es una lengua cooficial en alguna comunidad autónoma?,El gallego.,El aragonés.,El murciano.,0,,images/ccse/ai-t1-europa-civica.jpg
+1037,1,¿Qué institución tiene como fin la promoción de la enseñanza de la lengua española y la difusión de la cultura en español?,El Instituto Nacional de Administración Pública.,El Instituto Nacional de Estadística.,El Instituto Cervantes.,2,,images/ccse/ai-t1-europa-civica.jpg
+1038,1,¿Cuál de los siguientes organismos trabaja para conseguir la normalización lingüística?,El Institut Ramon Llull.,El Instituto Cervantes.,La Real Academia Española.,2,,images/ccse/ai-t1-europa-civica.jpg
+1039,1,¿Dónde vive el presidente del Gobierno?,En el Palacio Real.,En el Palacio de la Zarzuela.,En el Palacio de la Moncloa.,2,,images/ccse/ai-t1-congreso-instituciones.jpg
+1040,1,¿Cuál de los siguientes cuerpos forma parte de las Fuerzas Armadas de España?,La Policía Foral.,La Guardia Civil.,El Ejército del Aire.,2,,images/ccse/ai-t1-europa-civica.jpg
+1041,1,¿Quiénes forman parte del Gobierno?,Los ministros.,Los concejales.,Los alcaldes.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
 1042,1,España es un…,estado social y democrático de Derecho.,estado libre asociado.,estado confederado.,0,,
-1043,1,¿Cuál de las siguientes siglas corresponde a un partido político?,PP.,PIB.,UE.,0,,
-1044,1,"¿Qué título tiene la futura reina, hija del rey?",Princesa de Asturias.,Princesa de Aragón.,Duquesa de Alba.,0,,
-1045,1,¿Con qué rey se restaura la democracia en España después del régimen de Franco?,Con Carlos III.,Con Alfonso XIII.,Con Juan Carlos I.,2,,
-1046,1,¿En qué año se aprobó la Constitución española?,En 1957.,En 1978.,En 2001.,1,,images/ccse/t1-poderes-estado.svg
-1047,1,¿Cuántas comunidades autónomas tienen su propia bandera?,Ninguna.,Todas.,Las que tienen una lengua cooficial.,1,,
-1048,1,¿Qué organismo oficial atiende las quejas de los ciudadanos por el mal funcionamiento de las administraciones?,La Oficina de Atención al Consumidor.,La Policía Nacional.,El Defensor del Pueblo.,2,,
-1049,1,"¿Cuántas firmas, como mínimo, deben recoger los ciudadanos para poder presentar una proposición de ley?",250 000.,100 000.,500 000.,2,,
-1050,1,¿A cuál de las siguientes organizaciones internacionales pertenece España?,Comunidad de Estados Independientes (CEI).,Fondo Monetario Internacional (FMI).,Unión Económica Euroasiática (UEE).,1,,
+1043,1,¿Cuál de las siguientes siglas corresponde a un partido político?,PP.,PIB.,UE.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1044,1,"¿Qué título tiene la futura reina, hija del rey?",Princesa de Asturias.,Princesa de Aragón.,Duquesa de Alba.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1045,1,¿Con qué rey se restaura la democracia en España después del régimen de Franco?,Con Carlos III.,Con Alfonso XIII.,Con Juan Carlos I.,2,,images/ccse/ai-t1-congreso-instituciones.jpg
+1046,1,¿En qué año se aprobó la Constitución española?,En 1957.,En 1978.,En 2001.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
+1047,1,¿Cuántas comunidades autónomas tienen su propia bandera?,Ninguna.,Todas.,Las que tienen una lengua cooficial.,1,,images/ccse/ai-t1-europa-civica.jpg
+1048,1,¿Qué organismo oficial atiende las quejas de los ciudadanos por el mal funcionamiento de las administraciones?,La Oficina de Atención al Consumidor.,La Policía Nacional.,El Defensor del Pueblo.,2,,images/ccse/ai-t1-europa-civica.jpg
+1049,1,"¿Cuántas firmas, como mínimo, deben recoger los ciudadanos para poder presentar una proposición de ley?",250 000.,100 000.,500 000.,2,,images/ccse/ai-t1-congreso-instituciones.jpg
+1050,1,¿A cuál de las siguientes organizaciones internacionales pertenece España?,Comunidad de Estados Independientes (CEI).,Fondo Monetario Internacional (FMI).,Unión Económica Euroasiática (UEE).,1,,images/ccse/ai-t1-europa-civica.jpg
 1051,1,"En la organización de la Administración se distinguen tres niveles: central, autonómica y…",estatal.,regional.,local.,2,,
 1052,1,El poder legislativo corresponde...,al presidente y los ministros.,a los jueces y magistrados.,a los diputados y senadores.,2,,images/ccse/t1-poderes-estado.svg
-1053,1,¿Dónde vive el rey?,En el Palacio de la Moneda.,En el Palacio de la Zarzuela.,En el Palacio de la Moncloa.,1,,
+1053,1,¿Dónde vive el rey?,En el Palacio de la Moneda.,En el Palacio de la Zarzuela.,En el Palacio de la Moncloa.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
 1054,1,El nombre oficial del parlamento español es…,Cortes Generales.,Congreso de los Diputados.,Senado.,0,,images/ccse/t1-poderes-estado.svg
-1055,1,"El Instituto de Comercio Exterior de España, el Instituto de las Mujeres y la Dirección General de Tráfico…",son organismos autónomos.,dependen de ministerios.,son organismos internacionales.,1,,
+1055,1,"El Instituto de Comercio Exterior de España, el Instituto de las Mujeres y la Dirección General de Tráfico…",son organismos autónomos.,dependen de ministerios.,son organismos internacionales.,1,,images/ccse/ai-t1-europa-civica.jpg
 1056,1,¿Quién puede reinar en España?,Solo los hombres.,Solo las mujeres.,Tanto los hombres como las mujeres.,2,,
 1057,1,El Tribunal de Cuentas depende de…,la Presidencia del Gobierno.,las Cortes Generales.,el Ministerio de Hacienda.,1,,images/ccse/t1-poderes-estado.svg
-1058,1,"¿Quién es la tercera autoridad del Estado, después del rey y el presidente del Gobierno?",El presidente del Senado.,El ministro de Economía.,El presidente del Congreso de los Diputados.,2,,images/ccse/t1-poderes-estado.svg
-1059,1,¿Qué lengua cooficial se habla en las Islas Baleares?,Gallego.,Catalán.,Euskera.,1,,
-1060,1,"La Constitución defiende valores tales como la libertad, la igualdad, el pluralismo político y…",la justicia.,la solidaridad.,la fraternidad.,0,,
-1061,1,"Cuando una ley ya está aprobada, ¿qué necesita para poder aplicarse?",Nada.,Normas que la desarrollen.,Ser revisada por el Parlamento.,1,,
+1058,1,"¿Quién es la tercera autoridad del Estado, después del rey y el presidente del Gobierno?",El presidente del Senado.,El ministro de Economía.,El presidente del Congreso de los Diputados.,2,,images/ccse/ai-t1-congreso-instituciones.jpg
+1059,1,¿Qué lengua cooficial se habla en las Islas Baleares?,Gallego.,Catalán.,Euskera.,1,,images/ccse/ai-t1-europa-civica.jpg
+1060,1,"La Constitución defiende valores tales como la libertad, la igualdad, el pluralismo político y…",la justicia.,la solidaridad.,la fraternidad.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1061,1,"Cuando una ley ya está aprobada, ¿qué necesita para poder aplicarse?",Nada.,Normas que la desarrollen.,Ser revisada por el Parlamento.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
 1062,1,¿Cuántos habitantes hay en España?,95 millones.,49 millones.,67 millones.,1,,
 1063,1,¿Cuál de estos es un órgano consultivo del Gobierno de España?,El Parlamento Europeo.,El Consejo de Estado.,El Tribunal Constitucional.,1,,images/ccse/t1-poderes-estado.svg
-1064,1,¿Quién dirige la política interior y exterior de España?,El rey.,El Gobierno.,El Congreso de los Diputados.,1,,images/ccse/t1-poderes-estado.svg
+1064,1,¿Quién dirige la política interior y exterior de España?,El rey.,El Gobierno.,El Congreso de los Diputados.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
 1065,1,El Defensor del Pueblo depende de…,el Consejo de Ministros.,el Tribunal de Cuentas.,las Cortes Generales.,2,,images/ccse/t1-poderes-estado.svg
-1066,1,El Instituto Etxepare tiene como misión la difusión del…,euskera y la cultura vasca.,bable y la cultura cántabra.,gallego y la cultura galaica.,0,,
+1066,1,El Instituto Etxepare tiene como misión la difusión del…,euskera y la cultura vasca.,bable y la cultura cántabra.,gallego y la cultura galaica.,0,,images/ccse/ai-t1-europa-civica.jpg
 1067,1,¿Cuál de estas ciudades se encuentra entre las 10 más pobladas de España?,Cádiz.,Málaga.,Albacete.,1,,
 1068,1,¿Quién puede realizar trámites en línea ante la Administración Pública?,Jueces y magistrados.,Cualquier ciudadano.,Abogados colegiados.,1,,
-1069,1,¿Cómo se llama el rey de España?,Juan Carlos I.,Felipe VI.,Alfonso XIII.,1,,
+1069,1,¿Cómo se llama el rey de España?,Juan Carlos I.,Felipe VI.,Alfonso XIII.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
 1070,1,¿Cómo se llama el órgano de gobierno de los jueces y magistrados?,Tribunal Supremo.,Consejo General del Poder Judicial.,Consejo de Estado.,1,,images/ccse/t1-poderes-estado.svg
 1071,1,¿Quién aprueba los presupuestos generales del Estado?,Las Cortes Generales.,El Tribunal de Cuentas.,El Gobierno de España.,0,,images/ccse/t1-poderes-estado.svg
-1072,1,La Constitución española es…,la ley fundamental.,parte de otra ley.,una ley secundaria.,0,,images/ccse/t1-poderes-estado.svg
+1072,1,La Constitución española es…,la ley fundamental.,parte de otra ley.,una ley secundaria.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
 1073,1,Las Cortes Generales están compuestas por el Senado y…,el Congreso de los Diputados.,el Tribunal Supremo.,el Consejo de Estado.,0,,images/ccse/t1-poderes-estado.svg
 1074,1,¿Quién elabora las leyes?,El poder ejecutivo.,El poder legislativo.,El poder judicial.,1,,images/ccse/t1-poderes-estado.svg
-1075,1,La defensa de la integridad territorial de España corresponde a…,la Policía Nacional y la Guardia Civil.,las Fuerzas Armadas.,la Policía Nacional y las policías autonómicas.,1,,
-1076,1,El Ejército español participa desde 1989 en misiones de paz de la…,Organización de Estados Iberoamericanos (OEI).,Unión Europea Occidental (UEO).,Organización de las Naciones Unidas (ONU).,2,,
-1077,1,"¿Quién vigila puertos y aeropuertos, fronteras y costas?",La Guardia Civil.,La Policía local.,La Policía Nacional.,0,,
-1078,1,¿Quién hace el control de pasaportes en las fronteras de España?,La Guardia Civil.,La Policía local.,La Policía Nacional.,2,,
-1079,1,¿Cuál de los siguientes políticos ha sido presidente del Gobierno en España?,Manuel Fraga.,José María Aznar.,Yolanda Díaz.,1,,images/ccse/t1-poderes-estado.svg
-1080,1,¿Cómo se llama la policía autonómica de Cataluña?,Guardia Civil.,Ertzaintza.,Mossos d'Esquadra.,2,,
-1081,1,¿Cómo se llama la policía autonómica del País Vasco?,Ertzaintza.,Guardia Civil.,Mossos d'Esquadra.,0,,
-1082,1,¿Desde qué año es rey Felipe VI?,Desde 1975.,Desde 2014.,Desde 2020.,1,,
-1083,1,¿Quién regula el tráfico en los pueblos y ciudades?,La Guardia Civil.,Protección Civil.,La Policía Local.,2,,
-1084,1,¿Quién puede presentar una queja al Defensor del Pueblo?,Solo los ciudadanos legalmente residentes.,Solo los españoles mayores de 18 años.,"Todos los ciudadanos, españoles o extranjeros.",2,,
-1085,1,En España el voto en las elecciones es…,un derecho.,un deber.,una obligación.,0,,
-1086,1,¿Quién vigila el tráfico en las carreteras?,La Guardia Civil.,La Policía Nacional.,El Ejército de Tierra.,0,,
+1075,1,La defensa de la integridad territorial de España corresponde a…,la Policía Nacional y la Guardia Civil.,las Fuerzas Armadas.,la Policía Nacional y las policías autonómicas.,1,,images/ccse/ai-t1-europa-civica.jpg
+1076,1,El Ejército español participa desde 1989 en misiones de paz de la…,Organización de Estados Iberoamericanos (OEI).,Unión Europea Occidental (UEO).,Organización de las Naciones Unidas (ONU).,2,,images/ccse/ai-t1-europa-civica.jpg
+1077,1,"¿Quién vigila puertos y aeropuertos, fronteras y costas?",La Guardia Civil.,La Policía local.,La Policía Nacional.,0,,images/ccse/ai-t1-europa-civica.jpg
+1078,1,¿Quién hace el control de pasaportes en las fronteras de España?,La Guardia Civil.,La Policía local.,La Policía Nacional.,2,,images/ccse/ai-t1-europa-civica.jpg
+1079,1,¿Cuál de los siguientes políticos ha sido presidente del Gobierno en España?,Manuel Fraga.,José María Aznar.,Yolanda Díaz.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
+1080,1,¿Cómo se llama la policía autonómica de Cataluña?,Guardia Civil.,Ertzaintza.,Mossos d'Esquadra.,2,,images/ccse/ai-t1-europa-civica.jpg
+1081,1,¿Cómo se llama la policía autonómica del País Vasco?,Ertzaintza.,Guardia Civil.,Mossos d'Esquadra.,0,,images/ccse/ai-t1-europa-civica.jpg
+1082,1,¿Desde qué año es rey Felipe VI?,Desde 1975.,Desde 2014.,Desde 2020.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
+1083,1,¿Quién regula el tráfico en los pueblos y ciudades?,La Guardia Civil.,Protección Civil.,La Policía Local.,2,,images/ccse/ai-t1-europa-civica.jpg
+1084,1,¿Quién puede presentar una queja al Defensor del Pueblo?,Solo los ciudadanos legalmente residentes.,Solo los españoles mayores de 18 años.,"Todos los ciudadanos, españoles o extranjeros.",2,,images/ccse/ai-t1-europa-civica.jpg
+1085,1,En España el voto en las elecciones es…,un derecho.,un deber.,una obligación.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1086,1,¿Quién vigila el tráfico en las carreteras?,La Guardia Civil.,La Policía Nacional.,El Ejército de Tierra.,0,,images/ccse/ai-t1-europa-civica.jpg
 1087,1,¿Qué organismo se encarga de recaudar los impuestos?,El Tribunal de Cuentas.,La Agencia Tributaria.,El Consejo Económico y Social.,1,,
-1088,1,¿Dónde se publican las leyes nacionales?,En el boletín del Instituto Nacional de Estadística (INE).,En el Portal de la Administración Electrónica (PAe).,En el Boletín Oficial del Estado (BOE).,2,,
-1089,1,¿Cómo se llaman los órganos de gobierno que solo existen en Canarias?,Cabildos.,Consejos insulares.,Diputaciones.,0,,images/ccse/t1-poderes-estado.svg
-1090,1,¿Cuál de estos trámites administrativos puede realizarse en la sede electrónica?,Tramitar el DNI.,Renovar el pasaporte.,Pagar los impuestos.,2,,
+1088,1,¿Dónde se publican las leyes nacionales?,En el boletín del Instituto Nacional de Estadística (INE).,En el Portal de la Administración Electrónica (PAe).,En el Boletín Oficial del Estado (BOE).,2,,images/ccse/ai-t1-congreso-instituciones.jpg
+1089,1,¿Cómo se llaman los órganos de gobierno que solo existen en Canarias?,Cabildos.,Consejos insulares.,Diputaciones.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1090,1,¿Cuál de estos trámites administrativos puede realizarse en la sede electrónica?,Tramitar el DNI.,Renovar el pasaporte.,Pagar los impuestos.,2,,images/ccse/ai-t1-europa-civica.jpg
 1091,1,¿Cuál es el número de teléfono de información de la Administración General del Estado?,010.,060.,091.,1,,
 1092,1,España está organizada en…,cantones.,comunidades autónomas.,estados federales.,1,,
 1093,1,¿Cuántos partidos políticos hay en España?,Ninguno.,Uno.,Muchos.,2,,
-1094,1,¿Dónde tiene lugar la investidura del presidente del Gobierno?,En el Palacio de la Moncloa.,En el Congreso de los Diputados.,En el Senado.,1,,images/ccse/t1-poderes-estado.svg
-1095,1,¿Quién tiene el mando supremo de las Fuerzas Armadas?,El rey.,El presidente del Gobierno.,El ministro de Defensa.,0,,images/ccse/t1-poderes-estado.svg
-1096,1,¿Quién es el representante del Estado en una comunidad autónoma?,El presidente de la comunidad autónoma.,El delegado del Gobierno.,El presidente de la Asamblea autonómica.,1,,images/ccse/t1-poderes-estado.svg
+1094,1,¿Dónde tiene lugar la investidura del presidente del Gobierno?,En el Palacio de la Moncloa.,En el Congreso de los Diputados.,En el Senado.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
+1095,1,¿Quién tiene el mando supremo de las Fuerzas Armadas?,El rey.,El presidente del Gobierno.,El ministro de Defensa.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1096,1,¿Quién es el representante del Estado en una comunidad autónoma?,El presidente de la comunidad autónoma.,El delegado del Gobierno.,El presidente de la Asamblea autonómica.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
 1097,1,¿Cuántas provincias hay en España?,45.,50.,55.,1,,
-1098,1,La enseñanza de las lenguas cooficiales es competencia…,del Estado.,de la comunidad autónoma.,de la provincia.,1,,
+1098,1,La enseñanza de las lenguas cooficiales es competencia…,del Estado.,de la comunidad autónoma.,de la provincia.,1,,images/ccse/ai-t1-europa-civica.jpg
 1099,1,El poder ejecutivo corresponde…,al Gobierno del Estado.,al Congreso y al Senado.,a los jueces y magistrados.,0,,images/ccse/t1-poderes-estado.svg
 1100,1,¿Cuántas cámaras hay en el Parlamento español?,Una.,Dos.,Tres.,1,,
-1101,1,El suministro de agua y el alumbrado de las ciudades es competencia de…,el ayuntamiento.,el Gobierno autonómico.,el Ministerio de Obras Públicas y Urbanismo.,0,,images/ccse/t1-poderes-estado.svg
-1102,1,"En materias como nacionalidad, inmigración, emigración o extranjería solo tiene competencia…",el Estado.,las comunidades autónomas.,los ayuntamientos.,0,,
-1103,1,¿Cuántas mujeres han sido presidentas de Gobierno en España?,Ninguna.,Una.,Dos.,0,,images/ccse/t1-poderes-estado.svg
-1104,1,Las relaciones internacionales son competencia de…,el Estado.,las comunidades autónomas.,los ayuntamientos.,0,,
-1105,1,El Ayuntamiento está formado por el alcalde y…,los concejales.,los diputados.,los senadores.,0,,images/ccse/t1-poderes-estado.svg
-1106,1,¿Quiénes forman el gobierno de las comunidades autónomas?,El presidente y los ministros.,El alcalde y los concejales.,El presidente y los consejeros.,2,,images/ccse/t1-poderes-estado.svg
-1107,1,¿Cuál es el órgano de gobierno en los municipios?,El ayuntamiento.,La diputación.,El cabildo.,0,,images/ccse/t1-poderes-estado.svg
-1108,1,¿Cómo se llaman los órganos de gobierno de las provincias españolas?,Cabildos.,Consejos insulares.,Diputaciones.,2,,images/ccse/t1-poderes-estado.svg
+1101,1,El suministro de agua y el alumbrado de las ciudades es competencia de…,el ayuntamiento.,el Gobierno autonómico.,el Ministerio de Obras Públicas y Urbanismo.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1102,1,"En materias como nacionalidad, inmigración, emigración o extranjería solo tiene competencia…",el Estado.,las comunidades autónomas.,los ayuntamientos.,0,,images/ccse/ai-t1-europa-civica.jpg
+1103,1,¿Cuántas mujeres han sido presidentas de Gobierno en España?,Ninguna.,Una.,Dos.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1104,1,Las relaciones internacionales son competencia de…,el Estado.,las comunidades autónomas.,los ayuntamientos.,0,,images/ccse/ai-t1-europa-civica.jpg
+1105,1,El Ayuntamiento está formado por el alcalde y…,los concejales.,los diputados.,los senadores.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1106,1,¿Quiénes forman el gobierno de las comunidades autónomas?,El presidente y los ministros.,El alcalde y los concejales.,El presidente y los consejeros.,2,,images/ccse/ai-t1-congreso-instituciones.jpg
+1107,1,¿Cuál es el órgano de gobierno en los municipios?,El ayuntamiento.,La diputación.,El cabildo.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1108,1,¿Cómo se llaman los órganos de gobierno de las provincias españolas?,Cabildos.,Consejos insulares.,Diputaciones.,2,,images/ccse/ai-t1-congreso-instituciones.jpg
 1109,1,¿Cuál es el órgano superior del poder ejecutivo?,El Gobierno.,Las Fuerzas Armadas.,Las Cortes Generales.,0,,images/ccse/t1-poderes-estado.svg
 1110,1,El idioma español también se llama…,aragonés.,castellano.,leonés.,1,,
-1111,1,¿A quiénes se elige en las elecciones al Parlamento Europeo?,A los ministros europeos.,A los consejeros delegados.,A los eurodiputados.,2,,
-1112,1,Los españoles pueden votar a partir de los…,16 años.,18 años.,21 años.,1,,
-1113,1,Algunos ciudadanos extranjeros pueden votar en las elecciones…,municipales.,autonómicas.,generales.,0,,
+1111,1,¿A quiénes se elige en las elecciones al Parlamento Europeo?,A los ministros europeos.,A los consejeros delegados.,A los eurodiputados.,2,,images/ccse/ai-t1-congreso-instituciones.jpg
+1112,1,Los españoles pueden votar a partir de los…,16 años.,18 años.,21 años.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
+1113,1,Algunos ciudadanos extranjeros pueden votar en las elecciones…,municipales.,autonómicas.,generales.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
 1114,1,¿Quién controla la gestión financiera del Estado?,El Banco de España.,La Agencia Tributaria.,El Tribunal de Cuentas.,2,,
-1115,1,¿A quiénes se elige en las elecciones generales?,A los senadores y diputados.,A los eurodiputados.,A los concejales.,0,,images/ccse/t1-poderes-estado.svg
-1116,1,¿Cuántos miembros tiene el Congreso de los Diputados?,300.,350.,400.,1,,images/ccse/t1-poderes-estado.svg
+1115,1,¿A quiénes se elige en las elecciones generales?,A los senadores y diputados.,A los eurodiputados.,A los concejales.,0,,images/ccse/ai-t1-congreso-instituciones.jpg
+1116,1,¿Cuántos miembros tiene el Congreso de los Diputados?,300.,350.,400.,1,,images/ccse/ai-t1-congreso-instituciones.jpg
 1117,1,Los municipios y provincias forman parte de la Administración…,autonómica.,local.,central.,1,,
 1118,1,La comunidad autónoma más poblada de España es…,Andalucía.,Cataluña.,Castilla y León.,0,,
 1119,1,¿Cómo se llama la organización que defiende los intereses de los trabajadores?,Asociación.,Partido.,Sindicato.,2,,
 1120,1,¿Quién elige al presidente del Gobierno?,El Congreso de los Diputados.,El rey.,El Tribunal Supremo.,0,,images/ccse/t1-poderes-estado.svg
-2001,2,"En España, la Constitución obliga a todos los ciudadanos a practicar una religión.",Verdadero.,Falso.,,1,,
-2002,2,Los españoles que obtienen la nacionalidad por residencia deben esperar tres años para poder votar en las elecciones.,Verdadero.,Falso.,,1,,
-2003,2,"En España, la Constitución prohíbe la tortura y la pena de muerte.",Verdadero.,Falso.,,0,,
+2001,2,"En España, la Constitución obliga a todos los ciudadanos a practicar una religión.",Verdadero.,Falso.,,1,,images/ccse/ai-t2-derechos-igualdad.jpg
+2002,2,Los españoles que obtienen la nacionalidad por residencia deben esperar tres años para poder votar en las elecciones.,Verdadero.,Falso.,,1,,images/ccse/ai-t2-derechos-igualdad.jpg
+2003,2,"En España, la Constitución prohíbe la tortura y la pena de muerte.",Verdadero.,Falso.,,0,,images/ccse/t2-derechos-constitucion.svg
 2004,2,El funcionamiento de los partidos políticos tiene que ser democrático.,Verdadero.,Falso.,,0,,
 2005,2,Se puede obligar a alguien a decir cuáles son sus ideas políticas o religiosas.,Verdadero.,Falso.,,1,,
-2006,2,Se puede limitar a una persona el derecho a entrar y salir libremente de España por motivos ideológicos.,Verdadero.,Falso.,,1,,
-2007,2,La Educación Primaria (de 6 a 12 años) es gratuita y obligatoria.,Verdadero.,Falso.,,0,,images/ccse/t2-derechos-constitucion.svg
-2008,2,La Constitución garantiza el derecho de los españoles a una vivienda digna.,Verdadero.,Falso.,,0,,images/ccse/t2-derechos-constitucion.svg
+2006,2,Se puede limitar a una persona el derecho a entrar y salir libremente de España por motivos ideológicos.,Verdadero.,Falso.,,1,,images/ccse/ai-t2-derechos-igualdad.jpg
+2007,2,La Educación Primaria (de 6 a 12 años) es gratuita y obligatoria.,Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2008,2,La Constitución garantiza el derecho de los españoles a una vivienda digna.,Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
 2009,2,En España la policía puede entrar en cualquier casa sin resolución judicial en cualquier momento.,Verdadero.,Falso.,,1,,
 2010,2,"Se garantiza el secreto de las comunicaciones de los españoles, salvo resolución judicial.",Verdadero.,Falso.,,0,,
-2011,2,La Constitución reconoce el derecho de los ciudadanos a asociarse libremente.,Verdadero.,Falso.,,0,,
-2012,2,"Los profesores pueden enseñar con libertad, dentro de los límites de la Constitución.",Verdadero.,Falso.,,0,,
-2013,2,La Constitución reconoce únicamente los derechos fundamentales de los españoles.,Verdadero.,Falso.,,1,,
-2014,2,Los ciudadanos deben colaborar con los jueces si se lo piden.,Verdadero.,Falso.,,0,,
+2011,2,La Constitución reconoce el derecho de los ciudadanos a asociarse libremente.,Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2012,2,"Los profesores pueden enseñar con libertad, dentro de los límites de la Constitución.",Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2013,2,La Constitución reconoce únicamente los derechos fundamentales de los españoles.,Verdadero.,Falso.,,1,,images/ccse/ai-t2-derechos-igualdad.jpg
+2014,2,Los ciudadanos deben colaborar con los jueces si se lo piden.,Verdadero.,Falso.,,0,,images/ccse/t2-derechos-constitucion.svg
 2015,2,La ley limita el acceso de terceras personas a datos de carácter personal.,Verdadero.,Falso.,,0,,
-2016,2,La libertad de prensa está limitada por el respeto al honor de las personas.,Verdadero.,Falso.,,0,,
+2016,2,La libertad de prensa está limitada por el respeto al honor de las personas.,Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
 2017,2,En España las causas de separación y divorcio están reguladas por la ley.,Verdadero.,Falso,,0,,
 2018,2,La atención sanitaria gratuita es solo para personas mayores de 65 años.,Verdadero.,Falso.,,1,,
-2019,2,En España los hombres y las mujeres tienen los mismos derechos.,Verdadero,Falso.,,0,,
-2020,2,La enseñanza obligatoria consta de dos etapas: Educación Primaria y Educación Secundaria Obligatoria.,Verdadero,Falso,,0,,images/ccse/t2-derechos-constitucion.svg
-2021,2,En España hay una religión oficial.,Verdadero.,Falso.,,1,,
+2019,2,En España los hombres y las mujeres tienen los mismos derechos.,Verdadero,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2020,2,La enseñanza obligatoria consta de dos etapas: Educación Primaria y Educación Secundaria Obligatoria.,Verdadero,Falso,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2021,2,En España hay una religión oficial.,Verdadero.,Falso.,,1,,images/ccse/ai-t2-derechos-igualdad.jpg
 2022,2,La atención sanitaria pública es gratuita.,Verdadero.,Falso.,,0,,
-2023,2,La enseñanza básica en España es solo para los extranjeros.,Verdadero.,Falso.,,1,,images/ccse/t2-derechos-constitucion.svg
-2024,2,En España está reconocido el derecho de asociación.,Verdadero.,Falso.,,0,,
+2023,2,La enseñanza básica en España es solo para los extranjeros.,Verdadero.,Falso.,,1,,images/ccse/ai-t2-derechos-igualdad.jpg
+2024,2,En España está reconocido el derecho de asociación.,Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
 2025,2,Los sindicatos pueden participar en negociaciones con empresarios y con el Gobierno.,Verdadero.,Falso.,,0,,
-2026,2,Los trabajadores tienen derecho a hacer huelga.,Verdadero.,Falso.,,0,,images/ccse/t2-derechos-constitucion.svg
-2027,2,La libertad ideológica está garantizada solo en parte del territorio nacional.,Verdadero.,Falso.,,1,,images/ccse/t2-derechos-constitucion.svg
-2028,2,"Todos los ciudadanos tienen acceso al sistema de Seguridad Social público, excepto si están desempleados.",Verdadero.,Falso.,,1,,
-2029,2,"Todos tienen derecho a disfrutar de un medio ambiente adecuado para el desarrollo de la persona, así como el deber de conservarlo.",Verdadero.,Falso.,,0,,
-2030,2,"En España, los poderes públicos deben proteger la salud y promover el deporte.",Verdadero.,Falso.,,0,,
-2031,2,La enseñanza básica en España es obligatoria y gratuita.,Verdadero.,Falso.,,0,,images/ccse/t2-derechos-constitucion.svg
-2032,2,La ley prohíbe la discriminación por cualquier circunstancia personal o social.,Verdadero.,Falso.,,0,,images/ccse/t2-derechos-constitucion.svg
-2033,2,"En España, los ciudadanos pueden desplazarse libremente por todo el territorio nacional.",Verdadero.,Falso.,,0,,
-2034,2,Los jueces administran la justicia en España según las indicaciones del Gobierno.,Verdadero.,Falso.,,1,,
+2026,2,Los trabajadores tienen derecho a hacer huelga.,Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2027,2,La libertad ideológica está garantizada solo en parte del territorio nacional.,Verdadero.,Falso.,,1,,images/ccse/ai-t2-derechos-igualdad.jpg
+2028,2,"Todos los ciudadanos tienen acceso al sistema de Seguridad Social público, excepto si están desempleados.",Verdadero.,Falso.,,1,,images/ccse/ai-t2-derechos-igualdad.jpg
+2029,2,"Todos tienen derecho a disfrutar de un medio ambiente adecuado para el desarrollo de la persona, así como el deber de conservarlo.",Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2030,2,"En España, los poderes públicos deben proteger la salud y promover el deporte.",Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2031,2,La enseñanza básica en España es obligatoria y gratuita.,Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2032,2,La ley prohíbe la discriminación por cualquier circunstancia personal o social.,Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2033,2,"En España, los ciudadanos pueden desplazarse libremente por todo el territorio nacional.",Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+2034,2,Los jueces administran la justicia en España según las indicaciones del Gobierno.,Verdadero.,Falso.,,1,,images/ccse/t2-derechos-constitucion.svg
 2035,2,Los españoles deben ayudar en los casos de catástrofe o calamidad pública.,Verdadero.,Falso.,,0,,
-2036,2,En España los ciudadanos pueden elegir en qué ciudad quieren vivir.,Verdadero.,Falso.,,0,,
-3001,3,¿Dónde están Cáceres y Badajoz?,En el Principado de Asturias.,En Andalucía.,En Extremadura.,2,,
+2036,2,En España los ciudadanos pueden elegir en qué ciudad quieren vivir.,Verdadero.,Falso.,,0,,images/ccse/ai-t2-derechos-igualdad.jpg
+3001,3,¿Dónde están Cáceres y Badajoz?,En el Principado de Asturias.,En Andalucía.,En Extremadura.,2,,images/ccse/t3-organizacion-territorial.svg
 3002,3,¿Cuál es la capital la Comunidad Valenciana?,Alicante.,Castellón.,Valencia.,2,,images/ccse/t3-organizacion-territorial.svg
-3003,3,¿Dónde están las islas Baleares?,En el mar Cantábrico.,En el mar Mediterráneo.,En el océano Atlántico.,1,,images/ccse/t3-organizacion-territorial.svg
-3004,3,¿Cómo se llama la extensa llanura situada en el centro de la península ibérica?,Marisma.,Cordillera.,Meseta.,2,,images/ccse/t3-organizacion-territorial.svg
-3005,3,El parque nacional de Ordesa está en...,Aragón.,Navarra.,Castilla-La Mancha.,0,,
+3003,3,¿Dónde están las islas Baleares?,En el mar Cantábrico.,En el mar Mediterráneo.,En el océano Atlántico.,1,,images/ccse/ai-t3-geografia-paisajes.jpg
+3004,3,¿Cómo se llama la extensa llanura situada en el centro de la península ibérica?,Marisma.,Cordillera.,Meseta.,2,,images/ccse/ai-t3-geografia-paisajes.jpg
+3005,3,El parque nacional de Ordesa está en...,Aragón.,Navarra.,Castilla-La Mancha.,0,,images/ccse/ai-t3-geografia-paisajes.jpg
 3006,3,¿En qué comunidad autónoma están Guadalajara y Cuenca?,En Castilla y León.,En Castilla-La Mancha.,En Cantabria.,1,,images/ccse/t3-organizacion-territorial.svg
 3007,3,¿Qué comunidad autónoma tiene como capital Santiago de Compostela?,Galicia.,Asturias.,Cantabria.,0,,images/ccse/t3-organizacion-territorial.svg
-3008,3,¿Dónde está Almería?,En Andalucía.,En Canarias.,En Aragón.,0,,images/ccse/t3-organizacion-territorial.svg
+3008,3,¿Dónde está Almería?,En Andalucía.,En Canarias.,En Aragón.,0,,images/ccse/ai-t3-geografia-paisajes.jpg
 3009,3,La capital de la comunidad autónoma de Galicia es…,A Coruña.,Vigo.,Santiago de Compostela.,2,,images/ccse/t3-organizacion-territorial.svg
-3010,3,¿Cuál de estos ríos desemboca en el mar Mediterráneo?,El Tajo.,El Júcar.,El Duero.,1,,
-3011,3,¿Dónde está el monte Aneto?,En los Pirineos.,En el Sistema Central.,En Sierra Nevada.,0,,
+3010,3,¿Cuál de estos ríos desemboca en el mar Mediterráneo?,El Tajo.,El Júcar.,El Duero.,1,,images/ccse/ai-t3-geografia-paisajes.jpg
+3011,3,¿Dónde está el monte Aneto?,En los Pirineos.,En el Sistema Central.,En Sierra Nevada.,0,,images/ccse/ai-t3-geografia-paisajes.jpg
 3012,3,La ciudad de Vitoria es la sede administrativa de…,Navarra.,País Vasco.,La Rioja.,1,,
 3013,3,España se divide en…,departamentos y regiones.,comunidades y ciudades autónomas.,regiones autónomas y distritos.,1,,images/ccse/t3-organizacion-territorial.svg
-3014,3,El parque nacional de Aigüestortes está en...,Cataluña.,Aragón,Castilla y León.,0,,
+3014,3,El parque nacional de Aigüestortes está en...,Cataluña.,Aragón,Castilla y León.,0,,images/ccse/ai-t3-geografia-paisajes.jpg
 3015,3,En el norte de África están Ceuta y…,Almería.,Melilla.,Cádiz.,1,,images/ccse/t3-organizacion-territorial.svg
-3016,3,¿En qué lugar de España hay un clima que se caracteriza por inviernos fríos y veranos muy calurosos?,Canarias.,Comunidad Valenciana.,Madrid.,2,,images/ccse/t3-organizacion-territorial.svg
-3017,3,¿Cuál de estos ríos desemboca en el océano Atlántico?,El Guadalquivir.,El Manzanares.,El Júcar.,0,,
+3016,3,¿En qué lugar de España hay un clima que se caracteriza por inviernos fríos y veranos muy calurosos?,Canarias.,Comunidad Valenciana.,Madrid.,2,,images/ccse/ai-t3-geografia-paisajes.jpg
+3017,3,¿Cuál de estos ríos desemboca en el océano Atlántico?,El Guadalquivir.,El Manzanares.,El Júcar.,0,,images/ccse/ai-t3-geografia-paisajes.jpg
 3018,3,¿Cuál de estas provincias forma parte de la Comunidad de Castilla y León?,Burgos.,Huesca.,Guadalajara.,0,,images/ccse/t3-organizacion-territorial.svg
 3019,3,¿En qué comunidad autónoma está la ciudad de Huesca?,Castilla-La Mancha.,Aragón.,Extremadura.,1,,images/ccse/t3-organizacion-territorial.svg
-3020,3,Canarias tiene un clima…,mediterráneo.,oceánico.,subtropical.,2,,images/ccse/t3-organizacion-territorial.svg
-3021,3,El principal río que desemboca en el mar Mediterráneo es el…,Ebro.,Duero.,Tajo.,0,,
-3022,3,España está entre los países de Europa más…,lluviosos.,montañosos.,fríos.,1,,
-3023,3,¿En qué provincia está el parque nacional de Monfragüe?,En Cáceres.,En Murcia.,En Ciudad Real.,0,,
+3020,3,Canarias tiene un clima…,mediterráneo.,oceánico.,subtropical.,2,,images/ccse/ai-t3-geografia-paisajes.jpg
+3021,3,El principal río que desemboca en el mar Mediterráneo es el…,Ebro.,Duero.,Tajo.,0,,images/ccse/ai-t3-geografia-paisajes.jpg
+3022,3,España está entre los países de Europa más…,lluviosos.,montañosos.,fríos.,1,,images/ccse/ai-t3-geografia-paisajes.jpg
+3023,3,¿En qué provincia está el parque nacional de Monfragüe?,En Cáceres.,En Murcia.,En Ciudad Real.,0,,images/ccse/ai-t3-geografia-paisajes.jpg
 3024,3,¿Cuál es la capital de la comunidad autónoma de Extremadura?,Cáceres.,Badajoz.,Mérida.,2,,images/ccse/t3-organizacion-territorial.svg
 4001,4,Los personajes principales de la novela el Quijote son don Quijote y…,Don Juan.,Sancho Panza.,Doña Inés.,1,,images/ccse/t4-linea-tiempo-cultura.svg
-4002,4,¿Qué científica española es reconocida por sus investigaciones?,Almudena Grandes.,Montserrat Caballé.,Margarita Salas.,2,,
+4002,4,¿Qué científica española es reconocida por sus investigaciones?,Almudena Grandes.,Montserrat Caballé.,Margarita Salas.,2,,images/ccse/ai-t4-patrimonio-cultura.jpg
 4003,4,¿Quién escribió La casa de Bernarda Alba?,Federico García Lorca.,Miguel de Cervantes.,Antonio Machado.,0,,images/ccse/t4-linea-tiempo-cultura.svg
-4004,4,"¿Quién escribió Nada, una novela sobre la posguerra española?",Carmen Laforet.,Ana María Matute.,María Dueñas.,0,,
+4004,4,"¿Quién escribió Nada, una novela sobre la posguerra española?",Carmen Laforet.,Ana María Matute.,María Dueñas.,0,,images/ccse/ai-t4-patrimonio-cultura.jpg
 4005,4,¿Qué músico compuso El amor brujo?,Manuel de Falla.,Isaac Albéniz.,Joaquín Rodrigo.,0,,
-4006,4,¿Qué es típico en la Noche de San Juan?,Comer uvas.,Encender hogueras.,Regalar libros.,1,,
-4007,4,¿Cuál es el instrumento más característico de la música flamenca?,La gaita.,La guitarra.,El piano.,1,,
-4008,4,Isabel Coixet es una…,cantante pop.,bailarina clásica.,directora de cine.,2,,
+4006,4,¿Qué es típico en la Noche de San Juan?,Comer uvas.,Encender hogueras.,Regalar libros.,1,,images/ccse/ai-t4-fiestas-gastronomia.jpg
+4007,4,¿Cuál es el instrumento más característico de la música flamenca?,La gaita.,La guitarra.,El piano.,1,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4008,4,Isabel Coixet es una…,cantante pop.,bailarina clásica.,directora de cine.,2,,images/ccse/ai-t4-patrimonio-cultura.jpg
 4009,4,Una de las cantantes españolas más famosas actualmente es...,Rosalía.,Marisol.,Lola Flores.,0,,
-4010,4,¿En qué ciudad de España hay una mezquita que es Patrimonio de la Humanidad?,Santiago de Compostela.,Madrid.,Córdoba.,2,,
-4011,4,"¿En qué ciudad de España se encuentra La Alhambra, que es Patrimonio de la Humanidad?",En Sevilla.,En Córdoba.,En Granada.,2,,
-4012,4,¿Cuál es el nombre de la directora española que ha destacado por su mirada crítica y por modernizar el cine nacional?,Pilar Miró.,Sara Baras.,Penélope Cruz.,0,,
-4013,4,¿Qué novela de éxito ha escrito Irene Vallejo?,El infinito en un junco.,El tiempo entre costuras.,El camino.,0,,
-4014,4,¿Cómo se llama la mayor institución pública dedicada a la investigación en España?,Real Academia Española (RAE).,Consejo Superior de investigaciones Científicas (CSIC).,La sociedad General de Autores (SGAE).,1,,
+4010,4,¿En qué ciudad de España hay una mezquita que es Patrimonio de la Humanidad?,Santiago de Compostela.,Madrid.,Córdoba.,2,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4011,4,"¿En qué ciudad de España se encuentra La Alhambra, que es Patrimonio de la Humanidad?",En Sevilla.,En Córdoba.,En Granada.,2,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4012,4,¿Cuál es el nombre de la directora española que ha destacado por su mirada crítica y por modernizar el cine nacional?,Pilar Miró.,Sara Baras.,Penélope Cruz.,0,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4013,4,¿Qué novela de éxito ha escrito Irene Vallejo?,El infinito en un junco.,El tiempo entre costuras.,El camino.,0,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4014,4,¿Cómo se llama la mayor institución pública dedicada a la investigación en España?,Real Academia Española (RAE).,Consejo Superior de investigaciones Científicas (CSIC).,La sociedad General de Autores (SGAE).,1,,images/ccse/ai-t4-patrimonio-cultura.jpg
 4015,4,Paco de Lucía fue un famoso….,científico.,guitarrista.,pintor.,1,,
-4016,4,¿Qué celebramos el 24 de diciembre?,Carnaval.,Nochebuena.,San Juan.,1,,
-4017,4,Juan Mari Arzak es un famoso....,escritor.,músico,cocinero.,2,,
-4018,4,¿Quién fue Clara Campoamor?,Una defensora de los derechos de la mujer.,Una cantante lírica.,Una directora de cine.,0,,
-4019,4,¿Qué canciones típicas se cantan en Navidad?,Flamenco.,Villancicos.,Jotas.,1,,
+4016,4,¿Qué celebramos el 24 de diciembre?,Carnaval.,Nochebuena.,San Juan.,1,,images/ccse/ai-t4-fiestas-gastronomia.jpg
+4017,4,Juan Mari Arzak es un famoso....,escritor.,músico,cocinero.,2,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4018,4,¿Quién fue Clara Campoamor?,Una defensora de los derechos de la mujer.,Una cantante lírica.,Una directora de cine.,0,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4019,4,¿Qué canciones típicas se cantan en Navidad?,Flamenco.,Villancicos.,Jotas.,1,,images/ccse/ai-t4-fiestas-gastronomia.jpg
 4020,4,La Liga y la Copa del Rey son competiciones de…,natación.,atletismo.,fútbol.,2,,
-4021,4,¿Quién ha recibido el premio Nobel de Literatura?,María Zambrano.,Pablo Picasso.,Vicente Aleixandre.,2,,
-4022,4,¿Qué fiesta se celebra en Pamplona el 7 de julio?,Los sanfermines.,Las Fallas.,La Feria de Abril.,0,,
-4023,4,Teresa Perales y Daniel Molina son...,campeones paraolímpicos.,músicos famosos.,artistas de cine.,0,,
-4024,4,¿Qué toman los españoles la noche del 31 de diciembre para celebrar el cambio de año?,Lentejas.,Uvas.,Aceitunas.,1,,
+4021,4,¿Quién ha recibido el premio Nobel de Literatura?,María Zambrano.,Pablo Picasso.,Vicente Aleixandre.,2,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4022,4,¿Qué fiesta se celebra en Pamplona el 7 de julio?,Los sanfermines.,Las Fallas.,La Feria de Abril.,0,,images/ccse/ai-t4-fiestas-gastronomia.jpg
+4023,4,Teresa Perales y Daniel Molina son...,campeones paraolímpicos.,músicos famosos.,artistas de cine.,0,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4024,4,¿Qué toman los españoles la noche del 31 de diciembre para celebrar el cambio de año?,Lentejas.,Uvas.,Aceitunas.,1,,images/ccse/ai-t4-fiestas-gastronomia.jpg
 4025,4,¿Qué mujer es autora del cuadro La verbena?,Maruja Mallo.,Carmen Maura.,Clara Lago.,0,,
-4026,4,¿En qué museo español puedes ver el cuadro Guernica de Picasso?,Museo del Prado.,Museo Reina Sofía.,Museo Thyssen-Bornemisza.,1,,
-4027,4,¿Qué escritora española escribe en otra lengua oficial de España?,Mercè Rodoreda.,Almudena Grandes.,Ana María Matute.,0,,
+4026,4,¿En qué museo español puedes ver el cuadro Guernica de Picasso?,Museo del Prado.,Museo Reina Sofía.,Museo Thyssen-Bornemisza.,1,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4027,4,¿Qué escritora española escribe en otra lengua oficial de España?,Mercè Rodoreda.,Almudena Grandes.,Ana María Matute.,0,,images/ccse/ai-t4-patrimonio-cultura.jpg
 4028,4,¿Qué tres culturas convivieron en la España medieval?,"La cristiana, la judía y la musulmana.","La fenicia, la judía y la musulmana.","La griega, la cristiana y la judía.",0,,
 4029,4,El 6 de diciembre se celebra en España…,el Día de la Constitución.,la llegada de Colón a América.,el Día del Libro.,0,,images/ccse/t4-linea-tiempo-cultura.svg
 4030,4,"¿Qué ciudad fue un centro científico en Al-Ándalus, donde se estudiaba medicina y astronomía?",Barcelona.,Madrid.,Córdoba.,2,,
-4031,4,¿En qué ciudad española está el Museo Guggenheim?,Bilbao.,Madrid.,Valencia.,0,,
+4031,4,¿En qué ciudad española está el Museo Guggenheim?,Bilbao.,Madrid.,Valencia.,0,,images/ccse/ai-t4-patrimonio-cultura.jpg
 4032,4,El Premio Cervantes se da a…,actores.,escritores.,pintores.,1,,images/ccse/t4-linea-tiempo-cultura.svg
 4033,4,¿Qué premio reconoce a los mejores actores y películas?,Premio Goya.,Premio Nobel.,Premio Cervantes.,0,,images/ccse/t4-linea-tiempo-cultura.svg
 4034,4,"¿Qué premios promueven en España valores científicos, culturales y humanísticos?",Los Premios Cervantes.,Los Premios Princesa de Asturias.,Los Premios Goya.,1,,images/ccse/t4-linea-tiempo-cultura.svg
-4035,4,¿Cuál de estos deportes es muy popular en España?,El fútbol.,El esquí,El golf.,0,,
-4036,4,¿Cuál de estos deportistas juega al tenis?,Pau Gasol.,Carlos Sainz.,Carlos Alcaraz.,2,,
+4035,4,¿Cuál de estos deportes es muy popular en España?,El fútbol.,El esquí,El golf.,0,,images/ccse/ai-t4-patrimonio-cultura.jpg
+4036,4,¿Cuál de estos deportistas juega al tenis?,Pau Gasol.,Carlos Sainz.,Carlos Alcaraz.,2,,images/ccse/ai-t4-patrimonio-cultura.jpg
 5001,5,¿Qué documento deben solicitar los extranjeros para residir legalmente en España?,El Documento Nacional de Identidad (DNI).,La Tarjeta de Identidad de Extranjero (TIE).,El certificado de empadronamiento.,1,,images/ccse/t5-servicios-sociedad.svg
 5002,5,¿Cuál es el documento que certifica el lugar de residencia del titular?,El certificado de empadronamiento.,La partida de nacimiento.,El carné de conducir.,0,,images/ccse/t5-servicios-sociedad.svg
 5003,5,¿A qué sustituye el registro electrónico individual?,Al DNI.,Al permiso de conducir.,Al libro de familia.,2,,images/ccse/t5-servicios-sociedad.svg
-5004,5,¿Cuál es la edad mínima para conducir un coche en España?,16 años.,18 años.,20 años.,1,,
-5005,5,El carné de conducir se hace en…,la Dirección General de Tráfico (DGT).,la Policía Nacional.,el Registro Civil.,0,,
-5006,5,Para sacar el carné de conducir hay que aprobar…,un examen teórico.,un examen práctico.,un examen teórico y otro práctico.,2,,
-5007,5,¿Dónde se tramita el libro de familia?,En el Registro Civil.,En la Seguridad Social.,En las comisarías de policía.,0,,images/ccse/t5-servicios-sociedad.svg
+5004,5,¿Cuál es la edad mínima para conducir un coche en España?,16 años.,18 años.,20 años.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
+5005,5,El carné de conducir se hace en…,la Dirección General de Tráfico (DGT).,la Policía Nacional.,el Registro Civil.,0,,images/ccse/ai-t5-tramites-movilidad.jpg
+5006,5,Para sacar el carné de conducir hay que aprobar…,un examen teórico.,un examen práctico.,un examen teórico y otro práctico.,2,,images/ccse/ai-t5-tramites-movilidad.jpg
+5007,5,¿Dónde se tramita el libro de familia?,En el Registro Civil.,En la Seguridad Social.,En las comisarías de policía.,0,,images/ccse/ai-t5-tramites-movilidad.jpg
 5008,5,¿Cuál de estos canales de televisión es autonómico?,Telecinco.,Nova.,Canal Sur.,2,,
-5009,5,¿Cuánto dura el permiso de maternidad o paternidad?,12 semanas.,19 semanas.,22 semanas.,1,,
+5009,5,¿Cuánto dura el permiso de maternidad o paternidad?,12 semanas.,19 semanas.,22 semanas.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
 5010,5,"¿Cuál es la tasa máxima de alcohol en sangre permitida a los conductores, en gramos por litro (g/l)?","0,5.","0,7.","0,9.",0,,
-5011,5,¿Cuál es el tipo de residencia más habitual en España?,Casa rural.,Piso en un edificio de viviendas.,Chalé independiente.,1,,
+5011,5,¿Cuál es el tipo de residencia más habitual en España?,Casa rural.,Piso en un edificio de viviendas.,Chalé independiente.,1,,images/ccse/ai-t5-sanidad-educacion.jpg
 5012,5,¿Qué comunidad autónoma es conocida por la calidad de su aceite de oliva?,Cantabria.,Andalucía.,La Rioja.,1,,
-5013,5,¿Cómo se llama la revisión que deben pasar obligatoriamente los coches?,IBI (Impuesto sobre Bienes Inmuebles).,ITV (Inspección Técnica de Vehículos).,ITE (Inspección Técnica de Edificios).,1,,
+5013,5,¿Cómo se llama la revisión que deben pasar obligatoriamente los coches?,IBI (Impuesto sobre Bienes Inmuebles).,ITV (Inspección Técnica de Vehículos).,ITE (Inspección Técnica de Edificios).,1,,images/ccse/ai-t5-tramites-movilidad.jpg
 5014,5,El aperitivo que acompaña a la bebida en bares y restaurantes se llama...,bocadillo.,tapa.,primer plato.,1,,
 5015,5,¿Dónde se tramita la tarjeta sanitaria?,En la comisaría de policía.,En el centro de salud.,En el Ministerio de Sanidad.,1,,images/ccse/t5-servicios-sociedad.svg
-5016,5,¿Con cuántos hijos una familia es numerosa?,Con 1 hijo.,Con 2 hijos.,Con 3 hijos.,2,,
+5016,5,¿Con cuántos hijos una familia es numerosa?,Con 1 hijo.,Con 2 hijos.,Con 3 hijos.,2,,images/ccse/ai-t5-sanidad-educacion.jpg
 5017,5,En España está permitido el matrimonio…,solo entre personas del mismo sexo.,entre personas del mismo y diferente sexo.,solo entre personas de diferente sexo.,1,,
-5018,5,Los propietarios de perros deben registrarlos en…,el Ministerio de Justicia.,la comisaría de policía.,el Ayuntamiento.,2,,images/ccse/t5-servicios-sociedad.svg
+5018,5,Los propietarios de perros deben registrarlos en…,el Ministerio de Justicia.,la comisaría de policía.,el Ayuntamiento.,2,,images/ccse/ai-t5-tramites-movilidad.jpg
 5019,5,Los principales ingredientes de la tortilla española son huevos y…,pimientos.,patatas.,tomates.,1,,
 5020,5,¿Cuál es uno de los platos más conocidos internacionalmente de la gastronomía española?,Gazpacho.,Pizza.,Pasta.,0,,
 5021,5,¿Cuál de estos canales de televisión es público?,Tele 5.,La 1.,Antena 3.,1,,
 5022,5,"En una comunidad de vecinos, una de las normas es…",abrir la puerta al cartero.,no molestar con ruido.,limpiar los espacios comunes.,1,,
 5023,5,¿Cuál de estos es el principal ingrediente de la paella valenciana?,Arroz.,Chorizo.,Garbanzos.,0,,
 5024,5,La sidra es una bebida típica de…,Asturias.,Valencia.,Canarias.,0,,
-5025,5,"Los españoles tienen dos apellidos, el primero es…",obligatoriamente el de la madre.,obligatoriamente el del padre.,puede ser el de la madre o el del padre.,2,,images/ccse/t5-servicios-sociedad.svg
+5025,5,"Los españoles tienen dos apellidos, el primero es…",obligatoriamente el de la madre.,obligatoriamente el del padre.,puede ser el de la madre o el del padre.,2,,images/ccse/ai-t5-tramites-movilidad.jpg
 5026,5,La Fiesta Nacional de España es el…,6 de diciembre.,15 de agosto.,12 de octubre.,2,,
-5027,5,¿Qué días suelen cerrar la mayoría de las tiendas o el pequeño comercio?,Los lunes.,Los domingos.,Los sábados por la tarde.,1,,images/ccse/t5-servicios-sociedad.svg
-5028,5,¿Dónde se hace el pasaporte?,En el registro civil.,En una comisaría de policía.,En el Ayuntamiento.,1,,images/ccse/t5-servicios-sociedad.svg
+5027,5,¿Qué días suelen cerrar la mayoría de las tiendas o el pequeño comercio?,Los lunes.,Los domingos.,Los sábados por la tarde.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
+5028,5,¿Dónde se hace el pasaporte?,En el registro civil.,En una comisaría de policía.,En el Ayuntamiento.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
 5029,5,El Ministerio de Igualdad es el encargado de luchar contra la violencia de género y la…,separación.,discriminación.,solidaridad.,1,,
 5030,5,¿Qué comunidad autónoma es conocida por la calidad de sus cavas?,Galicia.,Cataluña.,Castilla-La Mancha.,1,,
 5031,5,¿Qué documento se necesita para recibir atención médica en la sanidad pública?,El pasaporte.,La tarjeta sanitaria.,El certificado de nacimiento.,1,,images/ccse/t5-servicios-sociedad.svg
-5032,5,"El horario de Canarias, con respecto a la Península, es de…",dos horas menos.,una hora menos.,una hora más.,1,,
-5033,5,Para acceder a la Universidad se debe superar una prueba de evaluación llamada…,Selectividad.,Examen preuniversitario.,Prueba de Acceso a la Universidad.,2,,
+5032,5,"El horario de Canarias, con respecto a la Península, es de…",dos horas menos.,una hora menos.,una hora más.,1,,images/ccse/ai-t5-sanidad-educacion.jpg
+5033,5,Para acceder a la Universidad se debe superar una prueba de evaluación llamada…,Selectividad.,Examen preuniversitario.,Prueba de Acceso a la Universidad.,2,,images/ccse/ai-t5-sanidad-educacion.jpg
 5034,5,¿Cuál de estos productos necesita importar España de otros países?,Petróleo.,Aceite de oliva.,Medicamentos.,0,,
-5035,5,¿Qué tipo de impuestos tienen que pagar los ciudadanos en España?,Impuestos directos como el IRPF.,Impuestos indirectos como el IVA.,Impuestos directos e indirectos.,2,,images/ccse/t5-servicios-sociedad.svg
-5036,5,Los adultos sin Bachillerato pueden estudiar en la Universidad haciendo una prueba especial a partir de los…,18 años.,23 años.,25 años.,2,,
+5035,5,¿Qué tipo de impuestos tienen que pagar los ciudadanos en España?,Impuestos directos como el IRPF.,Impuestos indirectos como el IVA.,Impuestos directos e indirectos.,2,,images/ccse/ai-t5-tramites-movilidad.jpg
+5036,5,Los adultos sin Bachillerato pueden estudiar en la Universidad haciendo una prueba especial a partir de los…,18 años.,23 años.,25 años.,2,,images/ccse/ai-t5-sanidad-educacion.jpg
 5037,5,"¿Dónde puede encontrarse la siguiente norma «No pisar el césped, ni arrancar flores»?",En zonas de recreo.,En los teatros.,En los estadios de fútbol.,0,,
-5038,5,El Bachillerato en España…,es obligatorio.,se compone de dos cursos académicos.,es la enseñanza a alumnos de 14 a 16 años.,1,,
+5038,5,El Bachillerato en España…,es obligatorio.,se compone de dos cursos académicos.,es la enseñanza a alumnos de 14 a 16 años.,1,,images/ccse/ai-t5-sanidad-educacion.jpg
 5039,5,El Impuesto sobre el Valor Añadido (IVA) forma parte de los…,Impuestos indirectos.,Impuestos sobre la renta.,Impuestos sobre sociedades.,0,,
-5040,5,¿Qué número reciben los trabajadores al comenzar su primer empleo?,El de la Seguridad Social.,El del pasaporte.,El número de servicio.,0,,images/ccse/t5-servicios-sociedad.svg
-5041,5,Los colegios públicos…,pueden decidir su número de plazas.,pueden contratar a los profesores que quieran.,son gratuitos.,2,,
+5040,5,¿Qué número reciben los trabajadores al comenzar su primer empleo?,El de la Seguridad Social.,El del pasaporte.,El número de servicio.,0,,images/ccse/ai-t5-tramites-movilidad.jpg
+5041,5,Los colegios públicos…,pueden decidir su número de plazas.,pueden contratar a los profesores que quieran.,son gratuitos.,2,,images/ccse/ai-t5-sanidad-educacion.jpg
 5042,5,¿Cuál de estos puertos es uno de los principales de España?,Tenerife.,Alicante.,Algeciras.,2,,
 5043,5,Un colegio concertado es un colegio privado que…,recibe dinero de la Administración.,financian los padres de los alumnos.,recibe dinero de los bancos.,0,,
 5044,5,España exporta productos principalmente a países…,de Hispanoamérica.,de la Unión Europea.,del norte de África.,1,,
-5045,5,Las bibliotecas públicas son gratuitas para…,todos.,los parados.,los niños.,0,,
+5045,5,Las bibliotecas públicas son gratuitas para…,todos.,los parados.,los niños.,0,,images/ccse/ai-t5-sanidad-educacion.jpg
 5046,5,¿Cuál de estos productos exporta España más que importa?,Gas.,Ropa.,Calzado.,2,,
-5047,5,Una persona mayor de 18 años puede obtener el título de Graduado en Educación Secundaria Obligatoria en…,un Centro de Educación de Personas Adultas.,un centro de enseñanza primaria.,una universidad.,0,,
+5047,5,Una persona mayor de 18 años puede obtener el título de Graduado en Educación Secundaria Obligatoria en…,un Centro de Educación de Personas Adultas.,un centro de enseñanza primaria.,una universidad.,0,,images/ccse/ai-t5-sanidad-educacion.jpg
 5048,5,La formación profesional…,es para mayores de 25 años.,puede ser de grado medio o superior.,es obligatoria.,1,,
-5049,5,¿Adónde vamos para ver al médico de familia o al pediatra?,Al hospital.,Al centro de salud.,A la farmacia.,1,,
+5049,5,¿Adónde vamos para ver al médico de familia o al pediatra?,Al hospital.,Al centro de salud.,A la farmacia.,1,,images/ccse/ai-t5-sanidad-educacion.jpg
 5050,5,¿Para cuántos años vale la tarjeta sanitaria europea?,Para un año.,Para dos años.,Para 10 años.,1,,images/ccse/t5-servicios-sociedad.svg
 5051,5,¿A qué hora se cena normalmente en España?,A las 18 h.,A las 23 h.,A las 21 o 22 h.,2,,
 5052,5,¿Cuál es el número de teléfono único para cualquier emergencia?,060.,112.,911.,1,,images/ccse/t5-servicios-sociedad.svg
 5053,5,¿Cuál de estos periódicos se publica a nivel nacional?,El Diario Vasco.,El País.,La Voz de Galicia.,1,,
-5054,5,¿Dónde se venden sellos y tabaco?,En el quiosco.,En la farmacia.,En el estanco.,2,,
-5055,5,¿Cuándo se puede llamar al número de teléfono para atención a víctimas de violencia de género?,Las 24 horas del día.,En horario de mañana.,De lunes a viernes.,0,,
+5054,5,¿Dónde se venden sellos y tabaco?,En el quiosco.,En la farmacia.,En el estanco.,2,,images/ccse/ai-t5-sanidad-educacion.jpg
+5055,5,¿Cuándo se puede llamar al número de teléfono para atención a víctimas de violencia de género?,Las 24 horas del día.,En horario de mañana.,De lunes a viernes.,0,,images/ccse/ai-t5-sanidad-educacion.jpg
 5056,5,La organización que trabaja para conseguir la integración de las personas con discapacidad visual es…,la ONCE.,Unicef.,Cáritas.,0,,
 5057,5,El Camino de Santiago es…,Patrimonio de la Humanidad.,una vía de ferrocarril.,una ruta para excursionistas.,0,,
 5058,5,¿Cuál es el canal de televisión estatal que transmite noticias de actualidad nacional e internacional continuamente?,Teledeporte.,La 1.,Canal 24 horas.,2,,
 5059,5,El teléfono gratuito para las víctimas de violencia de género es el…,091.,112.,016.,2,,images/ccse/t5-servicios-sociedad.svg
-5060,5,"En España, la red de trenes puede ser de larga distancia, de media distancia y…",de cercanías.,rural.,transnacional.,0,,
-5061,5,¿Qué está prohibido en la puerta de un colegio?,Fumar un cigarrillo.,Conducir un coche.,Vender refrescos.,0,,
-5062,5,¿Qué título se obtiene al finalizar un ciclo de grado medio de Formación Profesional?,Bachiller.,Técnico.,Graduado en ESO.,1,,images/ccse/t5-servicios-sociedad.svg
-5063,5,¿Qué título se obtiene tras realizar una tesis doctoral en España?,Máster.,Graduado.,Doctor.,2,,images/ccse/t5-servicios-sociedad.svg
-5064,5,¿Dónde se compran las medicinas con receta?,En el hospital,En el centro de salud.,En la farmacia.,2,,
+5060,5,"En España, la red de trenes puede ser de larga distancia, de media distancia y…",de cercanías.,rural.,transnacional.,0,,images/ccse/ai-t5-tramites-movilidad.jpg
+5061,5,¿Qué está prohibido en la puerta de un colegio?,Fumar un cigarrillo.,Conducir un coche.,Vender refrescos.,0,,images/ccse/ai-t5-tramites-movilidad.jpg
+5062,5,¿Qué título se obtiene al finalizar un ciclo de grado medio de Formación Profesional?,Bachiller.,Técnico.,Graduado en ESO.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
+5063,5,¿Qué título se obtiene tras realizar una tesis doctoral en España?,Máster.,Graduado.,Doctor.,2,,images/ccse/ai-t5-tramites-movilidad.jpg
+5064,5,¿Dónde se compran las medicinas con receta?,En el hospital,En el centro de salud.,En la farmacia.,2,,images/ccse/ai-t5-sanidad-educacion.jpg
 5065,5,¿Cuál de estas tres recomendaciones podemos encontrar en un parque?,No pisar el césped.,Se recomienda pagar el billete con el dinero justo.,Respetar las normas sobre equipaje.,0,,
-5066,5,¿Cuál de las siguientes cosas es obligatoria para el propietario de un coche en España?,El garaje,El seguro.,La alarma.,1,,
-5067,5,El aeropuerto Adolfo Suárez está en…,Barcelona.,Madrid,Bilbao.,1,,
-5068,5,En un coche es obligatorio el uso del cinturón de seguridad...,solo en el asiento del conductor.,en los asientos delanteros.,en todos los asientos.,2,,
+5066,5,¿Cuál de las siguientes cosas es obligatoria para el propietario de un coche en España?,El garaje,El seguro.,La alarma.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
+5067,5,El aeropuerto Adolfo Suárez está en…,Barcelona.,Madrid,Bilbao.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
+5068,5,En un coche es obligatorio el uso del cinturón de seguridad...,solo en el asiento del conductor.,en los asientos delanteros.,en todos los asientos.,2,,images/ccse/ai-t5-tramites-movilidad.jpg
 5069,5,¿Cuál es el límite de velocidad en autopista?,90 km/h.,120 km/h.,150 km/h.,1,,
-5070,5,Ceder el asiento a las personas con movilidad reducida es una norma que encontramos indicada en…,el transporte público.,las bibliotecas.,los museos.,0,,
-5071,5,¿Cuál es el medio de transporte público que tiene una luz verde encendida si está libre?,El autobús.,El taxi.,El tranvía.,1,,images/ccse/t5-servicios-sociedad.svg
-5072,5,¿Qué debes hacer si tienes un perro?,Pasearlo sin correa.,Ponerle un microchip y vacunarlo,No recoger sus excrementos.,1,,images/ccse/t5-servicios-sociedad.svg
-5073,5,Los españoles necesitan el pasaporte para viajar a…,Italia.,China.,Alemania.,1,,
+5070,5,Ceder el asiento a las personas con movilidad reducida es una norma que encontramos indicada en…,el transporte público.,las bibliotecas.,los museos.,0,,images/ccse/ai-t5-tramites-movilidad.jpg
+5071,5,¿Cuál es el medio de transporte público que tiene una luz verde encendida si está libre?,El autobús.,El taxi.,El tranvía.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
+5072,5,¿Qué debes hacer si tienes un perro?,Pasearlo sin correa.,Ponerle un microchip y vacunarlo,No recoger sus excrementos.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
+5073,5,Los españoles necesitan el pasaporte para viajar a…,Italia.,China.,Alemania.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
 5074,5,¿Cuál es la edad mínima para trabajar en España?,16 años.,18 años.,21 años.,0,,
-5075,5,¿Cuál es el sector de mayor peso en la economía española?,Agricultura.,Servicios.,Construcción.,1,,
+5075,5,¿Cuál es el sector de mayor peso en la economía española?,Agricultura.,Servicios.,Construcción.,1,,images/ccse/ai-t5-sanidad-educacion.jpg
 5076,5,España es innovadora en el sector de…,la ingeniería aeroespacial.,las energías renovables.,la energía nuclear.,1,,
-5077,5,¿Cómo se llama la ley laboral más importante de España?,La Constitución.,El Estatuto de los Trabajadores.,El Servicio Público de Empleo Estatal.,1,,
-5078,5,¿Cuál de estos establecimientos está abierto 24 horas si es necesario?,Farmacia.,Pescadería.,Librería.,0,,
-5079,5,La educación infantil en España…,es obligatoria.,tiene dos ciclos.,empieza a los 4 años.,1,,images/ccse/t5-servicios-sociedad.svg
-5080,5,¿Cuándo empieza el calendario escolar?,En agosto.,En septiembre.,En octubre.,1,,images/ccse/t5-servicios-sociedad.svg
-5081,5,Las Escuelas Oficiales de Idiomas…,son centros de enseñanza privada.,son para mayores de 16 años.,dependen del Instituto Cervantes.,1,,
-5082,5,¿Cuál es el documento que recoge los años de cotización a la Seguridad Social?,Informe de vida laboral.,Recibo de finiquito.,Certificado de profesionalidad.,0,,images/ccse/t5-servicios-sociedad.svg
-5083,5,Los convenios colectivos de una empresa son los que se firman con los representantes de los trabajadores sobre…,las condiciones laborales.,el futuro de la empresa.,la relación con los clientes.,0,,
-5084,5,¿En cuál de estos sectores destaca España?,En el turismo.,En la industria automovilística.,En tecnología digital.,0,,
+5077,5,¿Cómo se llama la ley laboral más importante de España?,La Constitución.,El Estatuto de los Trabajadores.,El Servicio Público de Empleo Estatal.,1,,images/ccse/ai-t5-sanidad-educacion.jpg
+5078,5,¿Cuál de estos establecimientos está abierto 24 horas si es necesario?,Farmacia.,Pescadería.,Librería.,0,,images/ccse/ai-t5-sanidad-educacion.jpg
+5079,5,La educación infantil en España…,es obligatoria.,tiene dos ciclos.,empieza a los 4 años.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
+5080,5,¿Cuándo empieza el calendario escolar?,En agosto.,En septiembre.,En octubre.,1,,images/ccse/ai-t5-tramites-movilidad.jpg
+5081,5,Las Escuelas Oficiales de Idiomas…,son centros de enseñanza privada.,son para mayores de 16 años.,dependen del Instituto Cervantes.,1,,images/ccse/ai-t5-sanidad-educacion.jpg
+5082,5,¿Cuál es el documento que recoge los años de cotización a la Seguridad Social?,Informe de vida laboral.,Recibo de finiquito.,Certificado de profesionalidad.,0,,images/ccse/ai-t5-tramites-movilidad.jpg
+5083,5,Los convenios colectivos de una empresa son los que se firman con los representantes de los trabajadores sobre…,las condiciones laborales.,el futuro de la empresa.,la relación con los clientes.,0,,images/ccse/ai-t5-sanidad-educacion.jpg
+5084,5,¿En cuál de estos sectores destaca España?,En el turismo.,En la industria automovilística.,En tecnología digital.,0,,images/ccse/ai-t5-sanidad-educacion.jpg
