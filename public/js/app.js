@@ -318,6 +318,49 @@
     else if (state.currentView === 'settings') renderSettingsView();
   }
 
+  function isStandalonePwa() {
+    return (
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function isIosDevice() {
+    return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  }
+
+  function renderInstallBannerHtml() {
+    if (isStandalonePwa() || localStorage.getItem('ccse_install_dismissed') === '1') {
+      return '';
+    }
+    if (state.deferredInstallPrompt) {
+      return `
+        <div class="install-banner" id="home-install-banner">
+          <div class="install-banner-text">
+            <strong>📲 Instala CCSE Studio en tu móvil</strong>
+            <span>Ábrela a pantalla completa, estudia sin internet y recibe recordatorios diarios.</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-primary btn-sm" id="btn-banner-install">Instalar app</button>
+            <button class="btn btn-ghost btn-sm" id="btn-banner-dismiss" aria-label="Ocultar aviso">✕</button>
+          </div>
+        </div>
+      `;
+    }
+    if (isIosDevice()) {
+      return `
+        <div class="install-banner" id="home-install-banner">
+          <div class="install-banner-text">
+            <strong>📲 Instala CCSE Studio en tu iPhone / iPad</strong>
+            <span>En Safari pulsa <strong>Compartir (⬆️)</strong> y elige <strong>«Añadir a pantalla de inicio»</strong> para usarla como app y activar notificaciones.</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-banner-dismiss" aria-label="Ocultar aviso">✕</button>
+        </div>
+      `;
+    }
+    return '';
+  }
+
   // ================= VIEW 1: HOME & SKILL TREE =================
   function renderHomeView() {
     const container = document.getElementById('view-home');
@@ -334,6 +377,7 @@
       : `Te faltan ${remaining} ${remaining === 1 ? 'pregunta' : 'preguntas'} para completar tu meta de hoy y mantener tu racha.`;
 
     container.innerHTML = `
+      ${renderInstallBannerHtml()}
       <div class="card hero-card">
         <div class="hero-top">
           <div>
@@ -455,6 +499,23 @@
     document.getElementById('btn-launch-quick').addEventListener('click', () => startSession('quick'));
     document.getElementById('btn-launch-sim-home').addEventListener('click', () => startSession('simulacro'));
     document.getElementById('btn-launch-review').addEventListener('click', () => startSession('review'));
+    const bannerInstallBtn = document.getElementById('btn-banner-install');
+    if (bannerInstallBtn) {
+      bannerInstallBtn.addEventListener('click', async () => {
+        if (!state.deferredInstallPrompt) return;
+        state.deferredInstallPrompt.prompt();
+        await state.deferredInstallPrompt.userChoice;
+        state.deferredInstallPrompt = null;
+        renderHomeView();
+      });
+    }
+    const bannerDismissBtn = document.getElementById('btn-banner-dismiss');
+    if (bannerDismissBtn) {
+      bannerDismissBtn.addEventListener('click', () => {
+        localStorage.setItem('ccse_install_dismissed', '1');
+        renderHomeView();
+      });
+    }
     const weakBtn = document.getElementById('btn-practice-weak');
     if (weakBtn) {
       weakBtn.addEventListener('click', () => startSession('tarea', Number(weakBtn.dataset.tarea)));
@@ -1667,7 +1728,7 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       state.deferredInstallPrompt = e;
-      if (state.currentView === 'settings') renderSettingsView();
+      if (state.currentView === 'home' || state.currentView === 'settings') renderCurrentView();
     });
 
     // Atajos de teclado (1, 2, 3 para responder; Enter / Flechas para avanzar; Esc para cerrar modales)

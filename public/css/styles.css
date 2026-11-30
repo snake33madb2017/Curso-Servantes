@@ -254,6 +254,35 @@ a:focus-visible {
   color: var(--cobalt);
 }
 
+/* Mobile Install Banner */
+.install-banner {
+  background: linear-gradient(135deg, #fff4ec 0%, #fdece6 100%);
+  border: 1.5px solid #f2c7b6;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.install-banner-text {
+  flex: 1;
+  min-width: 200px;
+}
+
+.install-banner-text strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.install-banner-text span {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
 /* ================= MAIN CONTAINER ================= */
 .app-main {
   max-width: var(--max-w);
