@@ -1,5 +1,5 @@
-const APP_CACHE = 'ccse-studio-shell-v3';
-const IMAGES_CACHE = 'ccse-studio-images-v2';
+const APP_CACHE = 'ccse-studio-shell-v4';
+const IMAGES_CACHE = 'ccse-studio-images-v3';
 const API_CACHE = 'ccse-studio-api-v1';
 
 const APP_SHELL_ASSETS = [
@@ -7,6 +7,7 @@ const APP_SHELL_ASSETS = [
   '/index.html',
   '/manifest.json',
   '/css/styles.css',
+  '/js/icons.js',
   '/js/offline-db.js',
   '/js/charts.js',
   '/js/app.js',
@@ -154,8 +155,8 @@ self.addEventListener('fetch', (event) => {
 // ================= NOTIFICACIONES PUSH =================
 self.addEventListener('push', (event) => {
   let payload = {
-    title: '🇪🇸 CCSE Studio',
-    body: 'Dedica 3 minutos hoy y mantén viva tu racha de estudio.',
+    title: 'CCSE Studio',
+    body: 'Dedica 3 minutos hoy para mantener tu racha de preparación.',
     icon: '/icons/icon-192.png',
     badge: '/icons/icon-192.png',
     data: { url: '/?launch=quick' }

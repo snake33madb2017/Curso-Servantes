@@ -1,10 +1,10 @@
 /**
- * CCSE Studio — Gráficos vectoriales SVG sin dependencias externas (100% offline)
+ * CCSE Studio — Gráficos vectoriales SVG sin dependencias externas (100% offline, cero solapamientos)
  */
 (function (global) {
   'use strict';
 
-  function renderProgressRing(pct, color = '#D95D39', size = 76, strokeWidth = 7, centerText = null) {
+  function renderProgressRing(pct, color = '#1B365D', size = 72, strokeWidth = 6.5, centerText = null) {
     const safePct = Math.max(0, Math.min(100, Number(pct) || 0));
     const radius = (size - strokeWidth) / 2;
     const circumference = 2 * Math.PI * radius;
@@ -39,7 +39,7 @@
           y="50%"
           dy="0.36em"
           text-anchor="middle"
-          font-size="${Math.round(size * 0.22)}"
+          font-size="${Math.round(size * 0.21)}"
           font-weight="800"
           fill="var(--ink)"
         >${label}</text>
@@ -57,7 +57,7 @@
         ${tareas
           .map((t) => {
             const mastery = t.mastery_pct || 0;
-            const accLabel = t.accuracy_pct !== null && t.accuracy_pct !== undefined ? `${t.accuracy_pct}% acierto` : 'Sin intentos';
+            const accLabel = t.accuracy_pct !== null && t.accuracy_pct !== undefined ? `${t.accuracy_pct}% precisión` : 'Sin intentos';
             return `
               <div class="bar-chart-row" role="listitem">
                 <div class="bar-chart-meta">
@@ -86,32 +86,50 @@
     }
 
     const maxVal = Math.max(dailyGoal, ...last7Days.map((d) => d.questions_answered || 0), 5);
-    const chartH = 140;
-    const goalLineY = Math.round(chartH - (dailyGoal / maxVal) * (chartH - 18));
+    const plotHeight = 148;
+    const usableHeight = plotHeight - 24; // espacio superior limpio para el número encima de cada barra
+    const goalFromBottomPx = Math.round((dailyGoal / maxVal) * usableHeight);
+    const goalTopPx = plotHeight - goalFromBottomPx;
+    const checkSvg = global.CCSEIcons ? global.CCSEIcons.icon('check', 11) : '✓';
 
     return `
       <div class="weekly-chart" role="img" aria-label="Actividad de los últimos 7 días frente a tu meta diaria de ${dailyGoal} preguntas">
-        <div class="weekly-chart-stage" style="height:${chartH}px">
-          <div class="weekly-goal-line" style="top:${goalLineY}px" title="Meta diaria: ${dailyGoal} preguntas">
-            <span>Meta (${dailyGoal})</span>
+        <div class="weekly-chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--success)"></span>Meta cumplida</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--primary)"></span>En progreso</span>
+          <span class="legend-item"><span class="legend-dash"></span>Meta diaria (${dailyGoal})</span>
+        </div>
+        <div class="weekly-chart-layout">
+          <div class="weekly-y-axis" aria-hidden="true">
+            <span class="weekly-y-max">${maxVal}</span>
+            <span class="weekly-y-goal" style="top:${goalTopPx}px">${dailyGoal}</span>
+            <span class="weekly-y-zero">0</span>
           </div>
-          <div class="weekly-bars">
-            ${last7Days
-              .map((d) => {
-                const count = d.questions_answered || 0;
-                const heightPct = Math.max(count > 0 ? 8 : 3, Math.round((count / maxVal) * 100));
-                const barClass = d.goal_completed ? 'bar-done' : count > 0 ? 'bar-partial' : 'bar-empty';
-                return `
-                  <div class="weekly-col" title="${d.date}: ${count} preguntas (${d.accuracy_pct}% acierto)">
-                    <span class="weekly-val">${count > 0 ? count : ''}</span>
-                    <div class="weekly-bar-wrap">
-                      <div class="weekly-bar ${barClass}" style="height:${heightPct}%"></div>
+          <div class="weekly-chart-stage">
+            <div class="weekly-plot-area">
+              <div class="weekly-goal-line" style="top:${goalTopPx}px"></div>
+              ${last7Days
+                .map((d) => {
+                  const count = d.questions_answered || 0;
+                  const barPx = count > 0 ? Math.max(8, Math.round((count / maxVal) * usableHeight)) : 3;
+                  const barClass = d.goal_completed ? 'bar-done' : count > 0 ? 'bar-partial' : 'bar-empty';
+                  return `
+                    <div class="weekly-bar-col" title="${d.date}: ${count} preguntas (${d.accuracy_pct}% precisión)">
+                      <span class="weekly-val">${count > 0 ? count : ''}</span>
+                      <div class="weekly-bar ${barClass}" style="height:${barPx}px"></div>
                     </div>
-                    <span class="weekly-day">${d.label}${d.goal_completed ? ' ✓' : ''}</span>
-                  </div>
-                `;
-              })
-              .join('')}
+                  `;
+                })
+                .join('')}
+            </div>
+            <div class="weekly-x-axis">
+              ${last7Days
+                .map(
+                  (d) =>
+                    `<span class="weekly-day ${d.goal_completed ? 'is-done' : ''}">${d.label}${d.goal_completed ? checkSvg : ''}</span>`
+                )
+                .join('')}
+            </div>
           </div>
         </div>
       </div>
@@ -129,7 +147,7 @@
             const meta = metaById[item.tarea] || {
               codigo: `T${item.tarea}`,
               nombreCorto: `Tarea ${item.tarea}`,
-              color: '#D95D39'
+              color: '#1B365D'
             };
             const pct = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
             return `
@@ -144,7 +162,7 @@
                   </span>
                 </div>
                 <div class="bar-track">
-                  <div class="bar-fill" style="width:${pct}%; background:${pct >= 60 ? '#2D8A68' : '#D95D39'}"></div>
+                  <div class="bar-fill" style="width:${pct}%; background:${pct >= 60 ? 'var(--success)' : 'var(--danger)'}"></div>
                 </div>
               </div>
             `;

@@ -7,8 +7,8 @@ const TAREAS = [
     nombre: 'Gobierno, legislación y participación ciudadana',
     nombreCorto: 'Gobierno y Leyes',
     descripcion: 'Constitución, poderes del Estado, Corona, Cortes Generales, elecciones y administraciones públicas.',
-    color: '#D95D39',
-    colorSoft: '#FDECE6',
+    color: '#1B365D',
+    colorSoft: '#EDF2F8',
     pesoSimulacro: 10,
     icono: 'landmark'
   },
@@ -18,8 +18,8 @@ const TAREAS = [
     nombre: 'Derechos y deberes fundamentales',
     nombreCorto: 'Derechos y Deberes',
     descripcion: 'Libertades públicas, igualdad, protección social, deberes fiscales y garantías constitucionales.',
-    color: '#2B5B84',
-    colorSoft: '#E6F0F8',
+    color: '#8B2635',
+    colorSoft: '#F9ECEE',
     pesoSimulacro: 3,
     icono: 'scale'
   },
@@ -29,10 +29,10 @@ const TAREAS = [
     nombre: 'Organización territorial y geografía',
     nombreCorto: 'Territorio y Geografía',
     descripcion: 'Comunidades y Ciudades Autónomas, provincias, relieve, ríos, clima e islas de España.',
-    color: '#2D8A68',
-    colorSoft: '#E5F5EE',
+    color: '#1E6B52',
+    colorSoft: '#E8F4EF',
     pesoSimulacro: 2,
-    icono: 'map'
+    icono: 'compass'
   },
   {
     id: 4,
@@ -40,10 +40,10 @@ const TAREAS = [
     nombre: 'Cultura e historia',
     nombreCorto: 'Cultura e Historia',
     descripcion: 'Literatura, arte, cine, gastronomía, fiestas tradicionales, lenguas oficiales e hitos históricos.',
-    color: '#8E4B9E',
-    colorSoft: '#F4EAF7',
+    color: '#5B3765',
+    colorSoft: '#F3ECF6',
     pesoSimulacro: 3,
-    icono: 'palette'
+    icono: 'book'
   },
   {
     id: 5,
@@ -51,8 +51,8 @@ const TAREAS = [
     nombre: 'Sociedad española',
     nombreCorto: 'Sociedad Española',
     descripcion: 'Trámites cotidianos, sanidad, educación, vivienda, transporte, horarios y convivencia.',
-    color: '#C98A1A',
-    colorSoft: '#FCF4E2',
+    color: '#A67C2E',
+    colorSoft: '#FBF5E8',
     pesoSimulacro: 7,
     icono: 'users'
   }

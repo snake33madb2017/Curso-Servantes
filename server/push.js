@@ -133,13 +133,13 @@ async function checkAndSendDailyReminders(db, now = new Date()) {
 
     const title =
       streak > 0
-        ? `🔥 ¡Cuida tu racha de ${streak} ${streak === 1 ? 'día' : 'días'}, ${profile.name}!`
-        : `🇪🇸 Tu sesión diaria de CCSE Studio te espera`;
+        ? `CCSE Studio · Mantén tu racha de ${streak} ${streak === 1 ? 'día' : 'días'}, ${profile.name}`
+        : `CCSE Studio · Tu sesión diaria te espera`;
 
     const body =
       answeredToday > 0
-        ? `¡Ya casi lo logras! Te faltan solo ${remaining} preguntas para completar tu meta de hoy.`
-        : `Dedica 3 minutos ahora (${remaining} preguntas) y avanza hacia tu examen de nacionalidad.`;
+        ? `Te faltan solo ${remaining} preguntas para completar tu objetivo de hoy.`
+        : `Dedica 3 minutos ahora (${remaining} preguntas) para avanzar en tu preparación oficial.`;
 
     const result = await sendNotificationToProfile(db, profile.id, {
       title,

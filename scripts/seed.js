@@ -302,8 +302,8 @@ function main() {
       INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time)
       VALUES (?, ?, ?, ?, ?)
     `);
-    insertProfile.run('Natalia', '🌟', '#D95D39', 10, '17:30');
-    insertProfile.run('Marco', '🧭', '#2B5B84', 20, '17:45');
+    insertProfile.run('Natalia', 'award', '#1B365D', 10, '17:30');
+    insertProfile.run('Marco', 'compass', '#8B2635', 20, '17:45');
     console.log('👥 Perfiles locales iniciales creados: Natalia (Relajado · 10/día) y Marco (Normal · 20/día)');
   }
 

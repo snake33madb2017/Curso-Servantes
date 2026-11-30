@@ -1,12 +1,13 @@
 /**
- * CCSE Studio — Frontend PWA Principal (Offline-First + Duolingo Mechanics + Web Push)
+ * CCSE Studio — Frontend PWA Principal (Offline-First + Diseño Institucional + Web Push)
  */
 (function () {
   'use strict';
 
-  const AVATARS = ['🌟', '🧭', '🦉', '📚', '☀️', '🏛️', '🌿', '🚀'];
-  const COLORS = ['#D95D39', '#2B5B84', '#2D8A68', '#8E4B9E', '#C98A1A', '#0F766E'];
+  const AVATARS = CCSEIcons.AVATAR_KEYS;
+  const COLORS = ['#1B365D', '#8B2635', '#1E6B52', '#5B3765', '#A67C2E', '#334155'];
   const PUSH_TIME_PRESETS = ['17:00', '17:15', '17:30', '17:45', '18:00'];
+  const ico = (name, size = 17, cls = '') => CCSEIcons.icon(name, size, cls);
 
   const state = {
     online: navigator.onLine,
@@ -20,7 +21,8 @@
     pendingSyncCount: 0,
     deferredInstallPrompt: null,
     swRegistration: null,
-    session: null // Active study/simulacro session
+    lightboxZoomLevel: 0, // 0 = fit, 1 = 150%, 2 = 220%
+    session: null
   };
 
   // ================= UTILITIES =================
@@ -42,8 +44,8 @@
     setTimeout(() => {
       el.style.opacity = '0';
       el.style.transform = 'translateY(-6px)';
-      el.style.transition = 'opacity 0.25s, transform 0.25s';
-      setTimeout(() => el.remove(), 260);
+      el.style.transition = 'opacity 0.22s, transform 0.22s';
+      setTimeout(() => el.remove(), 240);
     }, 3400);
   }
 
@@ -76,7 +78,7 @@
     return data;
   }
 
-  // ================= CONFETTI CELEBRATION =================
+  // ================= CONFETTI CELEBRATION (INSTITUTIONAL PALETTE) =================
   function launchConfetti() {
     const canvas = document.getElementById('confetti-canvas');
     if (!canvas) return;
@@ -84,18 +86,18 @@
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     const ctx = canvas.getContext('2d');
-    const palette = ['#D95D39', '#2D8A68', '#D99B26', '#2B5B84', '#8E4B9E', '#F59E0B'];
+    const palette = ['#1B365D', '#1E6B52', '#A67C2E', '#8B2635', '#475569'];
 
-    const pieces = Array.from({ length: 90 }, () => ({
+    const pieces = Array.from({ length: 72 }, () => ({
       x: Math.random() * canvas.width,
       y: -20 - Math.random() * 140,
-      w: 7 + Math.random() * 6,
-      h: 4 + Math.random() * 5,
+      w: 6 + Math.random() * 5,
+      h: 4 + Math.random() * 4,
       color: palette[Math.floor(Math.random() * palette.length)],
-      vx: (Math.random() - 0.5) * 4,
-      vy: 2.5 + Math.random() * 4.5,
+      vx: (Math.random() - 0.5) * 3.5,
+      vy: 2.5 + Math.random() * 4,
       rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 0.2
+      vrot: (Math.random() - 0.5) * 0.18
     }));
 
     let frames = 0;
@@ -105,7 +107,7 @@
       for (const p of pieces) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.06;
+        p.vy += 0.055;
         p.rot += p.vrot;
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -114,7 +116,7 @@
         ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       }
-      if (frames < 135) {
+      if (frames < 120) {
         requestAnimationFrame(tick);
       } else {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -128,15 +130,15 @@
   function updateStatusBanner(customMsg = null, isSyncing = false) {
     const banner = document.getElementById('status-banner');
     if (customMsg) {
-      banner.textContent = customMsg;
+      banner.innerHTML = `${ico('refresh', 15)} <span>${escapeHtml(customMsg)}</span>`;
       banner.className = `status-banner ${isSyncing ? 'syncing' : ''}`;
       return;
     }
     if (!state.online) {
-      banner.textContent = `📶 Estás estudiando en modo offline (${state.cachedQuestionCount} preguntas y gráficos en caché). Tu progreso se sincronizará al volver a conectar.`;
+      banner.innerHTML = `${ico('wifiOff', 15)} <span>Modo sin conexión activo (${state.cachedQuestionCount} preguntas y gráficos en caché). El progreso se sincronizará automáticamente al recuperar la red.</span>`;
       banner.className = 'status-banner';
     } else if (state.pendingSyncCount > 0) {
-      banner.textContent = `🔄 Sincronizando ${state.pendingSyncCount} eventos guardados offline...`;
+      banner.innerHTML = `${ico('refresh', 15)} <span>Sincronizando ${state.pendingSyncCount} registros guardados offline...</span>`;
       banner.className = 'status-banner syncing';
     } else {
       banner.className = 'status-banner hidden';
@@ -156,13 +158,12 @@
       }
       if (Array.isArray(imgRes.images)) {
         state.cachedImageCount = imgRes.images.length;
-        // Pedir al Service Worker que precachee todas las imágenes nuevas en public/images/ccse/
         if (navigator.serviceWorker && navigator.serviceWorker.controller) {
           navigator.serviceWorker.controller.postMessage({ type: 'CACHE_IMAGES' });
         }
       }
       if (!silent) {
-        showToast(`Caché offline actualizada: ${state.cachedQuestionCount} preguntas y ${state.cachedImageCount} gráficos.`, 'success');
+        showToast(`Caché offline actualizada: ${state.cachedQuestionCount} preguntas y ${state.cachedImageCount} recursos visuales.`, 'success');
       }
     } catch {
       /* Ignorar si la red cae durante el refresco */
@@ -177,9 +178,8 @@
       return;
     }
 
-    updateStatusBanner(`🔄 Sincronizando ${pending.length} registros offline...`, true);
+    updateStatusBanner(`Sincronizando ${pending.length} registros offline...`, true);
 
-    // Agrupar por perfil
     const byProfile = new Map();
     for (const item of pending) {
       if (!byProfile.has(item.profileId)) {
@@ -210,7 +210,7 @@
     updateStatusBanner();
 
     if (syncedAny) {
-      showToast('Progreso offline sincronizado con SQLite.', 'success');
+      showToast('Progreso offline sincronizado correctamente.', 'success');
       await loadDashboard();
     }
   }
@@ -239,7 +239,6 @@
       await OfflineDB.setKV('profiles', state.profiles);
       state.online = true;
     } catch {
-      // Fallback 100% offline desde IndexedDB
       state.online = false;
       state.config = await OfflineDB.getKV('config');
       state.profiles = (await OfflineDB.getKV('profiles')) || [];
@@ -271,7 +270,6 @@
       const dash = await apiFetch(`/api/profiles/${state.activeProfileId}/dashboard`);
       state.dashboard = dash;
       await OfflineDB.setKV(`dashboard_${state.activeProfileId}`, dash);
-      // Actualizar también en la lista local de perfiles
       const idx = state.profiles.findIndex((p) => p.id === dash.profile.id);
       if (idx >= 0) state.profiles[idx] = dash.profile;
       else state.profiles.push(dash.profile);
@@ -290,11 +288,11 @@
     const profile = state.dashboard?.profile || state.profiles.find((p) => p.id === state.activeProfileId);
     if (!profile) return;
 
-    document.getElementById('hdr-streak').textContent = `🔥 ${profile.streak_current}`;
-    document.getElementById('hdr-xp').textContent = `⚡ ${profile.xp} XP`;
+    document.getElementById('hdr-streak').innerHTML = `${ico('flame', 14)}<span>${profile.streak_current}</span>`;
+    document.getElementById('hdr-xp').innerHTML = `${ico('bolt', 14)}<span>${profile.xp} XP</span>`;
     const avatarEl = document.getElementById('hdr-avatar');
-    avatarEl.textContent = profile.avatar || '🌟';
-    avatarEl.style.background = profile.color || '#D95D39';
+    avatarEl.innerHTML = CCSEIcons.avatarIcon(profile.avatar, 15);
+    avatarEl.style.background = profile.color || '#1B365D';
     document.getElementById('hdr-name').textContent = profile.name;
   }
 
@@ -318,6 +316,7 @@
     else if (state.currentView === 'settings') renderSettingsView();
   }
 
+  // ================= INSTALL BANNER HELPERS =================
   function isStandalonePwa() {
     return (
       window.matchMedia('(display-mode: standalone)').matches ||
@@ -337,12 +336,12 @@
       return `
         <div class="install-banner" id="home-install-banner">
           <div class="install-banner-text">
-            <strong>📲 Instala CCSE Studio en tu móvil</strong>
-            <span>Ábrela a pantalla completa, estudia sin internet y recibe recordatorios diarios.</span>
+            <strong>${ico('smartphone', 16)} Instala CCSE Studio en tu dispositivo</strong>
+            <span>Acceso directo a pantalla completa, estudio sin conexión y recordatorios diarios.</span>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
-            <button class="btn btn-primary btn-sm" id="btn-banner-install">Instalar app</button>
-            <button class="btn btn-ghost btn-sm" id="btn-banner-dismiss" aria-label="Ocultar aviso">✕</button>
+            <button class="btn btn-primary btn-sm" id="btn-banner-install">${ico('download', 15)} Instalar app</button>
+            <button class="btn btn-ghost btn-sm" id="btn-banner-dismiss" aria-label="Ocultar aviso">${ico('x', 15)}</button>
           </div>
         </div>
       `;
@@ -351,10 +350,10 @@
       return `
         <div class="install-banner" id="home-install-banner">
           <div class="install-banner-text">
-            <strong>📲 Instala CCSE Studio en tu iPhone / iPad</strong>
-            <span>En Safari pulsa <strong>Compartir (⬆️)</strong> y elige <strong>«Añadir a pantalla de inicio»</strong> para usarla como app y activar notificaciones.</span>
+            <strong>${ico('smartphone', 16)} Instala CCSE Studio en iPhone / iPad</strong>
+            <span>En Safari pulsa <strong>Compartir</strong> y selecciona <strong>«Añadir a pantalla de inicio»</strong> para usarla como aplicación y activar notificaciones.</span>
           </div>
-          <button class="btn btn-ghost btn-sm" id="btn-banner-dismiss" aria-label="Ocultar aviso">✕</button>
+          <button class="btn btn-ghost btn-sm" id="btn-banner-dismiss" aria-label="Ocultar aviso">${ico('x', 15)}</button>
         </div>
       `;
     }
@@ -369,26 +368,26 @@
     const remaining = Math.max(0, profile.daily_goal_questions - today.questions_answered);
 
     const greetingMsg = today.goal_completed
-      ? `¡Meta diaria cumplida, ${escapeHtml(profile.name)}! 🎉`
-      : `¡Hola, ${escapeHtml(profile.name)}! Listo para avanzar`;
+      ? `Objetivo diario completado, ${escapeHtml(profile.name)}`
+      : `Bienvenido, ${escapeHtml(profile.name)}`;
 
     const subMsg = today.goal_completed
-      ? `Racha asegurada (${profile.streak_current} ${profile.streak_current === 1 ? 'día' : 'días'}). Puedes seguir sumando XP o hacer un simulacro.`
-      : `Te faltan ${remaining} ${remaining === 1 ? 'pregunta' : 'preguntas'} para completar tu meta de hoy y mantener tu racha.`;
+      ? `Racha activa de ${profile.streak_current} ${profile.streak_current === 1 ? 'día' : 'días'}. Puedes reforzar tareas o realizar un simulacro oficial.`
+      : `Te faltan ${remaining} ${remaining === 1 ? 'pregunta' : 'preguntas'} para completar tu objetivo de hoy y mantener la racha.`;
 
     container.innerHTML = `
       ${renderInstallBannerHtml()}
       <div class="card hero-card">
         <div class="hero-top">
-          <div>
+          <div style="min-width:0;">
             <h1 class="hero-greeting">${greetingMsg}</h1>
             <p class="hero-sub">${subMsg}</p>
           </div>
           ${CCSECharts.renderProgressRing(
             today.progress_pct,
-            today.goal_completed ? '#2D8A68' : '#D95D39',
-            78,
-            7,
+            today.goal_completed ? '#1E6B52' : '#1B365D',
+            74,
+            6.5,
             `${today.questions_answered}/${profile.daily_goal_questions}`
           )}
         </div>
@@ -405,29 +404,29 @@
 
         <div class="hero-actions">
           <button class="btn btn-primary btn-lg" id="btn-launch-quick">
-            ⚡ Lección de 3 minutos (10 preguntas)
+            ${ico('bolt', 18)} Lección de 3 minutos (10 preguntas)
           </button>
           <button class="btn btn-secondary btn-lg" id="btn-launch-sim-home">
-            ⏱️ Simulacro Real (25 preg.)
+            ${ico('clock', 18)} Simulacro Oficial (25 preg.)
           </button>
         </div>
       </div>
 
       <div class="quick-cards-row">
         <button class="action-tile" id="btn-launch-review">
-          <span class="tile-icon" style="background:var(--danger-soft); color:var(--danger);">🧠</span>
+          <span class="tile-icon" style="background:var(--danger-soft); color:var(--danger);">${ico('refresh', 20)}</span>
           <div class="tile-body">
             <h2 class="tile-title">Repaso Inteligente</h2>
             <p class="tile-desc">
               ${
                 profile.review_due_count > 0
-                  ? `Refuerza ${profile.review_due_count} ${profile.review_due_count === 1 ? 'pregunta fallada o pendiente' : 'preguntas falladas o pendientes'}.`
-                  : '¡Sin fallos pendientes! Todo consolidado por ahora.'
+                  ? `${profile.review_due_count} ${profile.review_due_count === 1 ? 'pregunta fallada o pendiente' : 'preguntas falladas o pendientes'} de consolidar.`
+                  : 'Sin fallos pendientes. Memoria al día.'
               }
             </p>
           </div>
           <span class="badge ${profile.review_due_count > 0 ? 'badge-danger' : 'badge-success'}">
-            ${profile.review_due_count > 0 ? `${profile.review_due_count} pendientes` : 'Al día ✓'}
+            ${profile.review_due_count > 0 ? `${profile.review_due_count} pendientes` : 'Al día'}
           </span>
         </button>
 
@@ -435,12 +434,12 @@
           weakestTarea
             ? `
           <button class="action-tile" id="btn-practice-weak" data-tarea="${weakestTarea.id}">
-            <span class="tile-icon" style="background:${weakestTarea.colorSoft}; color:${weakestTarea.color};">🎯</span>
+            <span class="tile-icon" style="background:${weakestTarea.colorSoft}; color:${weakestTarea.color};">${ico('target', 20)}</span>
             <div class="tile-body">
-              <h2 class="tile-title">Área a reforzar: ${weakestTarea.codigo}</h2>
+              <h2 class="tile-title">Área prioritaria: ${weakestTarea.codigo}</h2>
               <p class="tile-desc">${escapeHtml(weakestTarea.nombreCorto)} · ${weakestTarea.mastery_pct}% de dominio</p>
             </div>
-            <span class="badge badge-primary">Practicar →</span>
+            <span class="badge badge-primary">Practicar ${ico('arrowRight', 13)}</span>
           </button>
         `
             : ''
@@ -450,36 +449,35 @@
       <div class="card section-gap">
         <div class="section-header">
           <div>
-            <h2 class="section-title">🗺️ Ruta de aprendizaje CCSE</h2>
-            <p class="muted" style="margin:2px 0 0; font-size:0.86rem;">
-              Las 5 tareas oficiales del Instituto Cervantes · ${summary.mastered_questions}/${summary.total_questions} preguntas dominadas (${summary.overall_mastery_pct}%)
+            <h2 class="section-title">${ico('route', 19)} Ruta de aprendizaje CCSE</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.84rem;">
+              5 tareas oficiales del Instituto Cervantes · ${summary.mastered_questions}/${summary.total_questions} preguntas dominadas (${summary.overall_mastery_pct}%)
             </p>
           </div>
-          <span class="badge badge-amber">Banco: ${summary.total_questions} preg.</span>
+          <span class="badge badge-neutral">Banco: ${summary.total_questions} preg.</span>
         </div>
 
         <div class="skill-tree">
           ${tareas
             .map((t) => {
               const isWeak = weakestTarea && weakestTarea.id === t.id && t.mastery_pct < 80;
-              const stars = '★'.repeat(t.level) + '☆'.repeat(5 - t.level);
               return `
                 <div class="skill-node ${isWeak ? 'is-weak' : ''}">
                   <div class="skill-ring-wrap">
-                    ${CCSECharts.renderProgressRing(t.mastery_pct, t.color, 72, 7)}
+                    ${CCSECharts.renderProgressRing(t.mastery_pct, t.color, 68, 6.5)}
                   </div>
                   <div class="skill-info">
                     <div class="skill-meta-row">
                       <span class="badge" style="background:${t.colorSoft}; color:${t.color};">${t.codigo} · Nivel ${t.level}/5</span>
-                      ${isWeak ? '<span class="badge badge-primary">Prioridad recomendada</span>' : ''}
-                      ${t.failed_questions > 0 ? `<span class="badge badge-danger">${t.failed_questions} a repasar</span>` : ''}
+                      ${isWeak ? '<span class="badge badge-danger">Refuerzo recomendado</span>' : ''}
+                      ${t.failed_questions > 0 ? `<span class="badge badge-amber">${t.failed_questions} a repasar</span>` : ''}
                     </div>
                     <h3 class="skill-title">${escapeHtml(t.nombre)}</h3>
                     <p class="skill-desc">${escapeHtml(t.descripcion)}</p>
                     <div class="skill-footer">
-                      <div>
-                        <span class="stars-row" aria-label="Nivel ${t.level} de 5">${stars}</span>
-                        <span class="muted" style="font-size:0.8rem; margin-left:8px;">
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="stars-row" aria-label="Nivel ${t.level} de 5">${CCSEIcons.levelStars(t.level, 5)}</span>
+                        <span class="muted" style="font-size:0.79rem;">
                           ${t.mastered_questions}/${t.total_questions} dominadas
                         </span>
                       </div>
@@ -499,6 +497,7 @@
     document.getElementById('btn-launch-quick').addEventListener('click', () => startSession('quick'));
     document.getElementById('btn-launch-sim-home').addEventListener('click', () => startSession('simulacro'));
     document.getElementById('btn-launch-review').addEventListener('click', () => startSession('review'));
+
     const bannerInstallBtn = document.getElementById('btn-banner-install');
     if (bannerInstallBtn) {
       bannerInstallBtn.addEventListener('click', async () => {
@@ -516,6 +515,7 @@
         renderHomeView();
       });
     }
+
     const weakBtn = document.getElementById('btn-practice-weak');
     if (weakBtn) {
       weakBtn.addEventListener('click', () => startSession('tarea', Number(weakBtn.dataset.tarea)));
@@ -532,10 +532,10 @@
 
     container.innerHTML = `
       <div class="card hero-card">
-        <span class="badge badge-cobalt" style="margin-bottom:10px;">Formato oficial Instituto Cervantes</span>
-        <h1 class="hero-greeting">Simulacro Real CCSE</h1>
+        <span class="badge badge-cobalt" style="margin-bottom:10px;">${ico('shield', 13)} Formato oficial Instituto Cervantes</span>
+        <h1 class="hero-greeting">Simulacro Oficial CCSE</h1>
         <p class="hero-sub">
-          Pon a prueba tus conocimientos en condiciones reales de examen: 25 preguntas aleatorias ponderadas entre las 5 tareas oficiales y un límite de 45 minutos.
+          Evalúa tu preparación en condiciones reales de examen: 25 preguntas aleatorias ponderadas entre las 5 tareas oficiales con un límite de 45 minutos.
         </p>
 
         <div class="kpi-grid" style="margin:18px 0;">
@@ -552,25 +552,25 @@
             <div class="kpi-value" style="color:var(--success);">15 / 25</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Banco disponible</div>
+            <div class="kpi-label">Banco activo</div>
             <div class="kpi-value">${summary.total_questions}</div>
           </div>
         </div>
 
         <button class="btn btn-primary btn-lg" id="btn-start-simulacro">
-          ⏱️ Comenzar Simulacro Oficial ahora
+          ${ico('clock', 18)} Iniciar Simulacro Oficial
         </button>
       </div>
 
       <div class="card section-gap">
         <div class="section-header">
-          <h2 class="section-title">📋 Historial de simulacros</h2>
-          <span class="muted" style="font-size:0.84rem;">${recentSimulacros.length} realizados</span>
+          <h2 class="section-title">${ico('clipboard', 18)} Historial de simulacros</h2>
+          <span class="muted" style="font-size:0.82rem;">${recentSimulacros.length} realizados</span>
         </div>
 
         ${
           recentSimulacros.length === 0
-            ? `<p class="muted">Todavía no has completado ningún simulacro con este perfil. ¡Haz el primero para ver tu diagnóstico por tarea!</p>`
+            ? `<p class="muted" style="font-size:0.88rem;">Todavía no has completado ningún simulacro con este perfil. Realiza el primero para obtener tu desglose por tarea.</p>`
             : recentSimulacros
                 .map((s) => {
                   const pct = s.total_questions > 0 ? Math.round((s.correct_answers / s.total_questions) * 100) : 0;
@@ -583,11 +583,11 @@
                   return `
                     <div class="profile-row" style="margin-bottom:10px;">
                       <div>
-                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-                          <span class="badge ${s.passed ? 'badge-success' : 'badge-danger'}">${s.passed ? 'APTO ✓' : 'NO APTO'}</span>
+                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+                          <span class="badge ${s.passed ? 'badge-success' : 'badge-danger'}">${s.passed ? 'APTO' : 'NO APTO'}</span>
                           <strong>${s.correct_answers}/${s.total_questions} aciertos (${pct}%)</strong>
                         </div>
-                        <span class="muted" style="font-size:0.82rem;">${dateLabel} · Duración: ${formatDuration(s.duration_seconds || 0)}</span>
+                        <span class="muted" style="font-size:0.8rem;">${dateLabel} · Duración: ${formatDuration(s.duration_seconds || 0)}</span>
                       </div>
                       <span class="badge badge-cobalt">+${s.xp_earned} XP</span>
                     </div>
@@ -609,28 +609,28 @@
     container.innerHTML = `
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Dominio del temario</div>
+          <div class="kpi-label">Dominio temario</div>
           <div class="kpi-value" style="color:var(--success);">${summary.overall_mastery_pct}%</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Precisión media</div>
-          <div class="kpi-value" style="color:var(--cobalt);">${summary.global_accuracy_pct}%</div>
+          <div class="kpi-value" style="color:var(--primary);">${summary.global_accuracy_pct}%</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Racha actual / récord</div>
-          <div class="kpi-value" style="color:var(--amber);">🔥 ${profile.streak_current} <span class="muted" style="font-size:0.9rem;">/ ${profile.streak_best}</span></div>
+          <div class="kpi-label">Racha / Récord</div>
+          <div class="kpi-value" style="color:var(--amber);">${ico('flame', 19)} ${profile.streak_current} <span class="muted" style="font-size:0.85rem;">/ ${profile.streak_best}</span></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Experiencia total</div>
-          <div class="kpi-value" style="color:var(--primary);">⚡ ${profile.xp}</div>
+          <div class="kpi-value" style="color:var(--ink);">${ico('bolt', 19)} ${profile.xp}</div>
         </div>
       </div>
 
       <div class="card section-gap">
         <div class="section-header">
           <div>
-            <h2 class="section-title">📊 Dominio por cada una de las 5 tareas</h2>
-            <p class="muted" style="margin:2px 0 0; font-size:0.84rem;">Porcentaje de preguntas dominadas y precisión histórica</p>
+            <h2 class="section-title">${ico('chart', 18)} Dominio por cada una de las 5 tareas</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.82rem;">Porcentaje de preguntas consolidadas y precisión acumulada</p>
           </div>
           ${
             weakestTarea
@@ -644,8 +644,8 @@
       <div class="card section-gap">
         <div class="section-header">
           <div>
-            <h2 class="section-title">📈 Evolución de los últimos 7 días</h2>
-            <p class="muted" style="margin:2px 0 0; font-size:0.84rem;">Preguntas respondidas cada día frente a tu meta (${profile.daily_goal_questions}/día)</p>
+            <h2 class="section-title">${ico('award', 18)} Evolución de los últimos 7 días</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.82rem;">Preguntas respondidas cada día frente a tu meta (${profile.daily_goal_questions}/día)</p>
           </div>
         </div>
         ${CCSECharts.renderWeeklyActivityChart(last7Days, profile.daily_goal_questions)}
@@ -676,8 +676,8 @@
       <div class="card">
         <div class="section-header">
           <div>
-            <h2 class="section-title">🎯 Meta diaria de estudio</h2>
-            <p class="muted" style="margin:2px 0 0; font-size:0.84rem;">Elige un ritmo sostenible para mantener tu racha sin estrés</p>
+            <h2 class="section-title">${ico('target', 18)} Meta diaria de estudio</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.82rem;">Selecciona un ritmo diario sostenible para consolidar tu racha</p>
           </div>
         </div>
         <div class="goal-grid">
@@ -687,10 +687,10 @@
               return `
                 <button class="goal-option ${active ? 'active' : ''}" data-goal="${g.questions}">
                   <div>
-                    <div style="font-weight:900;">${g.label}</div>
-                    <div class="muted" style="font-size:0.82rem;">${g.description}</div>
+                    <div style="font-weight:800; font-size:0.94rem;">${g.label}</div>
+                    <div class="muted" style="font-size:0.8rem;">${g.description}</div>
                   </div>
-                  <span>${active ? '✓' : ''}</span>
+                  <span style="color:var(--primary);">${active ? ico('check', 18) : ''}</span>
                 </button>
               `;
             })
@@ -702,51 +702,51 @@
       <div class="card section-gap">
         <div class="section-header">
           <div>
-            <h2 class="section-title">🔔 Recordatorio diario inteligente (17:00 – 18:00)</h2>
-            <p class="muted" style="margin:2px 0 0; font-size:0.84rem;">
-              Política anti-spam: solo te enviaremos el aviso si aún no has completado tu meta diaria de hoy.
+            <h2 class="section-title">${ico('bell', 18)} Recordatorio diario inteligente (17:00 – 18:00)</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.82rem;">
+              Política anti-spam: solo recibirás notificación si aún no has completado tu meta diaria de hoy.
             </p>
           </div>
-          <span class="badge ${profile.push_subscribed && profile.notification_enabled ? 'badge-success' : 'badge-amber'}">
-            ${profile.push_subscribed && profile.notification_enabled ? 'Activas ✓' : 'Inactivas'}
+          <span class="badge ${profile.push_subscribed && profile.notification_enabled ? 'badge-success' : 'badge-neutral'}">
+            ${profile.push_subscribed && profile.notification_enabled ? 'Activas' : 'Inactivas'}
           </span>
         </div>
 
-        <label style="font-weight:800; font-size:0.88rem; display:block;">Hora preferida del recordatorio:</label>
+        <label style="font-weight:700; font-size:0.85rem; display:block;">Hora preferida del recordatorio:</label>
         <div class="time-chips">
           ${PUSH_TIME_PRESETS.map(
             (t) => `
               <button class="time-chip ${profile.notification_time === t ? 'active' : ''}" data-push-time="${t}">
-                ${t}${t === '17:30' ? ' ★' : ''}
+                ${t}${t === '17:30' ? ' (Rec.)' : ''}
               </button>
             `
           ).join('')}
         </div>
 
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
-          <label for="custom-push-time" class="muted" style="font-size:0.84rem; font-weight:700;">Otra hora personalizada:</label>
+          <label for="custom-push-time" class="muted" style="font-size:0.82rem; font-weight:600;">Hora personalizada:</label>
           <input type="time" id="custom-push-time" class="form-input" style="width:auto;" value="${escapeHtml(profile.notification_time || '17:30')}" />
           <button class="btn btn-secondary btn-sm" id="btn-save-custom-time">Guardar hora</button>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button class="btn btn-primary" id="btn-enable-push" ${!pushSupported ? 'disabled' : ''}>
-            🔔 ${profile.push_subscribed ? 'Reactivar / Sincronizar dispositivo' : 'Activar notificaciones push'}
+            ${ico('bell', 16)} ${profile.push_subscribed ? 'Sincronizar dispositivo' : 'Activar notificaciones push'}
           </button>
           <button class="btn btn-secondary" id="btn-test-push">
-            🧪 Enviar notificación de prueba
+            ${ico('send', 15)} Enviar prueba
           </button>
           ${
             profile.push_subscribed
-              ? `<button class="btn btn-ghost btn-sm" id="btn-disable-push">Desactivar recordatorios</button>`
+              ? `<button class="btn btn-ghost btn-sm" id="btn-disable-push">Desactivar</button>`
               : ''
           }
         </div>
         ${
           !pushSupported
-            ? `<p class="muted" style="font-size:0.82rem; margin-top:10px;">Este navegador no soporta Web Push API. Usa Chrome, Edge o Firefox en localhost/HTTPS.</p>`
+            ? `<p class="muted" style="font-size:0.8rem; margin-top:10px;">Este navegador no admite Web Push API. Utiliza Chrome, Edge o Safari (iOS 16.4+ instalada en pantalla de inicio).</p>`
             : pushPerm === 'denied'
-            ? `<p style="color:var(--danger); font-size:0.84rem; margin-top:10px; font-weight:700;">Has bloqueado los permisos de notificación en el navegador. Habilítalos desde el icono del candado junto a la URL.</p>`
+            ? `<p style="color:var(--danger); font-size:0.82rem; margin-top:10px; font-weight:600;">Los permisos de notificación están bloqueados en el navegador. Habilítalos desde los ajustes del sitio.</p>`
             : ''
         }
       </div>
@@ -755,10 +755,10 @@
       <div class="card section-gap">
         <div class="section-header">
           <div>
-            <h2 class="section-title">👥 Perfiles locales en este dispositivo</h2>
-            <p class="muted" style="margin:2px 0 0; font-size:0.84rem;">Ideal para estudiar en pareja o familia con rachas, XP y fallos independientes</p>
+            <h2 class="section-title">${ico('users', 18)} Perfiles locales en este dispositivo</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.82rem;">Progreso, racha, XP y cola de repaso independientes por usuario</p>
           </div>
-          <button class="btn btn-primary btn-sm" id="btn-open-new-profile">+ Nuevo perfil</button>
+          <button class="btn btn-primary btn-sm" id="btn-open-new-profile">${ico('plus', 15)} Nuevo perfil</button>
         </div>
 
         <div class="profile-list">
@@ -767,23 +767,26 @@
               (p) => `
               <div class="profile-row ${p.id === state.activeProfileId ? 'active' : ''}">
                 <div style="display:flex; align-items:center; gap:12px;">
-                  <span class="profile-avatar" style="width:40px; height:40px; font-size:1.25rem; background:${p.color}">${p.avatar}</span>
+                  <span class="profile-avatar" style="width:38px; height:38px; background:${p.color}">${CCSEIcons.avatarIcon(p.avatar, 19)}</span>
                   <div>
-                    <strong>${escapeHtml(p.name)}</strong> ${p.id === state.activeProfileId ? '<span class="badge badge-primary">Activo</span>' : ''}
-                    <div class="muted" style="font-size:0.8rem;">
-                      🔥 ${p.streak_current} días · ⚡ ${p.xp} XP · Meta ${p.daily_goal_questions}/día
+                    <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                      <strong>${escapeHtml(p.name)}</strong>
+                      ${p.id === state.activeProfileId ? '<span class="badge badge-primary">Activo</span>' : ''}
+                    </div>
+                    <div class="muted" style="font-size:0.79rem;">
+                      Racha ${p.streak_current} días · ${p.xp} XP · Meta ${p.daily_goal_questions}/día
                     </div>
                   </div>
                 </div>
                 <div style="display:flex; gap:6px;">
                   ${
                     p.id !== state.activeProfileId
-                      ? `<button class="btn btn-secondary btn-sm btn-switch-profile" data-pid="${p.id}">Usar</button>`
+                      ? `<button class="btn btn-secondary btn-sm btn-switch-profile" data-pid="${p.id}">Seleccionar</button>`
                       : ''
                   }
                   ${
                     state.profiles.length > 1
-                      ? `<button class="btn btn-danger-outline btn-sm btn-delete-profile" data-pid="${p.id}" title="Eliminar perfil">🗑️</button>`
+                      ? `<button class="btn btn-danger-outline btn-sm btn-delete-profile" data-pid="${p.id}" aria-label="Eliminar perfil" title="Eliminar perfil">${ico('trash', 15)}</button>`
                       : ''
                   }
                 </div>
@@ -798,24 +801,23 @@
       <div class="card section-gap">
         <div class="section-header">
           <div>
-            <h2 class="section-title">📶 Modo Offline e Instalación PWA</h2>
-            <p class="muted" style="margin:2px 0 0; font-size:0.84rem;">
-              Preguntas en IndexedDB: <strong>${state.cachedQuestionCount}</strong> · Gráficos locales en caché: <strong>${state.cachedImageCount}</strong> · Cola pendiente: <strong>${state.pendingSyncCount}</strong>
+            <h2 class="section-title">${ico('download', 18)} Almacenamiento Offline e Instalación PWA</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.82rem;">
+              Preguntas en IndexedDB: <strong>${state.cachedQuestionCount}</strong> · Recursos visuales: <strong>${state.cachedImageCount}</strong> · Pendientes de sincronización: <strong>${state.pendingSyncCount}</strong>
             </p>
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="btn btn-secondary" id="btn-refresh-offline">🔄 Actualizar caché offline ahora</button>
+          <button class="btn btn-secondary" id="btn-refresh-offline">${ico('refresh', 16)} Actualizar caché offline</button>
           ${
             state.deferredInstallPrompt
-              ? `<button class="btn btn-success" id="btn-install-pwa">📲 Instalar CCSE Studio como app</button>`
+              ? `<button class="btn btn-primary" id="btn-install-pwa">${ico('smartphone', 16)} Instalar CCSE Studio</button>`
               : ''
           }
         </div>
       </div>
     `;
 
-    // Bind Daily Goal
     container.querySelectorAll('[data-goal]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const goal = Number(btn.dataset.goal);
@@ -832,7 +834,6 @@
       });
     });
 
-    // Bind Push Time Presets
     container.querySelectorAll('[data-push-time]').forEach((btn) => {
       btn.addEventListener('click', () => updateNotificationTime(btn.dataset.pushTime));
     });
@@ -841,13 +842,11 @@
       if (val) updateNotificationTime(val);
     });
 
-    // Bind Push Subscribe / Test / Disable
     document.getElementById('btn-enable-push').addEventListener('click', subscribeToPush);
     document.getElementById('btn-test-push').addEventListener('click', sendTestPush);
     const disableBtn = document.getElementById('btn-disable-push');
     if (disableBtn) disableBtn.addEventListener('click', unsubscribeFromPush);
 
-    // Bind Profiles
     document.getElementById('btn-open-new-profile').addEventListener('click', () => openProfileModal(true));
     container.querySelectorAll('.btn-switch-profile').forEach((btn) => {
       btn.addEventListener('click', () => switchProfile(Number(btn.dataset.pid)));
@@ -856,7 +855,6 @@
       btn.addEventListener('click', () => deleteProfile(Number(btn.dataset.pid)));
     });
 
-    // Bind Offline & PWA
     document.getElementById('btn-refresh-offline').addEventListener('click', async () => {
       await refreshOfflineCache(false);
       renderSettingsView();
@@ -880,7 +878,7 @@
         method: 'PUT',
         body: JSON.stringify({ notification_time: timeStr })
       });
-      showToast(`Recordatorio programado para las ${timeStr}.`, 'success');
+      showToast(`Recordatorio programado a las ${timeStr}.`, 'success');
       await loadDashboard();
     } catch (err) {
       showToast(err.message, 'error');
@@ -889,14 +887,14 @@
 
   async function subscribeToPush() {
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-      showToast('Tu navegador no soporta notificaciones Web Push.', 'error');
+      showToast('Este navegador no soporta notificaciones Web Push.', 'error');
       return;
     }
 
     try {
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
-        showToast('Debes permitir notificaciones en el navegador para activar el recordatorio.', 'error');
+        showToast('Debes conceder permiso de notificaciones en el navegador.', 'error');
         return;
       }
 
@@ -918,10 +916,10 @@
         })
       });
 
-      showToast('¡Notificaciones push activadas con éxito!', 'success');
+      showToast('Notificaciones push activadas correctamente.', 'success');
       await loadDashboard();
     } catch (err) {
-      showToast(`No se pudo suscribir a push: ${err.message}`, 'error');
+      showToast(`No se pudo activar push: ${err.message}`, 'error');
     }
   }
 
@@ -936,7 +934,7 @@
         method: 'POST',
         body: JSON.stringify({ profileId: state.activeProfileId, endpoint })
       });
-      showToast('Recordatorios desactivados para este dispositivo.', 'info');
+      showToast('Recordatorios desactivados en este dispositivo.', 'info');
       await loadDashboard();
     } catch (err) {
       showToast(err.message, 'error');
@@ -950,12 +948,11 @@
         body: JSON.stringify({ profileId: state.activeProfileId })
       });
       if (res.ok) {
-        showToast('¡Notificación de prueba enviada! Comprueba las alertas de tu sistema.', 'success');
+        showToast('Notificación de prueba enviada. Revisa las alertas del sistema.', 'success');
       } else {
-        showToast('No se pudo entregar la notificación push. Revisa los permisos del navegador.', 'error');
+        showToast('No se pudo entregar la notificación push. Verifica los permisos.', 'error');
       }
     } catch (err) {
-      // Fallback amigable si el usuario aún no activó push pero sí quiere ver el permiso
       showToast(err.message, 'error');
     }
   }
@@ -966,11 +963,11 @@
     localStorage.setItem('ccse_active_profile_id', String(profileId));
     closeProfileModal();
     await loadDashboard();
-    showToast(`Perfil cambiado a ${state.dashboard?.profile?.name || ''}.`, 'success');
+    showToast(`Perfil activo: ${state.dashboard?.profile?.name || ''}.`, 'success');
   }
 
   async function deleteProfile(profileId) {
-    if (!confirm('¿Seguro que deseas eliminar este perfil y todo su historial local?')) return;
+    if (!confirm('¿Confirmas la eliminación de este perfil y su historial local?')) return;
     try {
       await apiFetch(`/api/profiles/${profileId}`, { method: 'DELETE' });
       state.profiles = state.profiles.filter((p) => p.id !== profileId);
@@ -995,8 +992,8 @@
       if (!creating) {
         content.innerHTML = `
           <div class="section-header">
-            <h2 class="section-title" id="profile-modal-title">👥 Cambiar perfil local</h2>
-            <button class="btn btn-ghost btn-sm" id="close-profile-modal">✕</button>
+            <h2 class="section-title" id="profile-modal-title">${ico('users', 18)} Cambiar perfil local</h2>
+            <button class="btn btn-ghost btn-sm" id="close-profile-modal" aria-label="Cerrar">${ico('x', 16)}</button>
           </div>
           <div class="profile-list" style="margin-bottom:16px;">
             ${state.profiles
@@ -1004,19 +1001,21 @@
                 (p) => `
                 <button class="profile-row ${p.id === state.activeProfileId ? 'active' : ''}" data-select-pid="${p.id}" style="width:100%; text-align:left;">
                   <div style="display:flex; align-items:center; gap:12px;">
-                    <span class="profile-avatar" style="width:40px; height:40px; font-size:1.25rem; background:${p.color}">${p.avatar}</span>
+                    <span class="profile-avatar" style="width:38px; height:38px; background:${p.color}">${CCSEIcons.avatarIcon(p.avatar, 19)}</span>
                     <div>
                       <strong>${escapeHtml(p.name)}</strong>
-                      <div class="muted" style="font-size:0.8rem;">🔥 ${p.streak_current} días · ⚡ ${p.xp} XP</div>
+                      <div class="muted" style="font-size:0.79rem;">Racha ${p.streak_current} días · ${p.xp} XP</div>
                     </div>
                   </div>
-                  <span>${p.id === state.activeProfileId ? '✓ Activo' : 'Entrar →'}</span>
+                  <span style="font-size:0.82rem; font-weight:700; color:var(--primary); display:inline-flex; align-items:center; gap:4px;">
+                    ${p.id === state.activeProfileId ? `${ico('check', 15)} Activo` : `Entrar ${ico('arrowRight', 14)}`}
+                  </span>
                 </button>
               `
               )
               .join('')}
           </div>
-          <button class="btn btn-primary btn-lg" id="btn-modal-go-create">+ Crear nuevo perfil</button>
+          <button class="btn btn-primary btn-lg" id="btn-modal-go-create">${ico('plus', 16)} Crear nuevo perfil</button>
         `;
 
         document.getElementById('close-profile-modal').addEventListener('click', closeProfileModal);
@@ -1027,32 +1026,32 @@
       } else {
         content.innerHTML = `
           <div class="section-header">
-            <h2 class="section-title" id="profile-modal-title">✨ Nuevo perfil local</h2>
-            <button class="btn btn-ghost btn-sm" id="close-profile-modal">✕</button>
+            <h2 class="section-title" id="profile-modal-title">${ico('user', 18)} Nuevo perfil local</h2>
+            <button class="btn btn-ghost btn-sm" id="close-profile-modal" aria-label="Cerrar">${ico('x', 16)}</button>
           </div>
           <form id="create-profile-form">
             <div class="form-row">
-              <label for="new-profile-name" style="font-weight:800; font-size:0.88rem;">Nombre</label>
-              <input id="new-profile-name" class="form-input" type="text" placeholder="Ej. Laura, Carlos..." maxlength="32" required />
+              <label for="new-profile-name" style="font-weight:700; font-size:0.85rem;">Nombre</label>
+              <input id="new-profile-name" class="form-input" type="text" placeholder="Ej. Natalia, Marco..." maxlength="32" required />
             </div>
             <div class="form-row">
-              <label style="font-weight:800; font-size:0.88rem;">Avatar</label>
+              <label style="font-weight:700; font-size:0.85rem;">Icono de perfil</label>
               <div class="avatar-picker">
                 ${AVATARS.map(
-                  (a) => `<button type="button" class="avatar-choice ${a === selectedAvatar ? 'active' : ''}" data-av="${a}">${a}</button>`
+                  (a) => `<button type="button" class="avatar-choice ${a === selectedAvatar ? 'active' : ''}" data-av="${a}">${CCSEIcons.avatarIcon(a, 19)}</button>`
                 ).join('')}
               </div>
             </div>
             <div class="form-row">
-              <label style="font-weight:800; font-size:0.88rem;">Color</label>
+              <label style="font-weight:700; font-size:0.85rem;">Color distintivo</label>
               <div class="avatar-picker">
                 ${COLORS.map(
-                  (c) => `<button type="button" class="avatar-choice ${c === selectedColor ? 'active' : ''}" data-col="${c}" style="background:${c}; color:#fff;">${c === selectedColor ? '✓' : ''}</button>`
+                  (c) => `<button type="button" class="avatar-choice ${c === selectedColor ? 'active' : ''}" data-col="${c}" style="background:${c}; color:#fff; border-color:${c};">${c === selectedColor ? ico('check', 16) : ''}</button>`
                 ).join('')}
               </div>
             </div>
             <div class="form-row">
-              <label for="new-profile-goal" style="font-weight:800; font-size:0.88rem;">Meta diaria</label>
+              <label for="new-profile-goal" style="font-weight:700; font-size:0.85rem;">Meta diaria</label>
               <select id="new-profile-goal" class="form-input">
                 <option value="10">Relajado — 5 min / 10 preguntas</option>
                 <option value="20">Normal — 10 min / 20 preguntas</option>
@@ -1080,7 +1079,7 @@
             content.querySelectorAll('[data-col]').forEach((x) => {
               const active = x.dataset.col === selectedColor;
               x.classList.toggle('active', active);
-              x.textContent = active ? '✓' : '';
+              x.innerHTML = active ? ico('check', 16) : '';
             });
           });
         });
@@ -1116,7 +1115,22 @@
     document.getElementById('profile-modal').classList.add('hidden');
   }
 
-  // ================= IMAGE LIGHTBOX =================
+  // ================= HIGH-DPI IMAGE LIGHTBOX WITH ZOOM =================
+  function applyLightboxZoom() {
+    const img = document.getElementById('lightbox-img');
+    const zoomBtn = document.getElementById('lightbox-zoom-btn');
+    img.classList.remove('zoom-150', 'zoom-220');
+    if (state.lightboxZoomLevel === 1) {
+      img.classList.add('zoom-150');
+      zoomBtn.innerHTML = `${ico('zoomIn', 14)} Zoom 220%`;
+    } else if (state.lightboxZoomLevel === 2) {
+      img.classList.add('zoom-220');
+      zoomBtn.innerHTML = `${ico('zoomOut', 14)} Ajustar`;
+    } else {
+      zoomBtn.innerHTML = `${ico('zoomIn', 14)} Zoom 150%`;
+    }
+  }
+
   function openLightbox(src, alt) {
     const modal = document.getElementById('lightbox-modal');
     const img = document.getElementById('lightbox-img');
@@ -1124,6 +1138,8 @@
     img.src = src;
     img.alt = alt || 'Recurso visual educativo original';
     caption.textContent = alt || '';
+    state.lightboxZoomLevel = 0;
+    applyLightboxZoom();
     modal.classList.remove('hidden');
   }
 
@@ -1146,13 +1162,12 @@
       const res = await apiFetch(`/api/questions/session?${qs.toString()}`);
       questions = res.questions || [];
     } catch {
-      // Generación 100% offline desde IndexedDB
       questions = await OfflineDB.buildOfflineSession(mode, state.activeProfileId, tarea, count);
     }
 
     if (questions.length === 0) {
       if (mode === 'review') {
-        showToast('¡No tienes preguntas pendientes de repaso! Prueba una Lección de 3 minutos.', 'success');
+        showToast('No tienes preguntas pendientes de repaso. Prueba una lección rápida.', 'success');
       } else {
         showToast('No hay preguntas disponibles para esta sesión.', 'error');
       }
@@ -1171,7 +1186,7 @@
       startedAt: Date.now(),
       remainingSeconds: mode === 'simulacro' ? 45 * 60 : null,
       timerId: null,
-      answers: {}, // index -> { questionId, selectedIndex, isCorrect }
+      answers: {},
       revealed: false,
       xpEarned: 0,
       goalJustCompleted: false,
@@ -1184,12 +1199,12 @@
         state.session.remainingSeconds--;
         const timerEl = document.getElementById('sim-timer-pill');
         if (timerEl) {
-          timerEl.textContent = `⏱️ ${formatDuration(Math.max(0, state.session.remainingSeconds))}`;
+          timerEl.innerHTML = `${ico('clock', 14)} ${formatDuration(Math.max(0, state.session.remainingSeconds))}`;
           timerEl.classList.toggle('warning', state.session.remainingSeconds <= 300);
         }
         if (state.session.remainingSeconds <= 0) {
           clearInterval(state.session.timerId);
-          showToast('¡Tiempo finalizado! Calculando resultados del simulacro...', 'info');
+          showToast('Tiempo finalizado. Calculando resultados del simulacro...', 'info');
           finishSession();
         }
       }, 1000);
@@ -1201,7 +1216,7 @@
 
   function closeArena() {
     if (state.session && !state.session.finished && Object.keys(state.session.answers).length > 0) {
-      if (!confirm('¿Salir de la sesión actual? El progreso ya respondido en práctica se mantiene guardado.')) {
+      if (!confirm('¿Salir de la sesión actual? El progreso ya respondido en práctica se conserva guardado.')) {
         return;
       }
     }
@@ -1215,7 +1230,14 @@
 
   function getTareaMeta(tareaId) {
     const list = state.config?.tareas || state.dashboard?.tareas || [];
-    return list.find((t) => t.id === tareaId) || { codigo: `T${tareaId}`, nombreCorto: `Tarea ${tareaId}`, color: '#D95D39', colorSoft: '#FDECE6' };
+    return (
+      list.find((t) => t.id === tareaId) || {
+        codigo: `T${tareaId}`,
+        nombreCorto: `Tarea ${tareaId}`,
+        color: '#1B365D',
+        colorSoft: '#EDF2F8'
+      }
+    );
   }
 
   function renderArena() {
@@ -1239,11 +1261,13 @@
       ? `
         <div class="visual-resource-card">
           <div class="visual-resource-header">
-            <span>🖼️ Recurso visual educativo original</span>
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-zoom-img" style="padding:2px 8px; min-height:28px;">🔍 Ampliar</button>
+            <span class="visual-resource-label">${ico('image', 15)} Recurso visual educativo original</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-zoom-img" style="padding:3px 9px; min-height:28px;">
+              ${ico('zoomIn', 14)} Ampliar
+            </button>
           </div>
           <button type="button" class="visual-resource-btn" id="btn-zoom-img-wrap" aria-label="Ampliar recurso visual educativo">
-            <img class="visual-resource-img" src="/${escapeHtml(q.imagen)}" alt="${escapeHtml(q.imagen_alt || 'Recurso visual educativo original')}" loading="eager" />
+            <img class="visual-resource-img" src="/${escapeHtml(q.imagen)}" alt="${escapeHtml(q.imagen_alt || 'Recurso visual educativo original')}" loading="eager" decoding="async" />
           </button>
         </div>
       `
@@ -1254,14 +1278,14 @@
     arena.innerHTML = `
       <div class="arena-topbar">
         <div class="arena-topbar-inner">
-          <button class="btn btn-ghost btn-sm" id="btn-exit-arena" aria-label="Salir de la sesión">✕</button>
+          <button class="btn btn-ghost btn-sm" id="btn-exit-arena" aria-label="Salir de la sesión">${ico('x', 18)}</button>
           <div class="arena-progress-bar" aria-hidden="true">
             <div class="arena-progress-fill" style="width:${progressPct}%"></div>
           </div>
           <span class="arena-counter">${sess.index + 1} / ${sess.questions.length}</span>
           ${
             isSim
-              ? `<span id="sim-timer-pill" class="timer-pill ${sess.remainingSeconds <= 300 ? 'warning' : ''}">⏱️ ${formatDuration(sess.remainingSeconds)}</span>`
+              ? `<span id="sim-timer-pill" class="timer-pill ${sess.remainingSeconds <= 300 ? 'warning' : ''}">${ico('clock', 14)} ${formatDuration(sess.remainingSeconds)}</span>`
               : ''
           }
         </div>
@@ -1286,8 +1310,8 @@
           <span class="badge" style="background:${tareaMeta.colorSoft}; color:${tareaMeta.color};">
             ${tareaMeta.codigo} · ${escapeHtml(tareaMeta.nombreCorto)}
           </span>
-          <span class="muted" style="font-size:0.8rem; font-weight:700;">ID #${q.id}</span>
-          ${q.isReviewItem ? '<span class="badge badge-danger">🧠 Repaso inteligente</span>' : ''}
+          <span class="muted" style="font-size:0.78rem; font-weight:700;">Ref. #${q.id}</span>
+          ${q.isReviewItem ? `<span class="badge badge-danger">${ico('refresh', 12)} Repaso inteligente</span>` : ''}
         </div>
 
         <h1 class="question-text">${escapeHtml(q.pregunta)}</h1>
@@ -1321,7 +1345,7 @@
 
         <p class="kbd-hint">
           Atajos de teclado: ${q.opciones.length === 2 ? '<kbd>1</kbd> <kbd>2</kbd>' : '<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>'} para responder ·
-          ${isSim ? '<kbd>←</kbd> <kbd>→</kbd> para moverte entre preguntas' : '<kbd>Enter</kbd> o <kbd>→</kbd> para continuar'}
+          ${isSim ? '<kbd>←</kbd> <kbd>→</kbd> para navegar entre preguntas' : '<kbd>Enter</kbd> o <kbd>→</kbd> para continuar'}
         </p>
       </div>
 
@@ -1332,14 +1356,18 @@
           <div class="feedback-inner">
             <div>
               <h2 class="feedback-heading" style="color:${currentAns.isCorrect ? 'var(--success-dark)' : 'var(--danger-dark)'};">
-                ${currentAns.isCorrect ? '¡Correcto! +10 XP 🎉' : `Casi — La respuesta correcta es ${letters[q.respuesta_correcta]})`}
+                ${
+                  currentAns.isCorrect
+                    ? `${ico('checkCircle', 18)} Respuesta correcta · +10 XP`
+                    : `${ico('xCircle', 18)} Incorrecta · La opción correcta es ${letters[q.respuesta_correcta]})`
+                }
               </h2>
               <p class="feedback-exp">
                 ${escapeHtml(q.explicacion_corta || `Respuesta correcta: ${q.opciones[q.respuesta_correcta]}`)}
               </p>
             </div>
             <button class="btn ${currentAns.isCorrect ? 'btn-success' : 'btn-primary'}" id="btn-next-question">
-              ${sess.index + 1 < sess.questions.length ? 'Continuar →' : 'Ver resumen ✓'}
+              ${sess.index + 1 < sess.questions.length ? `Continuar ${ico('arrowRight', 16)}` : `Ver resumen ${ico('check', 16)}`}
             </button>
           </div>
         </div>
@@ -1352,12 +1380,12 @@
           ? `
         <div class="sim-footer-bar">
           <div class="sim-footer-inner">
-            <button class="btn btn-secondary btn-sm" id="btn-sim-prev" ${sess.index === 0 ? 'disabled' : ''}>← Anterior</button>
-            <span class="muted" style="font-size:0.84rem; font-weight:800;">${answeredCount}/${sess.questions.length} respondidas</span>
+            <button class="btn btn-secondary btn-sm" id="btn-sim-prev" ${sess.index === 0 ? 'disabled' : ''}>${ico('arrowLeft', 15)} Anterior</button>
+            <span class="muted" style="font-size:0.82rem; font-weight:700;">${answeredCount}/${sess.questions.length} respondidas</span>
             <div style="display:flex; gap:8px;">
               ${
                 sess.index + 1 < sess.questions.length
-                  ? `<button class="btn btn-secondary btn-sm" id="btn-sim-next">Siguiente →</button>`
+                  ? `<button class="btn btn-secondary btn-sm" id="btn-sim-next">Siguiente ${ico('arrowRight', 15)}</button>`
                   : ''
               }
               <button class="btn btn-primary btn-sm" id="btn-sim-finish">Entregar examen</button>
@@ -1369,7 +1397,6 @@
       }
     `;
 
-    // Listeners
     document.getElementById('btn-exit-arena').addEventListener('click', closeArena);
 
     const zoom1 = document.getElementById('btn-zoom-img');
@@ -1423,7 +1450,6 @@
       return;
     }
 
-    // Modos práctica (quick / tarea / review): feedback inmediato
     if (sess.revealed) return;
     sess.answers[sess.index] = {
       questionId: q.id,
@@ -1434,7 +1460,6 @@
     sess.xpEarned += isCorrect ? 10 : 2;
     renderArena();
 
-    // Persistir respuesta (SQLite online o cola IndexedDB offline)
     await OfflineDB.recordLocalProgress(state.activeProfileId, q.id, isCorrect);
     try {
       const res = await apiFetch(`/api/profiles/${state.activeProfileId}/answer`, {
@@ -1449,7 +1474,7 @@
         sess.goalJustCompleted = true;
         sess.xpEarned += 35;
         launchConfetti();
-        showToast('🔥 ¡Meta diaria completada! +35 XP extra y racha asegurada.', 'success');
+        showToast('Meta diaria completada. +35 XP adicionales y racha actualizada.', 'success');
       }
       if (res.profile) {
         if (state.dashboard) state.dashboard.profile = res.profile;
@@ -1492,7 +1517,6 @@
     const durationSeconds = Math.max(1, Math.round((Date.now() - sess.startedAt) / 1000));
     const totalQuestions = sess.questions.length;
 
-    // Construir desglose por tarea (1..5)
     const breakdownMap = new Map();
     let correctAnswers = 0;
     const answersForSim = [];
@@ -1589,14 +1613,14 @@
     const isSim = sess.mode === 'simulacro';
     const letters = ['A', 'B', 'C'];
 
-    let title = '¡Sesión completada! 🎉';
+    let title = 'Sesión completada';
     let subtitle = `Has respondido ${correctAnswers} de ${totalQuestions} correctamente en ${formatDuration(durationSeconds)}.`;
 
     if (isSim) {
-      title = passed ? '¡APTO en el Simulacro CCSE! 🇪🇸🎉' : 'Resultado: NO APTO (¡sigue practicando!)';
+      title = passed ? 'Resultado: APTO en el Simulacro CCSE' : 'Resultado: NO APTO';
       subtitle = passed
         ? `Has superado el mínimo oficial de 15/25 aciertos (60%) con ${correctAnswers}/25 (${pct}%) en ${formatDuration(durationSeconds)}.`
-        : `Has conseguido ${correctAnswers}/25 (${pct}%). Necesitas al menos 15 aciertos (60%) para aprobar. Tus fallos ya están en Repaso Inteligente.`;
+        : `Has obtenido ${correctAnswers}/25 (${pct}%). Se requieren al menos 15 aciertos (60%) para aprobar. Los fallos se han añadido a Repaso Inteligente.`;
     }
 
     arena.innerHTML = `
@@ -1612,7 +1636,7 @@
         <div class="card summary-hero">
           ${
             sess.goalJustCompleted
-              ? `<span class="badge badge-success" style="margin-bottom:10px;">🔥 ¡Meta diaria completada! Racha aumentada</span>`
+              ? `<span class="badge badge-success" style="margin-bottom:10px;">${ico('flame', 13)} Meta diaria completada · Racha actualizada</span>`
               : ''
           }
           ${
@@ -1626,34 +1650,34 @@
           <div class="summary-ring-center">
             ${CCSECharts.renderProgressRing(
               pct,
-              isSim ? (passed ? '#2D8A68' : '#CF3D4B') : '#D95D39',
-              116,
-              10,
+              isSim ? (passed ? '#1E6B52' : '#B42336') : '#1B365D',
+              112,
+              9,
               `${correctAnswers}/${totalQuestions}`
             )}
           </div>
 
-          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
-            <span class="badge badge-cobalt">⚡ +${sess.xpEarned} XP ganados</span>
-            <span class="badge badge-amber">⏱️ ${formatDuration(durationSeconds)}</span>
-            <span class="badge badge-success">🎯 ${pct}% acierto</span>
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <span class="badge badge-cobalt">${ico('bolt', 13)} +${sess.xpEarned} XP</span>
+            <span class="badge badge-neutral">${ico('clock', 13)} ${formatDuration(durationSeconds)}</span>
+            <span class="badge badge-success">${ico('target', 13)} ${pct}% precisión</span>
           </div>
 
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
             <button class="btn btn-primary" id="btn-summary-home">Volver a la Ruta</button>
             <button class="btn btn-secondary" id="btn-summary-repeat">
-              ${isSim ? '🔁 Hacer otro simulacro' : '⚡ Otra lección rápida'}
+              ${ico('refresh', 16)} ${isSim ? 'Repetir simulacro' : 'Nueva lección rápida'}
             </button>
           </div>
         </div>
 
         <div class="card section-gap">
-          <h2 class="section-title" style="margin-bottom:14px;">📊 Desglose por tarea oficial</h2>
+          <h2 class="section-title" style="margin-bottom:14px;">${ico('chart', 18)} Desglose por tarea oficial</h2>
           ${CCSECharts.renderSimulacroBreakdownChart(breakdown, state.config?.tareas || state.dashboard?.tareas)}
         </div>
 
         <div class="card section-gap">
-          <h2 class="section-title" style="margin-bottom:14px;">📝 Revisión detallada de preguntas</h2>
+          <h2 class="section-title" style="margin-bottom:14px;">${ico('clipboard', 18)} Revisión detallada de preguntas</h2>
           ${sess.questions
             .map((q, idx) => {
               const ans = sess.answers[idx];
@@ -1664,20 +1688,20 @@
                   : 'Sin responder';
               return `
                 <div class="review-item ${ok ? 'ok' : 'fail'}">
-                  <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px;">
-                    <span class="badge ${ok ? 'badge-success' : 'badge-danger'}">${ok ? '✓ Acierto' : '✕ Fallo'} · T${q.tarea} (#${q.id})</span>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                    <span class="badge ${ok ? 'badge-success' : 'badge-danger'}">${ok ? 'Correcta' : 'Incorrecta'} · T${q.tarea} (#${q.id})</span>
                     ${
                       q.imagen
-                        ? `<button class="btn btn-ghost btn-sm btn-review-img" data-src="/${escapeHtml(q.imagen)}" data-alt="${escapeHtml(q.imagen_alt || '')}" style="padding:2px 8px; min-height:26px;">🖼️ Ver gráfico</button>`
+                        ? `<button class="btn btn-ghost btn-sm btn-review-img" data-src="/${escapeHtml(q.imagen)}" data-alt="${escapeHtml(q.imagen_alt || '')}" style="padding:3px 9px; min-height:28px;">${ico('image', 14)} Ver gráfico</button>`
                         : ''
                     }
                   </div>
-                  <p style="margin:0 0 6px; font-weight:800;">${idx + 1}. ${escapeHtml(q.pregunta)}</p>
-                  ${!ok ? `<p style="margin:0 0 4px; font-size:0.86rem; color:var(--danger-dark);">Tu respuesta: ${escapeHtml(selectedTxt)}</p>` : ''}
-                  <p style="margin:0 0 4px; font-size:0.86rem; color:var(--success-dark); font-weight:700;">
+                  <p style="margin:0 0 6px; font-weight:700;">${idx + 1}. ${escapeHtml(q.pregunta)}</p>
+                  ${!ok ? `<p style="margin:0 0 4px; font-size:0.84rem; color:var(--danger-dark);">Tu respuesta: ${escapeHtml(selectedTxt)}</p>` : ''}
+                  <p style="margin:0 0 4px; font-size:0.84rem; color:var(--success-dark); font-weight:700;">
                     Correcta: ${letters[q.respuesta_correcta]}) ${escapeHtml(q.opciones[q.respuesta_correcta])}
                   </p>
-                  ${q.explicacion_corta ? `<p class="muted" style="margin:0; font-size:0.84rem;">💡 ${escapeHtml(q.explicacion_corta)}</p>` : ''}
+                  ${q.explicacion_corta ? `<p class="muted" style="margin:0; font-size:0.82rem;">${ico('info', 13)} ${escapeHtml(q.explicacion_corta)}</p>` : ''}
                 </div>
               `;
             })
@@ -1709,6 +1733,10 @@
     });
 
     document.getElementById('lightbox-close-btn').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-zoom-btn').addEventListener('click', () => {
+      state.lightboxZoomLevel = (state.lightboxZoomLevel + 1) % 3;
+      applyLightboxZoom();
+    });
     document.getElementById('lightbox-modal').addEventListener('click', (e) => {
       if (e.target.id === 'lightbox-modal') closeLightbox();
     });
@@ -1731,7 +1759,6 @@
       if (state.currentView === 'home' || state.currentView === 'settings') renderCurrentView();
     });
 
-    // Atajos de teclado (1, 2, 3 para responder; Enter / Flechas para avanzar; Esc para cerrar modales)
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -1787,7 +1814,6 @@
     registerServiceWorker();
     await loadInitialData();
 
-    // Deep-link desde notificación push o acceso directo de PWA (ej. /?launch=quick)
     const params = new URLSearchParams(window.location.search);
     const launch = params.get('launch');
     if (launch === 'quick' || launch === 'simulacro' || launch === 'review') {

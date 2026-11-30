@@ -19,11 +19,13 @@ function ensureDefaultProfile(db) {
       INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time)
       VALUES (?, ?, ?, ?, ?)
     `);
-    insert.run('Natalia', '🌟', '#D95D39', 10, '17:30');
-    insert.run('Marco', '🧭', '#2B5B84', 20, '17:45');
+    insert.run('Natalia', 'award', '#1B365D', 10, '17:30');
+    insert.run('Marco', 'compass', '#8B2635', 20, '17:45');
   } else {
     db.prepare("UPDATE profiles SET name = 'Natalia' WHERE name = 'Sofía'").run();
     db.prepare("UPDATE profiles SET name = 'Marco' WHERE name = 'Mateo'").run();
+    db.prepare("UPDATE profiles SET avatar = 'award', color = '#1B365D' WHERE avatar = '🌟'").run();
+    db.prepare("UPDATE profiles SET avatar = 'compass', color = '#8B2635' WHERE avatar = '🧭'").run();
   }
 }
 

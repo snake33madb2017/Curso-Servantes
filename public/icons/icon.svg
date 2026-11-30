@@ -1,15 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="iconBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E06D44"/>
-      <stop offset="100%" stop-color="#C24725"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#iconBg)"/>
-  <rect x="38" y="38" width="436" height="436" rx="84" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="8"/>
-  <!-- Stylized open book + warm sun/compass motif -->
-  <circle cx="256" cy="170" r="56" fill="#FDE68A"/>
-  <path d="M116 258 C176 232, 224 242, 256 268 C288 242, 336 232, 396 258 L396 382 C336 356, 288 366, 256 392 C224 366, 176 356, 116 382 Z" fill="#FFFFFF"/>
-  <path d="M256 268 L256 392" stroke="#E06D44" stroke-width="8" stroke-linecap="round"/>
-  <text x="256" y="454" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="900" letter-spacing="4" fill="#FFFFFF">CCSE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" shape-rendering="geometricPrecision">
+  <rect width="512" height="512" rx="112" fill="#1B365D"/>
+  <rect x="34" y="34" width="444" height="444" rx="84" fill="none" stroke="#C5A059" stroke-opacity="0.45" stroke-width="6"/>
+  <!-- Architectural Institutional Crest Silhouette -->
+  <path d="M256 106 L112 178 V204 H400 V178 Z" fill="#FFFFFF"/>
+  <rect x="136" y="220" width="28" height="126" rx="4" fill="#E2E8F0"/>
+  <rect x="206" y="220" width="28" height="126" rx="4" fill="#E2E8F0"/>
+  <rect x="278" y="220" width="28" height="126" rx="4" fill="#E2E8F0"/>
+  <rect x="348" y="220" width="28" height="126" rx="4" fill="#E2E8F0"/>
+  <rect x="108" y="360" width="296" height="22" rx="6" fill="#C5A059"/>
+  <text x="256" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="6" fill="#FFFFFF">CCSE</text>
 </svg>

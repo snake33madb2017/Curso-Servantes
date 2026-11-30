@@ -830,11 +830,11 @@ function createApiRouter(db) {
 
     const streak = computeEffectiveStreak(profile);
     const result = await sendNotificationToProfile(db, profileId, {
-      title: `✅ Notificación de prueba · CCSE Studio`,
+      title: `Notificación de prueba · CCSE Studio`,
       body:
         streak > 0
-          ? `¡Todo listo, ${profile.name}! Tu recordatorio diario está programado a las ${profile.notification_time} (racha actual: ${streak} días).`
-          : `¡Todo listo, ${profile.name}! Te avisaremos a las ${profile.notification_time} solo si aún no completaste tu meta diaria.`,
+          ? `Configuración correcta, ${profile.name}. Recordatorio programado a las ${profile.notification_time} (racha actual: ${streak} días).`
+          : `Configuración correcta, ${profile.name}. Te avisaremos a las ${profile.notification_time} solo si aún no completaste tu meta diaria.`,
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',
       tag: `ccse-test-${Date.now()}`,
