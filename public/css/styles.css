@@ -755,14 +755,14 @@ a:focus-visible {
   transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Weekly Chart — Dedicated Legend & Clean Non-Overlapping Axis */
+/* Weekly Chart — Pure Precision SVG with Clean Legend */
 .weekly-chart-legend {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 8px 16px;
+  margin-bottom: 10px;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--muted);
@@ -772,146 +772,28 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .legend-swatch {
   width: 10px;
   height: 10px;
   border-radius: 3px;
+  flex-shrink: 0;
 }
 
 .legend-dash {
   width: 16px;
   height: 0;
   border-top: 2px dashed #94a3b8;
-}
-
-.weekly-chart-layout {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-}
-
-.weekly-y-axis {
-  position: relative;
-  width: 44px;
   flex-shrink: 0;
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
 }
 
-.weekly-y-max {
-  position: absolute;
-  top: 0;
-  right: 4px;
-}
-
-.weekly-y-goal {
-  position: absolute;
-  right: 4px;
-  transform: translateY(-50%);
-  color: var(--primary);
-  background: var(--primary-soft);
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 0.7rem;
-  font-weight: 800;
-}
-
-.weekly-y-zero {
-  position: absolute;
-  bottom: 24px;
-  right: 4px;
-}
-
-.weekly-chart-stage {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.weekly-plot-area {
-  position: relative;
-  height: 148px;
-  border-bottom: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  align-items: end;
-  padding-top: 20px;
-}
-
-.weekly-goal-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  border-top: 1.5px dashed #94a3b8;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.weekly-bar-col {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-}
-
-.weekly-val {
-  font-size: 0.73rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
-  line-height: 1;
-}
-
-.weekly-bar {
+.weekly-svg {
+  display: block;
   width: 100%;
-  max-width: 30px;
-  border-radius: 5px 5px 0 0;
-  transition: height 0.45s ease;
-}
-
-.weekly-bar.bar-done {
-  background: var(--success);
-}
-
-.weekly-bar.bar-partial {
-  background: var(--primary);
-}
-
-.weekly-bar.bar-empty {
-  background: var(--ring-track);
-}
-
-.weekly-x-axis {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  padding-top: 7px;
-}
-
-.weekly-day {
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-}
-
-.weekly-day.is-done {
-  color: var(--success-dark);
+  height: auto;
+  overflow: visible;
 }
 
 /* KPI Grid */
@@ -1814,18 +1696,19 @@ kbd {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 6px 10px;
+  gap: 8px 18px;
 }
 
 .footer-link-btn {
   background: none;
   border: none;
-  padding: 2px 4px;
+  padding: 4px 6px;
   color: var(--ink-soft);
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 .footer-link-btn:hover {
