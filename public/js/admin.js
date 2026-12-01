@@ -203,7 +203,68 @@
 
   // ================= MAIN SHELL =================
   function renderShell() {
-    const openTickets = state.overview?.kpis?.openTickets || 0;
+    const kpis = state.overview?.kpis || {};
+    const health = state.overview?.systemHealth || {};
+    const healthReadyCount = [
+      health.adminEnvConfigured,
+      health.stripeConfigured,
+      health.mailerConfigured,
+      health.cloudSyncConfigured
+    ].filter(Boolean).length;
+
+    const modules = [
+      {
+        id: 'overview',
+        icon: 'chart',
+        bg: 'var(--primary-soft)',
+        color: 'var(--primary)',
+        title: 'Resumen y Reportes',
+        desc: 'KPIs, ingresos, altas y CSV',
+        stat: `${Number(kpis.estimatedRevenueEur || 0).toFixed(0)} €`,
+        alert: false
+      },
+      {
+        id: 'users',
+        icon: 'users',
+        bg: 'var(--success-soft)',
+        color: 'var(--success)',
+        title: 'Usuarios y Planes',
+        desc: 'Altas, Pack Completo y claves',
+        stat: `${kpis.totalUsers || 0} reg.`,
+        alert: false
+      },
+      {
+        id: 'coupons',
+        icon: 'creditCard',
+        bg: 'var(--amber-soft)',
+        color: 'var(--amber)',
+        title: 'Cupones',
+        desc: 'Códigos promocionales y becas',
+        stat: `${kpis.activeCoupons || 0} act.`,
+        alert: false
+      },
+      {
+        id: 'tickets',
+        icon: 'mail',
+        bg: 'var(--danger-soft)',
+        color: 'var(--danger)',
+        title: 'Mesa de Ayuda',
+        desc: 'Incidencias técnicas de alumnos',
+        stat: (kpis.openTickets || 0) > 0 ? `${kpis.openTickets} abiertos` : 'Al día',
+        alert: (kpis.openTickets || 0) > 0
+      },
+      {
+        id: 'system',
+        icon: 'settings',
+        bg: '#F1F5F9',
+        color: '#334155',
+        title: 'Sistema y Render',
+        desc: 'Stripe, correo, nube y seguridad',
+        stat: `${healthReadyCount}/4 OK`,
+        alert: false
+      }
+    ];
+
     const root = document.getElementById('admin-root');
     root.innerHTML = `
       <header class="cms-header">
@@ -222,17 +283,30 @@
         </div>
       </header>
 
-      <nav class="cms-nav-bar" aria-label="Secciones CMS">
-        <div class="cms-nav-inner">
-          <button class="cms-tab ${state.activeTab === 'overview' ? 'active' : ''}" data-tab="overview">${ico('chart', 15)} Resumen y Reportes</button>
-          <button class="cms-tab ${state.activeTab === 'users' ? 'active' : ''}" data-tab="users">${ico('users', 15)} Usuarios y Suscripciones</button>
-          <button class="cms-tab ${state.activeTab === 'coupons' ? 'active' : ''}" data-tab="coupons">${ico('creditCard', 15)} Cupones</button>
-          <button class="cms-tab ${state.activeTab === 'tickets' ? 'active' : ''}" data-tab="tickets">
-            ${ico('mail', 15)} Mesa de Ayuda ${openTickets > 0 ? `<span class="tab-count">${openTickets}</span>` : ''}
-          </button>
-          <button class="cms-tab ${state.activeTab === 'system' ? 'active' : ''}" data-tab="system">${ico('settings', 15)} Sistema y Render</button>
+      <section class="cms-modules-wrap" aria-label="Módulos de administración">
+        <div class="cms-modules-heading">
+          <span>Módulos de gestión</span>
+          <span>5 módulos</span>
         </div>
-      </nav>
+        <div class="cms-modules-grid">
+          ${modules
+            .map(
+              (m) => `
+            <button type="button" class="module-card ${state.activeTab === m.id ? 'active' : ''}" data-tab="${m.id}">
+              <div class="module-card-top">
+                <span class="module-ico" style="background:${m.bg}; color:${m.color};">${ico(m.icon, 17)}</span>
+                <span class="module-stat ${m.alert ? 'alert' : ''}">${esc(m.stat)}</span>
+              </div>
+              <div>
+                <div class="module-title">${esc(m.title)}</div>
+                <div class="module-desc">${esc(m.desc)}</div>
+              </div>
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      </section>
 
       <main class="cms-main" id="cms-content"></main>
     `;
