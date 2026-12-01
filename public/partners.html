@@ -3,31 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#152238" />
+  <meta name="theme-color" content="#0C0E12" />
   <title>CCSE Studio para Despachos de Extranjería y Gestorías — Programa B2B</title>
   <meta name="description" content="Ofrece a tus clientes de nacionalidad española preparación CCSE 2026 con la imagen de tu despacho. Licencias prepago desde 4,99 €, co-branding y piloto gratuito de 5 plazas." />
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
   <link rel="stylesheet" href="/css/landing.css" />
   <style>
     .b2b-grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .b2b-form-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
+    .b2b-form-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); }
     .b2b-form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .b2b-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 5px; }
     .b2b-input, .b2b-select, .b2b-textarea {
       width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
       background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.88rem;
     }
-    .b2b-input:focus, .b2b-select:focus, .b2b-textarea:focus { outline: 2px solid rgba(21,34,56,0.16); border-color: var(--primary); }
+    .b2b-input:focus, .b2b-select:focus, .b2b-textarea:focus { outline: 2px solid rgba(12,14,18,0.16); border-color: var(--ink); }
     .b2b-alert { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 500; }
     .b2b-alert.ok { background: var(--success-soft); border: 1px solid #C5DFD3; color: #164735; }
     .b2b-alert.err { background: #FAF0F1; border: 1px solid #E3C2C6; color: #74222C; }
     .cobrand-preview {
-      margin-top: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px;
+      margin-top: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--obsidian-border); border-radius: var(--radius-md); padding: 14px;
     }
     .cobrand-bar-mock {
-      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 6px; padding: 8px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--obsidian-border-strong); border-radius: 8px; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: #D4D4D8;
     }
+    .cobrand-mini {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--obsidian-border); border-radius: 8px; padding: 10px;
+    }
+    .cobrand-mini strong { display: block; color: #FFFFFF; font-weight: 600; }
+    .cobrand-mini span { color: #A1A1AA; }
     .b2b-clause {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px;
       display: flex; align-items: flex-start; gap: 12px;
@@ -43,32 +48,33 @@
     <div class="lp-header-inner">
       <a href="/" class="lp-brand">
         <span class="lp-brand-mark" aria-hidden="true">
-          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5v1.5h18V7.5L12 3Z"/><path d="M5 10v7M9.5 10v7M14.5 10v7M19 10v7"/><path d="M3 19.5h18"/></svg>
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5v1.5h18V7.5L12 3Z"/><path d="M5 10v7M9.5 10v7M14.5 10v7M19 10v7"/><path d="M3 19.5h18"/></svg>
         </span>
-        <span>CCSE Studio <span style="font-weight:500; color:var(--muted);">· Despachos</span></span>
+        <span>CCSE Studio <span style="font-weight:400; color:#9CA3AF;">· Despachos</span></span>
       </a>
       <div class="lp-nav-actions">
         <a href="/app" class="btn btn-secondary btn-sm">Probar la app</a>
-        <a href="#solicitar-piloto" class="btn btn-primary btn-sm">Piloto gratis (5 plazas)</a>
+        <a href="#solicitar-piloto" class="btn btn-primary btn-sm">Piloto gratis →</a>
       </div>
     </div>
   </header>
 
+  <div class="lp-hero-band">
   <section class="lp-section lp-hero">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">Programa B2B · Despachos de Extranjería y Gestorías</div>
-        <h1 class="hero-h1">Evita expedientes bloqueados por el examen CCSE y eleva la marca de tu despacho.</h1>
+        <div class="eyebrow">Programa B2B · Despachos y Gestorías</div>
+        <h1 class="hero-h1">Evita expedientes parados por el CCSE <span class="tone-muted">y eleva la marca de tu despacho.</span></h1>
         <p class="hero-lead">
-          Entrega a cada cliente de nacionalidad española acceso inmediato a nuestra plataforma PWA (300 preguntas 2026 comentadas, Modo Audio, Mapa de España y simulacros cronometrados) bajo el respaldo visual de tu firma.
+          Entrega a cada cliente de nacionalidad española acceso inmediato a nuestra plataforma web privada (300 preguntas 2026 comentadas, Modo Audio, Mapa de España y simulacros cronometrados) bajo el respaldo visual de tu firma.
         </p>
         <div class="hero-ctas">
-          <a href="#solicitar-piloto" class="btn btn-primary btn-lg">Solicitar piloto gratuito (5 licencias)</a>
+          <a href="#solicitar-piloto" class="btn btn-primary btn-lg">Solicitar piloto gratis (5 plazas) →</a>
           <a href="#tarifas-b2b" class="btn btn-secondary btn-lg">Ver tarifas B2B</a>
         </div>
         <div class="trust-list">
           <span class="trust-item"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Factura con IVA deducible</span>
-          <span class="trust-item"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Activación inmediata con código único</span>
+          <span class="trust-item"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Activación inmediata</span>
           <span class="trust-item"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Cero competencia legal</span>
         </div>
       </div>
@@ -78,36 +84,37 @@
           <span>Vista del cliente en su móvil</span>
           <span>Co-Branding activo</span>
         </div>
-        <p style="margin:0 0 10px; font-size:0.86rem; color:var(--ink-soft);">
-          Cuando tu cliente abre tu enlace exclusivo (<code>/app?partner=tu-despacho</code>), estudia cada día viendo el respaldo de tu firma:
+        <p style="margin:0 0 10px; font-size:0.85rem; color:#A1A1AA;">
+          Cuando tu cliente abre tu enlace exclusivo (<code style="color:#E5E7EB;">/app?partner=tu-despacho</code>), estudia cada día viendo el respaldo de tu firma:
         </p>
         <div class="cobrand-preview">
           <div class="cobrand-bar-mock">
-            <span style="color:var(--muted);">Acceso cortesía de <strong style="color:var(--ink);">Bufete Ejemplo · Extranjería</strong></span>
-            <span style="font-size:0.7rem; font-weight:600; color:var(--success);">Partner</span>
+            <span>Acceso cortesía de <strong style="color:#FFFFFF;">Bufete Ejemplo · Extranjería</strong></span>
+            <span style="font-size:0.7rem; font-weight:600; color:#34D399;">Partner</span>
           </div>
           <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.78rem;">
-            <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px;">
-              <strong style="display:block; color:var(--ink);">300 preguntas 2026</strong>
-              <span style="color:var(--muted);">Con explicación y 13 gráficos</span>
+            <div class="cobrand-mini">
+              <strong>300 preguntas 2026</strong>
+              <span>Con explicación y 13 gráficos</span>
             </div>
-            <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px;">
-              <strong style="display:block; color:var(--ink);">Sin descargas · Offline</strong>
-              <span style="color:var(--muted);">iPhone, Android y PC</span>
+            <div class="cobrand-mini">
+              <strong>Sin descargas · Offline</strong>
+              <span>iPhone, Android y PC</span>
             </div>
-            <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px;">
-              <strong style="display:block; color:var(--ink);">Modo Audio + Mapa</strong>
-              <span style="color:var(--muted);">Estudio manos libres</span>
+            <div class="cobrand-mini">
+              <strong>Modo Audio + Mapa</strong>
+              <span>Estudio manos libres</span>
             </div>
-            <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px;">
-              <strong style="display:block; color:var(--ink);">Simulacro 25 preg.</strong>
-              <span style="color:var(--muted);">Predictor APTO 15/25</span>
+            <div class="cobrand-mini">
+              <strong>Simulacro 25 preg.</strong>
+              <span>Predictor APTO 15/25</span>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+  </div>
 
   <section class="metrics-band">
     <div class="metrics-grid">

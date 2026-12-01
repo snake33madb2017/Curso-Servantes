@@ -2737,3 +2737,230 @@ kbd {
   border: 1px solid var(--border);
   color: var(--primary);
 }
+
+/* ================= SISTEMA HÍBRIDO SUIZO / ISTT (OBSIDIAN + LECTURA CLARA) ================= */
+:root {
+  --obsidian: #0C0E12;
+  --obsidian-soft: #15181F;
+  --obsidian-border: rgba(255, 255, 255, 0.14);
+  --obsidian-border-strong: rgba(255, 255, 255, 0.24);
+  --silver: #9CA3AF;
+  --bg: #F8F8F7;
+  --bg-subtle: #F1F1EE;
+  --surface: #FFFFFF;
+  --border: #E4E4E0;
+  --border-strong: #CECEC8;
+  --ink: #0C0E12;
+  --ink-soft: #3F3F46;
+  --muted: #71717A;
+  --primary: #0C0E12;
+  --primary-dark: #000000;
+  --primary-soft: #F1F1EE;
+  --cobalt: #0C0E12;
+  --cobalt-soft: #F1F1EE;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(12, 14, 18, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.app-header {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-mark {
+  background: var(--obsidian);
+  border-radius: 999px;
+}
+
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary {
+  background: var(--obsidian);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1F242E;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: #A1A1AA;
+}
+
+/* Tarjeta Hero principal en bloque Obsidian con trama de puntos (estilo ISTT) */
+.hero-card {
+  background-color: var(--obsidian);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid var(--obsidian);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.hero-card .hero-greeting {
+  color: #FFFFFF;
+  font-weight: 500;
+  font-size: clamp(1.45rem, 3.8vw, 2.05rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.hero-card .tone-muted {
+  color: var(--silver);
+}
+
+.hero-card .hero-sub {
+  color: #A1A1AA;
+}
+
+.hero-card .badge,
+.hero-card .badge-cobalt {
+  background: transparent;
+  border: 1px solid var(--obsidian-border-strong);
+  color: #D4D4D8;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+}
+
+.hero-card .hero-highlights {
+  border-top-color: var(--obsidian-border);
+  color: #D4D4D8;
+  font-weight: 500;
+}
+
+.hero-card .hero-highlights svg {
+  color: #34D399;
+}
+
+.hero-card .daily-bar-labels {
+  color: #D4D4D8;
+}
+
+.hero-card .progress-track {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hero-card .progress-fill {
+  background: #FFFFFF;
+}
+
+.hero-card .progress-fill.done {
+  background: #34D399;
+}
+
+.hero-card .progress-ring circle:first-child {
+  stroke: rgba(255, 255, 255, 0.16);
+}
+
+.hero-card .progress-ring text {
+  fill: #FFFFFF;
+}
+
+.hero-card .btn-primary {
+  background: #FFFFFF;
+  color: var(--obsidian);
+}
+
+.hero-card .btn-primary:hover:not(:disabled) {
+  background: #E5E7EB;
+}
+
+.hero-card .btn-secondary {
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+  border-color: var(--obsidian-border-strong);
+}
+
+.hero-card .btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hero-card .kpi-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--obsidian-border);
+}
+
+.hero-card .kpi-label {
+  color: #A1A1AA;
+}
+
+.hero-card .kpi-value {
+  color: #FFFFFF;
+}
+
+/* Badges minimalistas técnicos */
+.badge {
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+}
+
+.showcase-ico,
+.tile-icon {
+  border-radius: 999px;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border);
+}
+
+.partner-ribbon {
+  background: var(--obsidian);
+  border-bottom: 1px solid var(--obsidian-border);
+}
+
+.partner-ribbon-inner {
+  color: #A1A1AA;
+}
+
+.partner-ribbon-brand strong {
+  color: #FFFFFF;
+}
+
+.partner-ribbon-tag {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--obsidian-border-strong);
+  color: #E5E7EB;
+  border-radius: 999px;
+}
+
+.mobile-nav-btn.active {
+  color: var(--obsidian);
+}
+
+.desktop-nav-btn.active {
+  background: var(--obsidian);
+  color: #FFFFFF;
+  border-radius: 999px;
+}
+
+.boot-skeleton .skel-pill,
+.boot-skeleton .skel-title,
+.boot-skeleton .skel-line,
+.boot-skeleton .skel-btn {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.boot-skeleton .skel-btn:not(.secondary) {
+  background: rgba(255, 255, 255, 0.24);
+}

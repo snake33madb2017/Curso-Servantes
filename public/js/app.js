@@ -921,10 +921,10 @@
     const isFreshVisitor = Number(summary?.seen_questions || 0) === 0 && Number(today.questions_answered || 0) === 0;
 
     const greetingMsg = today.goal_completed
-      ? `Objetivo diario completado, ${escapeHtml(profile.name)}`
+      ? `Objetivo completado, <span class="tone-muted">${escapeHtml(profile.name)}.</span>`
       : isFreshVisitor && profile.name === 'Invitado'
-      ? 'Tu camino al APTO en el CCSE 2026'
-      : `Bienvenido, ${escapeHtml(profile.name)}`;
+      ? `Tu camino al APTO <span class="tone-muted">en el CCSE 2026.</span>`
+      : `Bienvenido de nuevo, <span class="tone-muted">${escapeHtml(profile.name)}.</span>`;
 
     const subMsg = today.goal_completed
       ? `Racha activa de ${profile.streak_current} ${profile.streak_current === 1 ? 'día' : 'días'}. Puedes reforzar tareas o realizar un simulacro oficial.`
@@ -948,9 +948,9 @@
           </div>
           ${CCSECharts.renderProgressRing(
             today.progress_pct,
-            today.goal_completed ? '#1E6B52' : '#1B365D',
+            today.goal_completed ? '#34D399' : '#FFFFFF',
             74,
-            6.5,
+            6,
             `${today.questions_answered}/${profile.daily_goal_questions}`
           )}
         </div>

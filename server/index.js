@@ -178,6 +178,9 @@ function createApp() {
     res.sendFile(path.join(PUBLIC_DIR, 'partners.html'));
   });
 
+  // Presentación interactiva B2B + grabador de vídeo en `/presentacion-b2b/`
+  app.use('/presentacion-b2b', express.static(path.join(__dirname, '..', 'presentacion-b2b'), { index: 'presentacion.html' }));
+
   // PWA CCSE Studio completa en `/app`
   app.get(['/app', '/app/*'], (_req, res) => {
     res.setHeader('Cache-Control', 'no-cache');
