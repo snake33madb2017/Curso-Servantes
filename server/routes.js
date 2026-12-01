@@ -1186,10 +1186,33 @@ function createApiRouter(db) {
 
     const passwordHash = hashPassword(password);
     const partnerSlug = String(req.body.partnerSlug || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+    const partnerCode = String(req.body.partnerCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
     const partnerRow = partnerSlug
-      ? db.prepare('SELECT id FROM partners WHERE slug = ? AND is_active = 1').get(partnerSlug)
+      ? db.prepare('SELECT id, plan_type, coupon_code FROM partners WHERE slug = ? AND is_active = 1').get(partnerSlug)
       : null;
     const partnerId = partnerRow ? partnerRow.id : null;
+
+    function tryAutoRedeemPartnerSeat(userRow) {
+      if (!userRow || userRow.is_premium === 1) return userRow;
+      if (!partnerCode) return userRow;
+      const coupon = db.prepare('SELECT * FROM promo_codes WHERE code = ? AND is_active = 1').get(partnerCode);
+      if (!coupon) return userRow;
+      if (coupon.expires_at && new Date(coupon.expires_at).getTime() < Date.now()) return userRow;
+      if (coupon.current_uses >= coupon.max_uses) return userRow;
+
+      const tx = db.transaction(() => {
+        db.prepare('UPDATE promo_codes SET current_uses = current_uses + 1 WHERE id = ?').run(coupon.id);
+        if (coupon.partner_id) {
+          db.prepare('UPDATE users SET is_premium = 1, partner_id = COALESCE(partner_id, ?) WHERE id = ?')
+            .run(coupon.partner_id, userRow.id);
+          db.prepare('UPDATE partners SET used_seats = used_seats + 1 WHERE id = ?').run(coupon.partner_id);
+        } else {
+          db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(userRow.id);
+        }
+      });
+      tx();
+      return db.prepare('SELECT * FROM users WHERE id = ?').get(userRow.id);
+    }
 
     const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
     if (existing) {
@@ -1207,7 +1230,8 @@ function createApiRouter(db) {
         SET nombre = ?, apellidos = ?, telefono = ?, auth_provider = ?, preguntas_gratis_usadas = ?, password_hash = ?, partner_id = COALESCE(partner_id, ?), last_login_at = datetime('now')
         WHERE id = ?
       `).run(nombre, apellidos, telefono, authProvider, mergedUsed, passwordHash, partnerId, existing.id);
-      const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(existing.id);
+      let updated = db.prepare('SELECT * FROM users WHERE id = ?').get(existing.id);
+      updated = tryAutoRedeemPartnerSeat(updated);
       const linkedProfileId = linkProfileToUser(updated);
       syncUserToCloud(updated);
       setUserSessionCookie(req, res, updated);
@@ -1221,7 +1245,8 @@ function createApiRouter(db) {
       `)
       .run(nombre, apellidos, email, telefono, authProvider, guestUsed, passwordHash, partnerId);
 
-    const created = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
+    let created = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
+    created = tryAutoRedeemPartnerSeat(created);
     const linkedProfileId = linkProfileToUser(created);
     syncUserToCloud(created);
     setUserSessionCookie(req, res, created);
@@ -1232,13 +1257,14 @@ function createApiRouter(db) {
     const email = String(req.body.email || '').trim().toLowerCase();
     const password = String(req.body.password || '');
     const ownerKey = req.body.ownerKey ? String(req.body.ownerKey).trim().slice(0, 80) : null;
+    const partnerCode = String(req.body.partnerCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
     }
     if (!password) {
       return res.status(400).json({ error: 'Introduce tu contraseña.' });
     }
-    const row = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+    let row = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
     if (!row) {
       return res.status(401).json({ error: 'Correo o contraseña incorrectos.' });
     }
@@ -1253,6 +1279,30 @@ function createApiRouter(db) {
     }
 
     db.prepare("UPDATE users SET last_login_at = datetime('now') WHERE id = ?").run(row.id);
+
+    // Si entra con enlace de despacho (?code=...) y aún no tenía Pack Completo, activarle su plaza automáticamente
+    if (row.is_premium !== 1 && partnerCode) {
+      const coupon = db.prepare('SELECT * FROM promo_codes WHERE code = ? AND is_active = 1').get(partnerCode);
+      if (
+        coupon &&
+        coupon.current_uses < coupon.max_uses &&
+        (!coupon.expires_at || new Date(coupon.expires_at).getTime() >= Date.now())
+      ) {
+        const tx = db.transaction(() => {
+          db.prepare('UPDATE promo_codes SET current_uses = current_uses + 1 WHERE id = ?').run(coupon.id);
+          if (coupon.partner_id) {
+            db.prepare('UPDATE users SET is_premium = 1, partner_id = COALESCE(partner_id, ?) WHERE id = ?')
+              .run(coupon.partner_id, row.id);
+            db.prepare('UPDATE partners SET used_seats = used_seats + 1 WHERE id = ?').run(coupon.partner_id);
+          } else {
+            db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(row.id);
+          }
+        });
+        tx();
+        row = db.prepare('SELECT * FROM users WHERE id = ?').get(row.id);
+        syncUserToCloud(row);
+      }
+    }
 
     let prof = db.prepare('SELECT id FROM profiles WHERE user_id = ? ORDER BY id ASC').get(row.id);
     if (!prof) {

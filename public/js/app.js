@@ -481,21 +481,31 @@
     }
   }
 
+  function getActivePartner() {
+    return state.user?.partner || state.partner || null;
+  }
+
+  function isSponsoredFirmPartner() {
+    const p = getActivePartner();
+    return Boolean(p && p.firm_name && p.plan_type !== 'affiliate');
+  }
+
   function renderPartnerRibbon() {
     const el = document.getElementById('partner-ribbon');
     if (!el) return;
-    const p = state.user?.partner || state.partner;
+    const p = getActivePartner();
     if (!p || !p.firm_name) {
       el.classList.add('hidden');
       el.innerHTML = '';
       return;
     }
+    const prefix = p.plan_type === 'affiliate' ? 'Recomendado por' : 'Acceso cortesía de';
     el.classList.remove('hidden');
     el.innerHTML = `
       <div class="partner-ribbon-inner">
         <span class="partner-ribbon-brand">
           ${ico('briefcase', 14)}
-          <span>Acceso cortesía de <strong>${escapeHtml(p.firm_name)}</strong>${p.tagline ? ` · ${escapeHtml(p.tagline)}` : ''}</span>
+          <span>${prefix} <strong>${escapeHtml(p.firm_name)}</strong>${p.tagline ? ` · ${escapeHtml(p.tagline)}` : ''}</span>
         </span>
         <span class="partner-ribbon-tag">Despacho colaborador</span>
       </div>
@@ -505,28 +515,50 @@
   async function resolvePartnerContext() {
     const params = new URLSearchParams(window.location.search);
     const urlSlug = String(params.get('partner') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
-    if (urlSlug) {
-      safeStorage.setItem('ccse_partner_slug', urlSlug);
-    }
+    const urlCode = String(params.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    if (urlSlug) safeStorage.setItem('ccse_partner_slug', urlSlug);
+    if (urlCode) safeStorage.setItem('ccse_partner_code', urlCode);
+
     if (state.user && state.user.partner) {
       state.partner = state.user.partner;
       if (state.partner.slug) safeStorage.setItem('ccse_partner_slug', state.partner.slug);
-      renderPartnerRibbon();
-      return;
-    }
-    const slug = urlSlug || safeStorage.getItem('ccse_partner_slug') || '';
-    if (!slug) {
-      renderPartnerRibbon();
-      return;
-    }
-    try {
-      const res = await apiFetch(`/api/partners/${encodeURIComponent(slug)}`);
-      if (res && res.partner) {
-        state.partner = res.partner;
+    } else {
+      const slug = urlSlug || safeStorage.getItem('ccse_partner_slug') || '';
+      if (slug) {
+        try {
+          const res = await apiFetch(`/api/partners/${encodeURIComponent(slug)}`);
+          if (res && res.partner) state.partner = res.partner;
+        } catch {
+          /* Partner inactivo o inexistente */
+        }
       }
-    } catch {
-      /* Partner inactivo o inexistente */
     }
+
+    // Si el cliente ya tiene sesión abierta y llegó con enlace de activación (?code=...), desbloquear su plaza automáticamente
+    const pendingCode = urlCode || safeStorage.getItem('ccse_partner_code') || '';
+    if (state.user && !state.user.is_premium && pendingCode) {
+      try {
+        const res = await apiFetch('/api/billing/redeem-coupon', {
+          method: 'POST',
+          body: JSON.stringify({ code: pendingCode })
+        });
+        if (res && res.user) {
+          saveUserCache(res.user);
+          if (res.user.partner) state.partner = res.user.partner;
+          safeStorage.removeItem('ccse_partner_code');
+          showToast(
+            state.partner?.firm_name
+              ? `Pack Completo activado cortesía de ${state.partner.firm_name}.`
+              : 'Pack Completo activado correctamente.',
+            'success'
+          );
+          refreshOfflineCache(true);
+        }
+      } catch {
+        /* Si el código ya agotó plazas o no aplica, mantener flujo manual */
+      }
+    }
+
     renderPartnerRibbon();
   }
 
@@ -698,13 +730,16 @@
     const used = Math.min(FREE_QUESTION_LIMIT, getFreeQuestionsUsed());
     const remaining = Math.max(0, FREE_QUESTION_LIMIT - used);
     const userLabel = state.user ? `${escapeHtml(state.user.nombre)} ${escapeHtml(state.user.apellidos)}` : null;
+    const partner = getActivePartner();
+    const sponsored = isSponsoredFirmPartner();
 
     if (premium) {
+      const firmNote = sponsored ? `Cortesía de ${escapeHtml(partner.firm_name)} · ` : '';
       return `
         <div class="plan-strip is-premium">
           <div class="plan-strip-info">
             <span class="badge badge-success">${ico('unlock', 13)} Pack Completo Activo</span>
-            <span>${userLabel ? `${userLabel} · ` : ''}Acceso ilimitado a las 300 preguntas y simulacros</span>
+            <span>${firmNote}${userLabel ? `${userLabel} · ` : ''}Acceso ilimitado a las 300 preguntas y simulacros</span>
           </div>
           <div class="plan-strip-actions">
             ${
@@ -712,6 +747,28 @@
                 ? `<button class="btn btn-secondary btn-sm" id="btn-strip-auth">${ico('user', 14)} Guardar cuenta</button>`
                 : ''
             }
+          </div>
+        </div>
+      `;
+    }
+
+    // Cliente de un despacho colaborador (prepago / co-branded): NO mostrar botón de cobro 14,99 €
+    if (sponsored) {
+      return `
+        <div class="plan-strip">
+          <div class="plan-strip-info">
+            <span class="badge badge-primary">${ico('briefcase', 13)} Licencia ${escapeHtml(partner.firm_name)}</span>
+            <span>
+              ${userLabel ? `<strong>${userLabel}</strong> · ` : ''}Activa tu acceso completo incluido por tu despacho sin ningún coste.
+            </span>
+          </div>
+          <div class="plan-strip-actions">
+            ${
+              !state.user
+                ? `<button class="btn btn-secondary btn-sm" id="btn-strip-auth">${ico('user', 14)} Crear cuenta</button>`
+                : ''
+            }
+            <button class="btn btn-primary btn-sm" id="btn-strip-upgrade">${ico('unlock', 14)} Activar código del despacho</button>
           </div>
         </div>
       `;
@@ -1360,7 +1417,9 @@
           }
           ${
             !premium
-              ? `<button class="btn btn-primary" id="btn-settings-upgrade">${ico('creditCard', 16)} Desbloquear Pack Completo (14,99 €)</button>`
+              ? isSponsoredFirmPartner()
+                ? `<button class="btn btn-primary" id="btn-settings-upgrade">${ico('unlock', 16)} Activar código de ${escapeHtml(getActivePartner().firm_name)}</button>`
+                : `<button class="btn btn-primary" id="btn-settings-upgrade">${ico('creditCard', 16)} Desbloquear Pack Completo (14,99 €)</button>`
               : ''
           }
         </div>
@@ -1595,6 +1654,7 @@
         safeStorage.removeItem('ccse_local_premium');
         safeStorage.removeItem('ccse_active_profile_id');
         safeStorage.removeItem('ccse_device_owner_key');
+        safeStorage.removeItem('ccse_partner_code');
         showToast('Sesión cerrada en este dispositivo.', 'info');
         await loadInitialData();
       });
@@ -2213,7 +2273,12 @@
           try {
             const res = await apiFetch('/api/auth/login', {
               method: 'POST',
-              body: JSON.stringify({ email, password, ownerKey: getDeviceOwnerKey() })
+              body: JSON.stringify({
+                email,
+                password,
+                ownerKey: getDeviceOwnerKey(),
+                partnerCode: safeStorage.getItem('ccse_partner_code') || ''
+              })
             });
             saveUserCache(res.user);
             if (res.profileId) {
@@ -2363,6 +2428,7 @@
           ownerKey: getDeviceOwnerKey(),
           activeProfileId: state.activeProfileId,
           partnerSlug: state.partner?.slug || safeStorage.getItem('ccse_partner_slug') || '',
+          partnerCode: safeStorage.getItem('ccse_partner_code') || '',
           website_hp: document.getElementById('reg-hp')?.value || '',
           turnstileToken: regTurnstileToken
         };
@@ -2431,15 +2497,54 @@
   function openPaywallModal(trigger = 'question6') {
     const modal = document.getElementById('paywall-modal');
     const content = document.getElementById('paywall-modal-content');
+    const partner = getActivePartner();
+    const sponsored = isSponsoredFirmPartner();
+    const savedCode = safeStorage.getItem('ccse_partner_code') || '';
 
-    const subtitle =
-      trigger === 'simulacro'
-        ? 'El Simulacro completo (25 preguntas · 45 minutos) forma parte del Pack Completo.'
-        : trigger === 'question6' || trigger === 'limit'
-        ? 'Has completado las 5 preguntas gratuitas de prueba. Desbloquea el acceso completo para continuar con el banco de 300 preguntas.'
-        : 'Accede a todo el contenido de preparación CCSE 2026 sin límites ni cuotas recurrentes.';
+    const subtitle = sponsored
+      ? `Tu despacho colaborador (${escapeHtml(partner.firm_name)}) incluye el acceso completo para sus clientes. Introduce el código que te facilitó tu despacho para activarlo sin coste.`
+      : trigger === 'simulacro'
+      ? 'El Simulacro completo (25 preguntas · 45 minutos) forma parte del Pack Completo.'
+      : trigger === 'question6' || trigger === 'limit'
+      ? 'Has completado las 5 preguntas gratuitas de prueba. Desbloquea el acceso completo para continuar con el banco de 300 preguntas.'
+      : 'Accede a todo el contenido de preparación CCSE 2026 sin límites ni cuotas recurrentes.';
 
-    content.innerHTML = `
+    content.innerHTML = sponsored
+      ? `
+      <div class="section-header" style="margin-bottom:8px;">
+        <span class="badge badge-primary">${ico('briefcase', 13)} LICENCIA · ${escapeHtml(partner.firm_name).toUpperCase()}</span>
+        <button class="btn btn-ghost btn-sm" id="close-paywall-modal" aria-label="Cerrar">${ico('x', 16)}</button>
+      </div>
+
+      <h2 class="section-title" id="paywall-modal-title" style="font-size:1.22rem; margin-bottom:6px;">
+        Activa tu acceso incluido por tu despacho
+      </h2>
+      <p class="muted" style="margin:0 0 14px; font-size:0.86rem;">${subtitle}</p>
+
+      <div class="paywall-test-box" id="paywall-coupon-box" style="margin-top:0;">
+        <div style="font-size:0.8rem; font-weight:600; color:var(--ink);">Código de activación de ${escapeHtml(partner.firm_name)}</div>
+        <div class="paywall-test-row" style="margin-top:8px;">
+          <input type="text" id="paywall-coupon-code" class="form-input" placeholder="Introduce el código de tu despacho" value="${escapeHtml(savedCode)}" autocomplete="off" />
+          <button type="button" class="btn btn-primary btn-sm" id="btn-paywall-apply-code">Activar acceso</button>
+        </div>
+      </div>
+
+      ${
+        !state.user
+          ? `<button type="button" class="btn btn-secondary btn-lg" id="btn-paywall-register" style="margin-top:12px;">
+               ${ico('user', 16)} Crear mi cuenta antes de activar
+             </button>`
+          : `<p class="muted" style="text-align:center; font-size:0.78rem; margin:10px 0 0;">Cuenta activa: ${escapeHtml(state.user.email)}</p>`
+      }
+
+      <div style="text-align:center; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+        <button type="button" class="footer-link-btn" id="btn-paywall-checkout" style="font-size:0.78rem;">
+          ¿No eres cliente del despacho? Adquirir Pack Completo particular (14,99 € pago único)
+        </button>
+      </div>
+      <button type="button" class="hidden" id="btn-toggle-coupon-box"></button>
+    `
+      : `
       <div class="section-header" style="margin-bottom:8px;">
         <span class="badge badge-primary">${ico('shield', 13)} PACK COMPLETO · PAGO ÚNICO</span>
         <button class="btn btn-ghost btn-sm" id="close-paywall-modal" aria-label="Cerrar">${ico('x', 16)}</button>
@@ -2481,14 +2586,14 @@
 
       <div style="text-align:center; margin-top:14px;">
         <button type="button" class="footer-link-btn" id="btn-toggle-coupon-box" style="font-size:0.8rem;">
-          ¿Tienes un código promocional?
+          ¿Tienes un código promocional o de despacho?
         </button>
       </div>
 
       <div class="paywall-test-box hidden" id="paywall-coupon-box" style="margin-top:10px;">
-        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">Canjear código promocional autorizado</div>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">Canjear código promocional o de despacho</div>
         <div class="paywall-test-row">
-          <input type="text" id="paywall-coupon-code" class="form-input" placeholder="Introduce tu código" autocomplete="off" />
+          <input type="text" id="paywall-coupon-code" class="form-input" placeholder="Introduce tu código" value="${escapeHtml(savedCode)}" autocomplete="off" />
           <button type="button" class="btn btn-secondary btn-sm" id="btn-paywall-apply-code">Canjear</button>
         </div>
       </div>

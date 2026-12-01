@@ -905,7 +905,10 @@
               <tbody>
                 ${state.partners
                   .map((p) => {
-                    const shareUrl = `${window.location.origin}/app?partner=${p.slug}`;
+                    const isSponsored = p.plan_type !== 'affiliate' && p.coupon_code;
+                    const shareUrl = isSponsored
+                      ? `${window.location.origin}/app?partner=${p.slug}&code=${encodeURIComponent(p.coupon_code)}`
+                      : `${window.location.origin}/app?partner=${p.slug}`;
                     return `
                       <tr>
                         <td>
@@ -913,6 +916,7 @@
                           <span class="badge ${p.is_active ? 'badge-success' : 'badge-neutral'}" style="margin-left:6px;">${p.is_active ? 'Activo' : 'Pausado'}</span>
                           <div class="muted" style="font-size:0.75rem;">${esc(p.tagline)}</div>
                           <div style="font-size:0.74rem; margin-top:4px;"><code>${esc(shareUrl)}</code></div>
+                          ${isSponsored ? '<div class="muted" style="font-size:0.71rem; margin-top:2px;">Activación automática sin pantalla de pago al registrarse.</div>' : ''}
                         </td>
                         <td><span class="badge badge-primary">${esc(planLabel[p.plan_type] || p.plan_type)}</span></td>
                         <td style="font-size:0.8rem;">
