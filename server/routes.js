@@ -973,14 +973,14 @@ function createApiRouter(db) {
     if (nombre.length < 2 || nombre.length > 60) {
       return res.status(400).json({ error: 'Introduce un nombre válido (mínimo 2 caracteres).' });
     }
-    if (apellidos.length < 2 || apellidos.length > 80) {
-      return res.status(400).json({ error: 'Introduce tus apellidos (mínimo 2 caracteres).' });
+    if (apellidos.length < 1 || apellidos.length > 80) {
+      return res.status(400).json({ error: 'Introduce tus apellidos.' });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
     }
-    if (!/^[+\d\s().-]{6,22}$/.test(telefono)) {
-      return res.status(400).json({ error: 'Introduce un número de teléfono válido.' });
+    if (telefono.replace(/\D/g, '').length < 6 || telefono.length > 26) {
+      return res.status(400).json({ error: 'Introduce un número de teléfono válido (al menos 6 dígitos).' });
     }
 
     const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(email);

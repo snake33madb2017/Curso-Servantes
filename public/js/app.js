@@ -1443,6 +1443,41 @@
     const content = document.getElementById('auth-modal-content');
     let mode = initialTab === 'login' ? 'login' : 'register';
     let provider = state.user?.auth_provider || 'email';
+    const draft = {
+      nombre: state.user?.nombre || '',
+      apellidos: state.user?.apellidos || '',
+      email: state.user?.email || '',
+      telefono: state.user?.telefono || ''
+    };
+
+    function syncDraftFromDom() {
+      const n = document.getElementById('reg-nombre');
+      const a = document.getElementById('reg-apellidos');
+      const e = document.getElementById('reg-email');
+      const t = document.getElementById('reg-telefono');
+      if (n) draft.nombre = n.value;
+      if (a) draft.apellidos = a.value;
+      if (e) draft.email = e.value;
+      if (t) draft.telefono = t.value;
+    }
+
+    function setInlineMessage(msg, type = 'error') {
+      const box = document.getElementById('auth-inline-msg');
+      if (!box) return;
+      if (!msg) {
+        box.className = 'hidden';
+        box.textContent = '';
+        return;
+      }
+      box.className = `auth-inline-msg is-${type}`;
+      box.textContent = msg;
+    }
+
+    function providerLabelText(p) {
+      if (p === 'google') return 'Google / Gmail (OAuth listo · completa tus 4 datos y guarda)';
+      if (p === 'apple') return 'Apple / iPhone (OAuth listo · completa tus 4 datos y guarda)';
+      return 'Correo electrónico · completa tus 4 datos y pulsa Guardar';
+    }
 
     function render() {
       if (mode === 'login') {
@@ -1452,14 +1487,15 @@
             <button class="btn btn-ghost btn-sm" id="close-auth-modal" aria-label="Cerrar">${ico('x', 16)}</button>
           </div>
           <p class="muted" style="margin:0 0 14px; font-size:0.84rem;">
-            Introduce el correo con el que te registraste para recuperar tu estado de acceso.
+            Introduce el correo con el que te registraste para recuperar tu acceso.
           </p>
-          <form id="auth-login-form">
+          <form id="auth-login-form" novalidate>
             <div class="form-row">
               <label for="login-email" style="font-weight:700; font-size:0.84rem;">Correo electrónico</label>
-              <input id="login-email" class="form-input" type="email" required placeholder="tu@correo.com" value="${escapeHtml(state.user?.email || '')}" />
+              <input id="login-email" class="form-input" type="email" required placeholder="tu@correo.com" value="${escapeHtml(draft.email || state.user?.email || '')}" />
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" style="margin-top:8px;">Acceder</button>
+            <div id="auth-inline-msg" class="hidden" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-login-submit" style="margin-top:8px;">Acceder</button>
           </form>
           <div style="text-align:center; margin-top:14px;">
             <button type="button" class="footer-link-btn" id="btn-auth-switch-register">¿No tienes cuenta? Registro rápido</button>
@@ -1468,12 +1504,22 @@
 
         document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
         document.getElementById('btn-auth-switch-register').addEventListener('click', () => {
+          const emailEl = document.getElementById('login-email');
+          if (emailEl && emailEl.value.trim()) draft.email = emailEl.value.trim();
           mode = 'register';
           render();
         });
         document.getElementById('auth-login-form').addEventListener('submit', async (e) => {
           e.preventDefault();
+          setInlineMessage('');
           const email = document.getElementById('login-email').value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setInlineMessage('Introduce un correo electrónico válido (ej. nombre@correo.com).');
+            return;
+          }
+          const submitBtn = document.getElementById('btn-login-submit');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Verificando...';
           try {
             const res = await apiFetch('/api/auth/login', {
               method: 'POST',
@@ -1485,18 +1531,14 @@
             showToast(`Sesión iniciada como ${res.user.nombre} ${res.user.apellidos}.`, 'success');
             if (typeof onSuccess === 'function') onSuccess(res.user);
           } catch (err) {
+            setInlineMessage(err.message);
             showToast(err.message, 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Acceder';
           }
         });
         return;
       }
-
-      const providerBadge =
-        provider === 'google'
-          ? 'Google / Gmail seleccionado (OAuth listo)'
-          : provider === 'apple'
-          ? 'Apple / iPhone seleccionado (OAuth listo)'
-          : 'Registro con correo electrónico';
 
       content.innerHTML = `
         <div class="section-header">
@@ -1504,7 +1546,7 @@
           <button class="btn btn-ghost btn-sm" id="close-auth-modal" aria-label="Cerrar">${ico('x', 16)}</button>
         </div>
         <p class="muted" style="margin:0 0 12px; font-size:0.83rem;">
-          Elige tu método de acceso y completa únicamente tus 4 datos básicos.
+          Selecciona tu proveedor de acceso, rellena tus 4 datos y pulsa <strong>Guardar y continuar</strong>.
         </p>
 
         <div class="oauth-stack">
@@ -1519,28 +1561,29 @@
           </button>
         </div>
 
-        <div class="auth-divider">${providerBadge}</div>
+        <div class="auth-divider" id="auth-provider-divider">${providerLabelText(provider)}</div>
 
-        <form id="auth-register-form">
+        <form id="auth-register-form" novalidate>
           <div class="form-grid-2">
             <div class="form-row">
               <label for="reg-nombre" style="font-weight:700; font-size:0.84rem;">Nombre</label>
-              <input id="reg-nombre" class="form-input" type="text" required maxlength="60" placeholder="Ej. Natalia" value="${escapeHtml(state.user?.nombre || '')}" />
+              <input id="reg-nombre" class="form-input" type="text" required maxlength="60" autocomplete="given-name" placeholder="Ej. Natalia" value="${escapeHtml(draft.nombre)}" />
             </div>
             <div class="form-row">
               <label for="reg-apellidos" style="font-weight:700; font-size:0.84rem;">Apellidos</label>
-              <input id="reg-apellidos" class="form-input" type="text" required maxlength="80" placeholder="Ej. García López" value="${escapeHtml(state.user?.apellidos || '')}" />
+              <input id="reg-apellidos" class="form-input" type="text" required maxlength="80" autocomplete="family-name" placeholder="Ej. García López" value="${escapeHtml(draft.apellidos)}" />
             </div>
           </div>
           <div class="form-row">
             <label for="reg-email" style="font-weight:700; font-size:0.84rem;">Correo electrónico</label>
-            <input id="reg-email" class="form-input" type="email" required placeholder="tu@correo.com" value="${escapeHtml(state.user?.email || '')}" />
+            <input id="reg-email" class="form-input" type="email" required autocomplete="email" placeholder="tu@correo.com" value="${escapeHtml(draft.email)}" />
           </div>
           <div class="form-row">
             <label for="reg-telefono" style="font-weight:700; font-size:0.84rem;">Teléfono</label>
-            <input id="reg-telefono" class="form-input" type="tel" required placeholder="+34 600 000 000" value="${escapeHtml(state.user?.telefono || '')}" />
+            <input id="reg-telefono" class="form-input" type="tel" required autocomplete="tel" placeholder="+34 600 000 000" value="${escapeHtml(draft.telefono)}" />
           </div>
-          <button type="submit" class="btn btn-primary btn-lg" style="margin-top:6px;">Guardar y continuar</button>
+          <div id="auth-inline-msg" class="hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="btn-reg-submit" style="margin-top:6px;">Guardar y continuar</button>
         </form>
 
         <div style="text-align:center; margin-top:12px;">
@@ -1550,13 +1593,24 @@
 
       document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
       document.getElementById('btn-auth-switch-login').addEventListener('click', () => {
+        syncDraftFromDom();
         mode = 'login';
         render();
       });
 
+      const formEl = document.getElementById('auth-register-form');
+
       content.querySelectorAll('[data-oauth]').forEach((btn) => {
         btn.addEventListener('click', async () => {
+          syncDraftFromDom();
           provider = btn.dataset.oauth;
+          // Actualiza el botón activo sin borrar lo escrito en el formulario
+          content.querySelectorAll('[data-oauth]').forEach((b) => {
+            b.classList.toggle('active-provider', b.dataset.oauth === provider);
+          });
+          const divEl = document.getElementById('auth-provider-divider');
+          if (divEl) divEl.textContent = providerLabelText(provider);
+
           if (provider === 'google' || provider === 'apple') {
             try {
               await apiFetch(`/api/auth/oauth/${provider}`);
@@ -1564,22 +1618,69 @@
               /* Continuar con captura mínima local */
             }
           }
-          render();
-          const nombreEl = document.getElementById('reg-nombre');
-          if (nombreEl) nombreEl.focus();
+
+          // Si el usuario ya rellenó los 4 campos y pulsó un botón superior, enviar directamente
+          if (draft.nombre.trim() && draft.apellidos.trim() && draft.email.trim() && draft.telefono.trim()) {
+            formEl.requestSubmit();
+            return;
+          }
+
+          setInlineMessage(
+            provider === 'email'
+              ? 'Rellena tus 4 datos abajo y pulsa «Guardar y continuar».'
+              : `Proveedor ${provider === 'google' ? 'Google / Gmail' : 'Apple / iPhone'} seleccionado. Completa tus 4 datos abajo y pulsa «Guardar y continuar».`,
+            'info'
+          );
+
+          const firstEmpty = ['reg-nombre', 'reg-apellidos', 'reg-email', 'reg-telefono']
+            .map((id) => document.getElementById(id))
+            .find((el) => el && !el.value.trim());
+          if (firstEmpty) {
+            firstEmpty.focus();
+            firstEmpty.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         });
       });
 
-      document.getElementById('auth-register-form').addEventListener('submit', async (e) => {
+      formEl.addEventListener('submit', async (e) => {
         e.preventDefault();
+        syncDraftFromDom();
+        setInlineMessage('');
+
         const payload = {
-          nombre: document.getElementById('reg-nombre').value.trim(),
-          apellidos: document.getElementById('reg-apellidos').value.trim(),
-          email: document.getElementById('reg-email').value.trim(),
-          telefono: document.getElementById('reg-telefono').value.trim(),
+          nombre: draft.nombre.trim(),
+          apellidos: draft.apellidos.trim(),
+          email: draft.email.trim(),
+          telefono: draft.telefono.trim(),
           auth_provider: provider,
           preguntas_gratis_usadas: getFreeQuestionsUsed()
         };
+
+        if (payload.nombre.length < 2) {
+          setInlineMessage('Introduce tu nombre (mínimo 2 caracteres).');
+          document.getElementById('reg-nombre').focus();
+          return;
+        }
+        if (payload.apellidos.length < 1) {
+          setInlineMessage('Introduce tus apellidos.');
+          document.getElementById('reg-apellidos').focus();
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+          setInlineMessage('Introduce un correo electrónico válido (ej. nombre@correo.com).');
+          document.getElementById('reg-email').focus();
+          return;
+        }
+        if (payload.telefono.replace(/\D/g, '').length < 6) {
+          setInlineMessage('Introduce un teléfono válido (al menos 6 dígitos).');
+          document.getElementById('reg-telefono').focus();
+          return;
+        }
+
+        const submitBtn = document.getElementById('btn-reg-submit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Guardando cuenta...';
+
         try {
           const res = await apiFetch('/api/auth/register', {
             method: 'POST',
@@ -1588,10 +1689,13 @@
           saveUserCache(res.user);
           closeAuthModal();
           renderCurrentView();
-          showToast(`Cuenta registrada correctamente para ${res.user.nombre}.`, 'success');
+          showToast(`Cuenta registrada correctamente para ${res.user.nombre} ${res.user.apellidos}.`, 'success');
           if (typeof onSuccess === 'function') onSuccess(res.user);
         } catch (err) {
+          setInlineMessage(err.message);
           showToast(err.message, 'error');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Guardar y continuar';
         }
       });
     }

@@ -1700,6 +1700,26 @@ kbd {
   background: var(--border);
 }
 
+.auth-inline-msg {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.auth-inline-msg.is-error {
+  background: var(--danger-soft);
+  border: 1px solid #f0bfc6;
+  color: var(--danger-dark);
+}
+
+.auth-inline-msg.is-info {
+  background: var(--primary-soft);
+  border: 1px solid #cddbee;
+  color: var(--primary);
+}
+
 .form-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
