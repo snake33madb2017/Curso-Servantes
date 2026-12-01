@@ -316,6 +316,44 @@ function createApiRouter(db) {
     return db.prepare('SELECT * FROM users WHERE id = ?').get(tokenPayload.uid) || null;
   }
 
+  // Si el alumno pertenece a un despacho Prepago/Co-Branded activo con plazas disponibles, activar su Pack Completo automáticamente
+  function ensurePartnerSeatUnlocked(userRow, explicitCode = '') {
+    if (!userRow || userRow.is_premium === 1) return userRow;
+
+    let coupon = null;
+    if (explicitCode) {
+      coupon = db.prepare('SELECT * FROM promo_codes WHERE code = ? AND is_active = 1').get(explicitCode);
+    }
+    if (!coupon && userRow.partner_id) {
+      const partner = db
+        .prepare("SELECT * FROM partners WHERE id = ? AND is_active = 1 AND plan_type IN ('prepaid', 'cobranded')")
+        .get(userRow.partner_id);
+      if (partner && partner.coupon_code) {
+        coupon = db.prepare('SELECT * FROM promo_codes WHERE code = ? AND is_active = 1').get(partner.coupon_code);
+      }
+    }
+
+    if (!coupon) return userRow;
+    if (coupon.expires_at && new Date(coupon.expires_at).getTime() < Date.now()) return userRow;
+    if (coupon.current_uses >= coupon.max_uses) return userRow;
+
+    const tx = db.transaction(() => {
+      db.prepare('UPDATE promo_codes SET current_uses = current_uses + 1 WHERE id = ?').run(coupon.id);
+      if (coupon.partner_id) {
+        db.prepare('UPDATE users SET is_premium = 1, partner_id = COALESCE(partner_id, ?) WHERE id = ?')
+          .run(coupon.partner_id, userRow.id);
+        db.prepare('UPDATE partners SET used_seats = used_seats + 1 WHERE id = ?').run(coupon.partner_id);
+      } else {
+        db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(userRow.id);
+      }
+    });
+    tx();
+
+    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(userRow.id);
+    syncUserToCloud(updated);
+    return updated;
+  }
+
   function hasFullBankAccess(req) {
     if (getAdminFromRequest(req)) return true;
     const u = resolveAuthenticatedUser(req);
@@ -1106,10 +1144,11 @@ function createApiRouter(db) {
 
   // ================= AUTENTICACIÓN SEGURA (COOKIE HTTP-ONLY), PAYWALL Y SOPORTE =================
   router.get('/auth/me', (req, res) => {
-    const user = resolveAuthenticatedUser(req);
+    let user = resolveAuthenticatedUser(req);
     if (!user) {
       return res.status(401).json({ authenticated: false, user: null });
     }
+    user = ensurePartnerSeatUnlocked(user);
     res.json({ authenticated: true, user: formatUser(user, db) });
   });
 
@@ -1193,25 +1232,7 @@ function createApiRouter(db) {
     const partnerId = partnerRow ? partnerRow.id : null;
 
     function tryAutoRedeemPartnerSeat(userRow) {
-      if (!userRow || userRow.is_premium === 1) return userRow;
-      if (!partnerCode) return userRow;
-      const coupon = db.prepare('SELECT * FROM promo_codes WHERE code = ? AND is_active = 1').get(partnerCode);
-      if (!coupon) return userRow;
-      if (coupon.expires_at && new Date(coupon.expires_at).getTime() < Date.now()) return userRow;
-      if (coupon.current_uses >= coupon.max_uses) return userRow;
-
-      const tx = db.transaction(() => {
-        db.prepare('UPDATE promo_codes SET current_uses = current_uses + 1 WHERE id = ?').run(coupon.id);
-        if (coupon.partner_id) {
-          db.prepare('UPDATE users SET is_premium = 1, partner_id = COALESCE(partner_id, ?) WHERE id = ?')
-            .run(coupon.partner_id, userRow.id);
-          db.prepare('UPDATE partners SET used_seats = used_seats + 1 WHERE id = ?').run(coupon.partner_id);
-        } else {
-          db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(userRow.id);
-        }
-      });
-      tx();
-      return db.prepare('SELECT * FROM users WHERE id = ?').get(userRow.id);
+      return ensurePartnerSeatUnlocked(userRow, partnerCode);
     }
 
     const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
@@ -1280,29 +1301,8 @@ function createApiRouter(db) {
 
     db.prepare("UPDATE users SET last_login_at = datetime('now') WHERE id = ?").run(row.id);
 
-    // Si entra con enlace de despacho (?code=...) y aún no tenía Pack Completo, activarle su plaza automáticamente
-    if (row.is_premium !== 1 && partnerCode) {
-      const coupon = db.prepare('SELECT * FROM promo_codes WHERE code = ? AND is_active = 1').get(partnerCode);
-      if (
-        coupon &&
-        coupon.current_uses < coupon.max_uses &&
-        (!coupon.expires_at || new Date(coupon.expires_at).getTime() >= Date.now())
-      ) {
-        const tx = db.transaction(() => {
-          db.prepare('UPDATE promo_codes SET current_uses = current_uses + 1 WHERE id = ?').run(coupon.id);
-          if (coupon.partner_id) {
-            db.prepare('UPDATE users SET is_premium = 1, partner_id = COALESCE(partner_id, ?) WHERE id = ?')
-              .run(coupon.partner_id, row.id);
-            db.prepare('UPDATE partners SET used_seats = used_seats + 1 WHERE id = ?').run(coupon.partner_id);
-          } else {
-            db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(row.id);
-          }
-        });
-        tx();
-        row = db.prepare('SELECT * FROM users WHERE id = ?').get(row.id);
-        syncUserToCloud(row);
-      }
-    }
+    // Activar plaza automáticamente si pertenece a un despacho prepago/co-branded o llegó con ?code=...
+    row = ensurePartnerSeatUnlocked(row, partnerCode);
 
     let prof = db.prepare('SELECT id FROM profiles WHERE user_id = ? ORDER BY id ASC').get(row.id);
     if (!prof) {

@@ -1,4 +1,4 @@
-const APP_CACHE = 'ccse-studio-shell-v17';
+const APP_CACHE = 'ccse-studio-shell-v18';
 const IMAGES_CACHE = 'ccse-studio-images-v3';
 const API_CACHE = 'ccse-studio-api-v1';
 
@@ -147,25 +147,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Navegación HTML y App Shell -> Stale-While-Revalidate
+  // 3. Navegación HTML y App Shell -> Network-First con fallback a caché (actualizaciones inmediatas online, 100% offline)
   event.respondWith(
     caches.open(APP_CACHE).then(async (cache) => {
-      const cached = await cache.match(request);
-      const networkPromise = fetch(request)
-        .then((res) => {
-          if (res && res.ok) cache.put(request, res.clone());
-          return res;
-        })
-        .catch(() => null);
-
-      if (cached) return cached;
-      const networkRes = await networkPromise;
-      if (networkRes) return networkRes;
-
-      if (request.mode === 'navigate') {
-        return (await cache.match('/index.html')) || new Response('CCSE Studio offline', { status: 200 });
+      try {
+        const networkRes = await fetch(request);
+        if (networkRes && networkRes.ok) {
+          cache.put(request, networkRes.clone());
+        }
+        return networkRes;
+      } catch {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        if (request.mode === 'navigate') {
+          return (await cache.match('/index.html')) || new Response('CCSE Studio offline', { status: 200 });
+        }
+        return new Response('', { status: 503 });
       }
-      return new Response('', { status: 503 });
     })
   );
 });

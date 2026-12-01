@@ -187,14 +187,14 @@ function createApp() {
     res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
   });
 
-  // Archivos estáticos de la PWA (sin interceptar `/` con index.html)
+  // Archivos estáticos de la PWA (sin caché viejo para HTML/JS/CSS para actualizaciones inmediatas)
   app.use(
     express.static(PUBLIC_DIR, {
       index: false,
-      maxAge: '1h',
+      maxAge: '1d',
       setHeaders(res, filePath) {
-        if (filePath.endsWith('.html')) {
-          res.setHeader('Cache-Control', 'no-cache');
+        if (filePath.endsWith('.html') || filePath.endsWith('.js') || filePath.endsWith('.css')) {
+          res.setHeader('Cache-Control', 'no-cache, must-revalidate');
         }
       }
     })
