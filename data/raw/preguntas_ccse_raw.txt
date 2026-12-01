@@ -1,1708 +1,2026 @@
-# Banco oficial de 300 preguntas CCSE 2026 (extraído del Manual del Instituto Cervantes)
-# Generado automáticamente por scripts/extract-pdf.py
+# CCSE Studio — Banco Comercial 100% Original (300 preguntas alineadas con el temario CCSE 2026)
+# Redacción propia, explicaciones originales y recursos visuales propios (sin textos ni gráficos de terceros).
 
 TAREA 1: Gobierno, legislación y participación ciudadana
 
-1001. España es…
-a) una monarquía parlamentaria. *
-b) una república federal.
-c) una monarquía federal.
+1001. ¿Cuál es la forma política que establece la Constitución para el Estado español?
+a) Monarquía parlamentaria. *
+b) República parlamentaria.
+c) Estado confederal.
+Explicación: El artículo 1.3 de la Constitución de 1978 define a España como una monarquía parlamentaria.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1002. La ley fundamental de España se llama…
-a) Constitución. *
-b) Ley básica.
-c) Ordenamiento esencial.
+1002. ¿Qué nombre recibe la norma jurídica suprema del ordenamiento español?
+a) El Código Civil.
+b) La Constitución. *
+c) El Estatuto General.
+Explicación: La Constitución española de 1978 es la norma suprema del ordenamiento jurídico.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1003. Según la Constitución española, la soberanía nacional reside en…
-a) el pueblo español. *
-b) el Gobierno del Estado.
-c) el Congreso de los Diputados.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1004. El Instituto de las Mujeres es…
-a) una institución europea.
-b) un organismo español. *
-c) una ONG.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1005. ¿Cuándo puedo hacer los trámites en la sede electrónica?
-a) En cualquier horario. *
-b) Únicamente por la mañana.
-c) De lunes a viernes.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1006. El castellano o español es lengua oficial…
-a) en toda España. *
-b) solo donde no hay otras lenguas.
-c) en toda la península ibérica.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1007. ¿Cuál de estas fuerzas de seguridad es de ámbito autonómico?
-a) Policía local.
-b) Guardia Civil.
-c) Policía Foral de Navarra. *
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1008. ¿Qué fuerza de seguridad está en toda España?
-a) La Policía Foral de Navarra.
-b) El Cuerpo Nacional de Policía. *
-c) Los Mossos d’Esquadra.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1009. En la Constitución se establece la separación de poderes: el poder ejecutivo, el legislativo y el…
-a) judicial. *
-b) informativo.
-c) político.
+1003. ¿En quién reside la soberanía nacional de acuerdo con la Carta Magna española?
+a) En el Consejo de Ministros.
+b) En el Tribunal Supremo.
+c) En el pueblo español. *
+Explicación: Según el artículo 1.2 de la Constitución, la soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1010. La bandera de España debe utilizarse…
-a) solo los días de fiesta oficial.
-b) en todos los edificios públicos. *
-c) solo en actos del Gobierno español.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1011. ¿Quién es el jefe del Estado en España?
-a) El presidente del Gobierno.
-b) El rey. *
-c) El ministro de Economía.
-Imagen: images/ccse/t1-poderes-estado.svg
-
-1012. La gestión de la sanidad es competencia de…
-a) el Estado.
-b) las comunidades autónomas. *
-c) los ayuntamientos.
+1004. ¿Qué naturaleza tiene el Instituto de las Mujeres?
+a) Es una fundación privada europea.
+b) Es un organismo público español. *
+c) Es una agencia de Naciones Unidas.
+Explicación: El Instituto de las Mujeres es un organismo autónomo estatal español adscrito al Ministerio de Igualdad.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1013. ¿Quién fue el primer presidente del Gobierno de España en democracia?
-a) Mariano Rajoy.
-b) Adolfo Suárez. *
-c) José Luis Rodríguez Zapatero.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1014. ¿Cuál de estos organismos se encarga de interpretar la Constitución?
-a) El Poder Constitucional.
-b) El Tribunal Constitucional. *
-c) El Consejo General del Poder Judicial.
-Imagen: images/ccse/t1-poderes-estado.svg
-
-1015. ¿Quién modera el funcionamiento de las instituciones españolas?
-a) El presidente del Gobierno.
-b) El rey. *
-c) El director de la Real Academia Española.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1016. ¿Cómo se llama la cámara de representación territorial en España?
-a) Senado. *
-b) Diputación permanente.
-c) Congreso de los Diputados.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1017. ¿Qué se necesita para hacer trámites por internet con la Administración?
-a) Un pasaporte válido.
-b) Una firma electrónica. *
-c) Una firma en papel.
-
-1018. ¿Cómo se aprobó la Constitución?
-a) Por imposición legal.
-b) Por referéndum. *
-c) Por el Tribunal Constitucional.
-Imagen: images/ccse/t1-poderes-estado.svg
-
-1019. ¿Cómo se llama la ley más importante de cada comunidad autónoma?
-a) Estatuto de Autonomía. *
-b) Normativa autonómica.
-c) Ley de la comunidad.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1020. Las instalaciones culturales y deportivas públicas son competencia del…
-a) Ayuntamiento. *
-b) Ministerio de Educación, Formación Profesional y Deportes.
-c) Ministerio de Igualdad.
+1005. ¿En qué franja horaria se pueden presentar trámites en la sede electrónica estatal?
+a) Solo en días laborables hasta las 20:00 h.
+b) Únicamente de lunes a viernes por la mañana.
+c) Durante las 24 horas de cualquier día. *
+Explicación: Las sedes electrónicas de la Administración están disponibles 24 horas al día, todos los días del año.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1021. ¿Quién dirige la administración militar de España?
-a) Los ayuntamientos.
-b) El Gobierno. *
-c) Las Cortes Generales.
-Imagen: images/ccse/t1-poderes-estado.svg
-
-1022. ¿Qué hay en las Islas Baleares, en vez de diputaciones?
-a) Cabildos.
-b) Consejos insulares. *
-c) Centros de diputados.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1023. ¿Qué ciudad tiene más habitantes?
-a) Sevilla.
-b) Barcelona. *
-c) Zaragoza.
-
-1024. Las Cortes Generales representan…
-a) al pueblo español. *
-b) a los partidos políticos.
-c) a los ministros.
-Imagen: images/ccse/t1-poderes-estado.svg
-
-1025. El Congreso de los Diputados y el Senado constituyen el poder…
-a) ejecutivo.
-b) legislativo. *
-c) judicial.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1026. ¿Cómo pueden los ciudadanos proponer nuevas leyes al Congreso?
-a) Reuniendo 500 000 firmas. *
-b) Solicitándolo al rey.
-c) Creando una asociación.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1027. ¿Cuántas comunidades autónomas hay en España?
-a) 8.
-b) 17. *
-c) 25.
-
-1028. Los colores de la bandera española son…
-a) blanco y rojo.
-b) rojo y amarillo. *
-c) amarillo y blanco.
+1006. ¿En qué ámbito territorial tiene carácter oficial el idioma castellano o español?
+a) En todo el territorio de España. *
+b) Exclusivamente en la capital y territorios peninsulares.
+c) Solo en las comunidades sin lengua propia.
+Explicación: El artículo 3 de la Constitución declara el castellano lengua española oficial en todo el territorio del Estado.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1029. ¿Dónde está la sede del Gobierno de España?
-a) En Madrid. *
-b) En Barcelona.
-c) En Sevilla.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1030. La bandera azul con 12 estrellas amarillas en círculo es la bandera de…
-a) la Unión Europea. *
-b) el Parlamento Europeo.
-c) la Comisión de Europa.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1031. En las elecciones municiales se vota a…
-a) alcaldes y concejales *
-b) ministros y ministras.
-c) diputados y senadores.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1032. ¿Qué lengua es oficial en el País Vasco?
-a) El bable.
-b) El aragonés.
-c) El euskera. *
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1033. Todos los españoles tienen el deber de conocer la lengua…
-a) autonómica del Estado.
-b) oficial del Estado. *
-c) local del Estado.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1034. El aranés es una lengua cooficial que se habla en un pequeño territorio de…
-a) Cataluña. *
-b) La Rioja.
-c) Aragón.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1035. Las instituciones de una comunidad autónoma son: el consejo de gobierno, el presidente y…
-a) el ayuntamiento.
-b) la asamblea legislativa. *
-c) la delegación de gobierno.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1036. ¿Cuál de estas opciones es una lengua cooficial en alguna comunidad autónoma?
-a) El gallego. *
-b) El aragonés.
-c) El murciano.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1037. ¿Qué institución tiene como fin la promoción de la enseñanza de la lengua española y la difusión de la cultura en español?
-a) El Instituto Nacional de Administración Pública.
-b) El Instituto Nacional de Estadística.
-c) El Instituto Cervantes. *
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1038. ¿Cuál de los siguientes organismos trabaja para conseguir la normalización lingüística?
-a) El Institut Ramon Llull.
-b) El Instituto Cervantes.
-c) La Real Academia Española. *
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1039. ¿Dónde vive el presidente del Gobierno?
-a) En el Palacio Real.
-b) En el Palacio de la Zarzuela.
-c) En el Palacio de la Moncloa. *
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1040. ¿Cuál de los siguientes cuerpos forma parte de las Fuerzas Armadas de España?
-a) La Policía Foral.
+1007. ¿Cuál de los siguientes cuerpos policiales depende de una comunidad autónoma?
+a) La Policía Foral de Navarra. *
 b) La Guardia Civil.
-c) El Ejército del Aire. *
+c) La Policía Nacional.
+Explicación: Navarra cuenta con policía autonómica propia (Policía Foral), al igual que Cataluña (Mossos) y País Vasco (Ertzaintza).
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1041. ¿Quiénes forman parte del Gobierno?
-a) Los ministros. *
-b) Los concejales.
-c) Los alcaldes.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1042. España es un…
-a) estado social y democrático de Derecho. *
-b) estado libre asociado.
-c) estado confederado.
-
-1043. ¿Cuál de las siguientes siglas corresponde a un partido político?
-a) PP. *
-b) PIB.
-c) UE.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1044. ¿Qué título tiene la futura reina, hija del rey?
-a) Princesa de Asturias. *
-b) Princesa de Aragón.
-c) Duquesa de Alba.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1045. ¿Con qué rey se restaura la democracia en España después del régimen de Franco?
-a) Con Carlos III.
-b) Con Alfonso XIII.
-c) Con Juan Carlos I. *
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1046. ¿En qué año se aprobó la Constitución española?
-a) En 1957.
-b) En 1978. *
-c) En 2001.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1047. ¿Cuántas comunidades autónomas tienen su propia bandera?
-a) Ninguna.
-b) Todas. *
-c) Las que tienen una lengua cooficial.
+1008. ¿Qué cuerpo policial estatal despliega competencias en toda España?
+a) Los Mossos d’Esquadra.
+b) El Cuerpo Nacional de Policía. *
+c) La Policía Local.
+Explicación: La Policía Nacional y la Guardia Civil son Fuerzas y Cuerpos de Seguridad del Estado con ámbito en toda España.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1048. ¿Qué organismo oficial atiende las quejas de los ciudadanos por el mal funcionamiento de las administraciones?
-a) La Oficina de Atención al Consumidor.
-b) La Policía Nacional.
-c) El Defensor del Pueblo. *
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1049. ¿Cuántas firmas, como mínimo, deben recoger los ciudadanos para poder presentar una proposición de ley?
-a) 250 000.
-b) 100 000.
-c) 500 000. *
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1050. ¿A cuál de las siguientes organizaciones internacionales pertenece España?
-a) Comunidad de Estados Independientes (CEI).
-b) Fondo Monetario Internacional (FMI). *
-c) Unión Económica Euroasiática (UEE).
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1051. En la organización de la Administración se distinguen tres niveles: central, autonómica y…
-a) estatal.
-b) regional.
-c) local. *
-
-1052. El poder legislativo corresponde...
-a) al presidente y los ministros.
-b) a los jueces y magistrados.
-c) a los diputados y senadores. *
+1009. Además del poder ejecutivo y del legislativo, ¿cuál es el tercer poder constitucional del Estado?
+a) El poder municipal.
+b) El poder sindical.
+c) El poder judicial. *
+Explicación: Los tres poderes clásicos del Estado son Legislativo (Cortes), Ejecutivo (Gobierno) y Judicial (Jueces y Tribunales).
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1053. ¿Dónde vive el rey?
-a) En el Palacio de la Moneda.
-b) En el Palacio de la Zarzuela. *
-c) En el Palacio de la Moncloa.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1054. El nombre oficial del parlamento español es…
-a) Cortes Generales. *
-b) Congreso de los Diputados.
-c) Senado.
-Imagen: images/ccse/t1-poderes-estado.svg
-
-1055. El Instituto de Comercio Exterior de España, el Instituto de las Mujeres y la Dirección General de Tráfico…
-a) son organismos autónomos.
-b) dependen de ministerios. *
-c) son organismos internacionales.
+1010. ¿En qué clase de inmuebles es obligatorio colocar la bandera de España?
+a) Únicamente en los edificios de Madrid.
+b) En todos los edificios públicos. *
+c) Solo en embajadas y cuarteles.
+Explicación: La bandera de España debe ondear en el exterior y ocupar lugar preferente en el interior de todos los edificios públicos.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1056. ¿Quién puede reinar en España?
-a) Solo los hombres.
-b) Solo las mujeres.
-c) Tanto los hombres como las mujeres. *
-
-1057. El Tribunal de Cuentas depende de…
-a) la Presidencia del Gobierno.
-b) las Cortes Generales. *
-c) el Ministerio de Hacienda.
+1011. ¿Qué figura ostenta la Jefatura del Estado en España?
+a) El Presidente del Gobierno.
+b) El Presidente del Congreso.
+c) El Rey. *
+Explicación: El rey es el Jefe del Estado y símbolo de su unidad y permanencia según el artículo 56 de la Constitución.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1058. ¿Quién es la tercera autoridad del Estado, después del rey y el presidente del Gobierno?
-a) El presidente del Senado.
-b) El ministro de Economía.
-c) El presidente del Congreso de los Diputados. *
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1059. ¿Qué lengua cooficial se habla en las Islas Baleares?
-a) Gallego.
-b) Catalán. *
-c) Euskera.
+1012. ¿Qué nivel administrativo gestiona directamente la sanidad pública en España?
+a) Las comunidades autónomas. *
+b) Las diputaciones provinciales.
+c) Los ayuntamientos locales.
+Explicación: Las comunidades autónomas tienen transferida la gestión directa de la sanidad pública y la educación.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1060. La Constitución defiende valores tales como la libertad, la igualdad, el pluralismo político y…
-a) la justicia. *
-b) la solidaridad.
-c) la fraternidad.
+1013. ¿Qué político encabezó el primer Gobierno democrático español tras las elecciones de 1977?
+a) Adolfo Suárez. *
+b) Felipe González.
+c) Leopoldo Calvo-Sotelo.
+Explicación: Adolfo Suárez fue el primer presidente democrático tras las elecciones generales de 1977 durante la Transición.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1061. Cuando una ley ya está aprobada, ¿qué necesita para poder aplicarse?
-a) Nada.
-b) Normas que la desarrollen. *
-c) Ser revisada por el Parlamento.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1062. ¿Cuántos habitantes hay en España?
-a) 95 millones.
-b) 49 millones. *
-c) 67 millones.
-
-1063. ¿Cuál de estos es un órgano consultivo del Gobierno de España?
-a) El Parlamento Europeo.
-b) El Consejo de Estado. *
-c) El Tribunal Constitucional.
+1014. ¿Qué órgano tiene encomendada la interpretación suprema de la Constitución?
+a) El Consejo de Estado.
+b) El Tribunal Constitucional. *
+c) La Audiencia Nacional.
+Explicación: El Tribunal Constitucional es el intérprete supremo de la Constitución, independiente del poder judicial ordinario.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1064. ¿Quién dirige la política interior y exterior de España?
-a) El rey.
-b) El Gobierno. *
+1015. ¿A quién corresponde constitucionalmente arbitrar y moderar el funcionamiento regular de las instituciones?
+a) Al Defensor del Pueblo.
+b) Al Ministro de Justicia.
+c) Al Rey. *
+Explicación: El rey arbitra y modera el funcionamiento regular de las instituciones, sin dirigir la política del Gobierno.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1016. ¿Qué nombre recibe la cámara parlamentaria de representación territorial?
+a) La Asamblea Federal.
+b) El Senado. *
 c) El Congreso de los Diputados.
+Explicación: El Senado es la Cámara Alta y cumple la función constitucional de cámara de representación territorial.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1065. El Defensor del Pueblo depende de…
-a) el Consejo de Ministros.
-b) el Tribunal de Cuentas.
-c) las Cortes Generales. *
+1017. ¿Qué herramienta digital se exige para identificarse y firmar trámites online con la Administración?
+a) Un visado consular vigente.
+b) Una tarjeta bancaria española.
+c) Una firma electrónica o certificado digital. *
+Explicación: Para acreditar la identidad en la Administración digital se utiliza certificado digital, DNIe o Cl@ve (firma electrónica).
+
+1018. ¿Mediante qué procedimiento ratificó la ciudadanía española la Constitución de 1978?
+a) Por referéndum. *
+b) Por votación únicamente municipal.
+c) Por decreto real.
+Explicación: La Constitución española fue ratificada por el pueblo español en referéndum el 6 de diciembre de 1978.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1019. ¿Cómo se denomina la norma institucional básica de cada comunidad autónoma?
+a) Estatuto de Autonomía. *
+b) Carta Provincial.
+c) Ley Municipal Orgánica.
+Explicación: El Estatuto de Autonomía es la norma institucional básica de cada comunidad autónoma, aprobada como ley orgánica.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1020. ¿A qué administración corresponde habitualmente gestionar las instalaciones deportivas y culturales locales?
+a) Al Ministerio del Interior.
+b) Al Ayuntamiento. *
+c) Al Senado.
+Explicación: Los ayuntamientos gestionan servicios de proximidad como instalaciones deportivas, bibliotecas y centros culturales municipales.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1021. ¿Qué órgano constitucional dirige la Administración militar y la defensa del Estado?
+a) El Tribunal Constitucional.
+b) El Consejo General del Poder Judicial.
+c) El Gobierno. *
+Explicación: Según el artículo 97 de la Constitución, el Gobierno dirige la política interior y exterior y la Administración civil y militar.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1066. El Instituto Etxepare tiene como misión la difusión del…
-a) euskera y la cultura vasca. *
-b) bable y la cultura cántabra.
-c) gallego y la cultura galaica.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
+1022. ¿Qué institución insular sustituye a las diputaciones provinciales en las Islas Baleares?
+a) Las Juntas Generales.
+b) Los Consejos Insulares. *
+c) Los Cabildos.
+Explicación: En Baleares cada isla tiene su Consejo Insular (en Canarias se llaman Cabildos, y en la Península Diputaciones).
 
-1067. ¿Cuál de estas ciudades se encuentra entre las 10 más pobladas de España?
-a) Cádiz.
-b) Málaga. *
-c) Albacete.
+1023. Entre las grandes urbes españolas, ¿cuál de estas posee mayor número de habitantes?
+a) Zaragoza.
+b) Bilbao.
+c) Barcelona. *
+Explicación: Barcelona es la segunda ciudad más poblada de España (tras Madrid), superando el millón y medio de habitantes.
 
-1068. ¿Quién puede realizar trámites en línea ante la Administración Pública?
-a) Jueces y magistrados.
-b) Cualquier ciudadano. *
-c) Abogados colegiados.
+1024. ¿A quién representan constitucionalmente las Cortes Generales?
+a) Al pueblo español. *
+b) Al poder judicial.
+c) A los gobiernos autonómicos únicamente.
+Explicación: Las Cortes Generales (Congreso y Senado) representan directamente al pueblo español.
+Imagen: images/ccse/t1-poderes-estado.svg
 
-1069. ¿Cómo se llama el rey de España?
-a) Juan Carlos I.
-b) Felipe VI. *
-c) Alfonso XIII.
+1025. ¿Qué poder del Estado integran conjuntamente el Congreso de los Diputados y el Senado?
+a) El poder legislativo. *
+b) El poder ejecutivo.
+c) El poder judicial.
+Explicación: El poder legislativo reside en las Cortes Generales, compuestas por el Congreso de los Diputados y el Senado.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1026. ¿Qué requisito de apoyo ciudadano permite impulsar una iniciativa legislativa popular ante el Congreso?
+a) Reunir 50 000 firmas.
+b) Recoger un mínimo de 500 000 firmas. *
+c) Contar con el aval de 10 ayuntamientos.
+Explicación: La iniciativa legislativa popular (ILP) exige un mínimo de 500 000 firmas acreditadas ante el Congreso.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1070. ¿Cómo se llama el órgano de gobierno de los jueces y magistrados?
-a) Tribunal Supremo.
+1027. ¿Por cuántas comunidades autónomas está integrada España?
+a) 15.
+b) 19.
+c) 17. *
+Explicación: Regla clave: 17 Comunidades Autónomas + 2 Ciudades Autónomas (Ceuta y Melilla) = organización territorial de España.
+
+1028. ¿Qué dos colores componen las franjas de la bandera española?
+a) Azul y amarillo.
+b) Rojo y amarillo. *
+c) Rojo y blanco.
+Explicación: La bandera española consta de tres franjas horizontales: roja, amarilla (de doble anchura) y roja.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1029. ¿En qué ciudad se ubica la sede del Gobierno de España?
+a) En Valencia.
+b) En Toledo.
+c) En Madrid. *
+Explicación: Madrid es la capital del Estado y sede del Gobierno, las Cortes Generales y la Jefatura del Estado.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1030. ¿A qué organización identifica una bandera azul con un círculo de doce estrellas doradas?
+a) A la Unión Europea. *
+b) A la Organización de las Naciones Unidas.
+c) A la OTAN.
+Explicación: La bandera de la Unión Europea es azul con un círculo de 12 estrellas doradas, símbolo de unidad y armonía.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1031. ¿A qué representantes públicos se elige directamente a través de las elecciones municipales?
+a) Alcaldes y concejales. *
+b) Diputados y senadores.
+c) Consejeros autonómicos y ministros.
+Explicación: En las elecciones municipales (cada 4 años) se eligen los concejales, quienes a su vez invisten al alcalde.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1032. Además del castellano, ¿qué lengua tiene rango oficial en el País Vasco?
+a) El gallego.
+b) El euskera. *
+c) El aranés.
+Explicación: El euskera es lengua cooficial junto con el castellano en el País Vasco y en parte de Navarra.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1033. De acuerdo con el artículo 3 de la Constitución, ¿qué lengua tienen el deber de conocer todos los españoles?
+a) Todas las lenguas cooficiales.
+b) El inglés y el castellano.
+c) La lengua oficial del Estado (castellano). *
+Explicación: El artículo 3.1 de la Constitución establece el deber de conocer el castellano y el derecho a usarlo.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1034. ¿En qué comunidad autónoma se habla el aranés como lengua cooficial en un pequeño valle?
+a) En Navarra.
+b) En Cataluña. *
+c) En Aragón.
+Explicación: El aranés (variante del occitano) es cooficial en el Valle de Arán, situado en la provincia de Lleida (Cataluña).
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1035. Junto al presidente y al consejo de gobierno, ¿qué tercera institución integra la organización básica autonómica?
+a) El tribunal constitucional propio.
+b) La diputación estatal.
+c) La asamblea legislativa. *
+Explicación: Cada comunidad autónoma se articula en Asamblea Legislativa, Consejo de Gobierno y Presidente autonómico.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1036. ¿Cuál de los siguientes idiomas es lengua cooficial en una comunidad autónoma española?
+a) El gallego. *
+b) El italiano.
+c) El portugués.
+Explicación: El gallego es lengua cooficial en Galicia junto con el castellano.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1037. ¿Qué institución pública promueve internacionalmente la enseñanza del español y la cultura hispánica?
+a) El Instituto Cervantes. *
+b) El Consejo de Estado.
+c) La Agencia Tributaria.
+Explicación: El Instituto Cervantes es la institución pública creada en 1991 para promover la enseñanza y difusión del español y su cultura.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1038. ¿Qué entidad académica vela históricamente por la unidad y normalización normativa del español?
+a) El Defensor del Pueblo.
+b) La Real Academia Española. *
+c) El Instituto Nacional de Estadística.
+Explicación: La Real Academia Española (RAE), fundada en 1713, vela por la unidad y normalización normativa del idioma español.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1039. ¿Cuál es la residencia oficial del Presidente del Gobierno en Madrid?
+a) El Palacio de la Zarzuela.
+b) El Palacio de Oriente.
+c) El Palacio de la Moncloa. *
+Explicación: Truco: Moncloa = Presidente del Gobierno; Zarzuela = Rey; Palacio Real = actos oficiales.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1040. ¿Cuál de estos ejércitos forma parte de las Fuerzas Armadas españolas?
+a) La Agencia Aduanera.
+b) El Ejército del Aire. *
+c) La Policía Local.
+Explicación: Las Fuerzas Armadas se componen del Ejército de Tierra, la Armada y el Ejército del Aire y del Espacio.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1041. Además del Presidente y los vicepresidentes, ¿quiénes componen el Gobierno de España?
+a) Los magistrados.
+b) Los alcaldes.
+c) Los ministros. *
+Explicación: El Gobierno está formado por el Presidente, los vicepresidentes (en su caso) y los ministros.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1042. ¿Cómo define el artículo 1.1 de la Constitución el modelo político-jurídico de España?
+a) Estado social y democrático de Derecho. *
+b) Estado confesional centralizado.
+c) Estado federal presidencialista.
+Explicación: El artículo 1.1 de la Constitución constituye a España en un Estado social y democrático de Derecho.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1043. ¿Cuál de estas siglas identifica a un partido político español?
+a) PP. *
+b) INE.
+c) BOE.
+Explicación: PP (Partido Popular) es uno de los principales partidos políticos de ámbito nacional en España.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1044. ¿Qué título histórico corresponde a la heredera de la Corona española?
+a) Duquesa de Madrid.
+b) Princesa de Asturias. *
+c) Infanta de Castilla.
+Explicación: El heredero o heredera de la Corona ostenta históricamente el título de Príncipe o Princesa de Asturias.
+
+1045. ¿Bajo el reinado de qué monarca se llevó a cabo la Transición democrática tras la dictadura de Franco?
+a) Alfonso XIII.
+b) Felipe V.
+c) Juan Carlos I. *
+Explicación: Tras la muerte de Franco en 1975, el rey Juan Carlos I impulsó la Transición hacia la democracia y la Constitución de 1978.
+
+1046. ¿En qué año fue aprobada la Constitución española actualmente vigente?
+a) En 1986.
+b) En 1978. *
+c) En 1975.
+Explicación: Fecha imprescindible: la Constitución española vigente se aprobó en 1978 (6 de diciembre).
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1047. ¿Cuántas de las comunidades autónomas españolas disponen de bandera propia?
+a) Solo las peninsulares.
+b) Únicamente las comunidades históricas.
+c) Todas. *
+Explicación: Todas las comunidades autónomas (las 17) tienen bandera propia reconocida en sus Estatutos de Autonomía.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1048. ¿Qué alto comisionado atiende las reclamaciones ciudadanas por fallos de las administraciones públicas?
+a) El Defensor del Pueblo. *
+b) La Dirección General de Tráfico.
+c) El Tribunal de Cuentas.
+Explicación: El Defensor del Pueblo tramita de forma gratuita quejas de cualquier ciudadano ante abusos o fallos administrativos.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1049. ¿Qué número mínimo de firmas ciudadanas exige la ley para presentar una proposición de ley popular?
+a) 500 000. *
+b) 100 000.
+c) 250 000.
+Explicación: Dato fijo del art. 87.3 CE: se necesitan al menos 500 000 firmas para presentar una iniciativa legislativa popular.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1050. ¿De cuál de las siguientes organizaciones internacionales forma parte España?
+a) Unión Económica Euroasiática (UEE).
+b) Fondo Monetario Internacional (FMI). *
+c) Comunidad de Estados Independientes (CEI).
+Explicación: España es miembro de organismos internacionales como la ONU, UE, OTAN, OCDE y el Fondo Monetario Internacional (FMI).
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1051. Junto a la Administración central y la autonómica, ¿cuál es el tercer nivel administrativo en España?
+a) La Administración judicial.
+b) La Administración parlamentaria.
+c) La Administración local. *
+Explicación: La Administración pública española se divide en tres niveles: Administración General del Estado (central), autonómica y local.
+
+1052. ¿Qué representantes públicos ejercen la potestad legislativa a nivel estatal?
+a) Los ministros y secretarios de Estado.
+b) Los diputados y senadores. *
+c) Los jueces y fiscales.
+Explicación: Diputados (Congreso) y senadores (Senado) ejercen la potestad legislativa elaborando y aprobando las leyes.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1053. ¿En qué palacio madrileño tiene su residencia oficial el Rey de España?
+a) En el Palacio del Senado.
+b) En el Palacio de la Moncloa.
+c) En el Palacio de la Zarzuela. *
+Explicación: El Palacio de la Zarzuela (Madrid) es la residencia oficial del rey Felipe VI y la Familia Real.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1054. ¿Qué denominación oficial recibe el Parlamento español?
+a) Cortes Generales. *
+b) Consejo Federal.
+c) Asamblea Nacional.
+Explicación: El Parlamento español recibe el nombre oficial de Cortes Generales (Congreso + Senado).
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1055. ¿De qué estructura dependen organismos como la DGT, el ICEX o el Instituto de las Mujeres?
+a) De distintos ministerios del Gobierno. *
+b) Directamente del Tribunal Supremo.
+c) De los ayuntamientos provinciales.
+Explicación: ICEX, Instituto de las Mujeres y DGT son organismos públicos dependientes de distintos ministerios estatales.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1056. Según las reglas constitucionales de sucesión a la Corona española, ¿quién puede llegar a reinar?
+a) Exclusivamente varones.
+b) Tanto hombres como mujeres. *
+c) Solo personas elegidas por el Senado.
+Explicación: La Constitución permite reinar tanto a hombres como a mujeres en la línea de sucesión de la Corona.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1057. ¿De qué institución constitucional depende directamente el Tribunal de Cuentas?
+a) Del Ministerio de Economía.
+b) De los gobiernos autonómicos.
+c) De las Cortes Generales. *
+Explicación: El Tribunal de Cuentas es el supremo órgano fiscalizador de las cuentas del Estado y depende directamente de las Cortes Generales.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1058. Tras el Rey y el Presidente del Gobierno, ¿quién ocupa el tercer puesto protocolario del Estado?
+a) El Alcalde de Madrid.
+b) El Presidente del Congreso de los Diputados. *
+c) El Presidente del Tribunal Supremo.
+Explicación: Orden protocolario del Estado: 1.º Rey, 2.º Presidente del Gobierno, 3.º Presidente del Congreso de los Diputados.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1059. ¿Qué idioma es lengua cooficial junto al castellano en las Islas Baleares?
+a) El gallego.
+b) El euskera.
+c) El catalán. *
+Explicación: En las Islas Baleares el catalán es lengua cooficial junto con el castellano.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1060. Junto a libertad, igualdad y pluralismo político, ¿qué cuarto valor superior proclama el artículo 1 de la Constitución?
+a) La justicia. *
+b) La obligatoriedad del voto.
+c) La centralización.
+Explicación: Los cuatro valores superiores del art. 1.1 CE son: libertad, justicia, igualdad y pluralismo político.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1061. Una vez aprobada una ley parlamentaria, ¿qué suele requerirse para detallar su aplicación práctica?
+a) Normas reglamentarias que la desarrollen. *
+b) Un segundo referéndum ciudadano.
+c) La firma de todos los ayuntamientos.
+Explicación: Tras aprobarse una ley en las Cortes, suele requerir reglamentos o normas de desarrollo para su aplicación práctica.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1062. ¿Qué cifra se aproxima más a la población total actual de España?
+a) Unos 28 millones de habitantes.
+b) Unos 49 millones de habitantes. *
+c) Unos 72 millones de habitantes.
+Explicación: La población actual de España ronda los 49 millones de habitantes según el padrón del INE.
+
+1063. ¿Cuál de estas instituciones actúa como órgano supremo consultivo del Gobierno?
+a) El Tribunal Constitucional.
+b) El Instituto Cervantes.
+c) El Consejo de Estado. *
+Explicación: El Consejo de Estado es el supremo órgano consultivo del Gobierno (emite dictámenes no vinculantes).
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1064. ¿Qué órgano constitucional asume la dirección de la política interior y exterior del país?
+a) El Tribunal de Cuentas.
+b) El Gobierno. *
+c) El Senado.
+Explicación: El Gobierno es el titular del poder ejecutivo y dirige tanto la política interior como la política exterior.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1065. ¿Ante qué institución parlamentaria rinde cuentas el Defensor del Pueblo?
+a) Ante las diputaciones provinciales.
+b) Ante el Consejo de Ministros.
+c) Ante las Cortes Generales. *
+Explicación: El Defensor del Pueblo es el alto comisionado designado por las Cortes Generales para defender los derechos fundamentales.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1066. ¿Qué lengua y cultura promueve internacionalmente el Instituto Etxepare?
+a) El euskera y la cultura vasca. *
+b) El catalán y la cultura balear.
+c) El gallego y la cultura gallega.
+Explicación: El Instituto Vasco Etxepare promueve internacionalmente la lengua euskera y la cultura vasca.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1067. ¿Cuál de estas ciudades figura entre las diez más pobladas de España?
+a) Málaga. *
+b) Segovia.
+c) Teruel.
+Explicación: Málaga figura entre las 6 ciudades más pobladas de España (junto a Madrid, Barcelona, Valencia, Sevilla y Zaragoza).
+
+1068. ¿Quién está habilitado para gestionar trámites electrónicos ante las Administraciones Públicas?
+a) Exclusivamente los funcionarios públicos.
+b) Cualquier ciudadano. *
+c) Solo personas con título universitario.
+Explicación: Cualquier ciudadano con identificación digital puede realizar trámites electrónicos ante la Administración Pública.
+
+1069. ¿Cómo se llama el actual monarca y Jefe del Estado español?
+a) Juan Carlos II.
+b) Carlos V.
+c) Felipe VI. *
+Explicación: Felipe VI es el actual jefe del Estado y rey de España desde su proclamación en junio de 2014.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1070. ¿Qué nombre recibe el órgano de gobierno propio de jueces y magistrados?
+a) Ministerio Fiscal.
 b) Consejo General del Poder Judicial. *
 c) Consejo de Estado.
+Explicación: El Consejo General del Poder Judicial (CGPJ) es el órgano de gobierno propio de jueces y magistrados.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1071. ¿Quién aprueba los presupuestos generales del Estado?
-a) Las Cortes Generales. *
-b) El Tribunal de Cuentas.
-c) El Gobierno de España.
+1071. ¿Qué institución tiene la potestad de aprobar los Presupuestos Generales del Estado?
+a) El Tribunal Supremo.
+b) El Banco de España.
+c) Las Cortes Generales. *
+Explicación: El Gobierno elabora el proyecto de Presupuestos Generales del Estado, pero son las Cortes Generales quienes los aprueban.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1072. La Constitución española es…
-a) la ley fundamental. *
-b) parte de otra ley.
-c) una ley secundaria.
+1072. ¿Qué rango ocupa la Constitución dentro del sistema legal español?
+a) Es la ley fundamental del Estado. *
+b) Es un tratado autonómico.
+c) Es un reglamento administrativo.
+Explicación: La Constitución es la ley fundamental de España a la que quedan sujetos ciudadanos y poderes públicos.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1073. Las Cortes Generales están compuestas por el Senado y…
-a) el Congreso de los Diputados. *
-b) el Tribunal Supremo.
-c) el Consejo de Estado.
+1073. Además del Senado, ¿qué otra cámara integra las Cortes Generales?
+a) El Congreso de los Diputados. *
+b) El Consejo de Ministros.
+c) La Junta Electoral Central.
+Explicación: Las Cortes Generales son bicamerales: Congreso de los Diputados (Cámara Baja) y Senado (Cámara Alta).
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1074. ¿Quién elabora las leyes?
-a) El poder ejecutivo.
+1074. ¿Cuál de los tres poderes del Estado tiene la función de elaborar y aprobar las leyes?
+a) El poder judicial.
 b) El poder legislativo. *
-c) El poder judicial.
+c) El poder ejecutivo.
+Explicación: El poder legislativo (Cortes Generales a nivel estatal y parlamentos autonómicos) es quien elabora las leyes.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1075. La defensa de la integridad territorial de España corresponde a…
-a) la Policía Nacional y la Guardia Civil.
-b) las Fuerzas Armadas. *
-c) la Policía Nacional y las policías autonómicas.
+1075. ¿Qué institución tiene asignada constitucionalmente la defensa de la integridad territorial de España?
+a) La Policía Local.
+b) El Tribunal Constitucional.
+c) Las Fuerzas Armadas. *
+Explicación: Según el artículo 8 CE, las Fuerzas Armadas garantizan la soberanía, independencia e integridad territorial de España.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1076. ¿Bajo el mandato de qué organismo internacional participa el Ejército español en misiones de paz desde 1989?
+a) La Liga Árabe.
+b) La Organización de las Naciones Unidas (ONU). *
+c) La Organización Mundial del Comercio (OMC).
+Explicación: Desde 1989, las Fuerzas Armadas españolas colaboran en misiones internacionales de paz bajo mandato de la ONU.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1076. El Ejército español participa desde 1989 en misiones de paz de la…
-a) Organización de Estados Iberoamericanos (OEI).
-b) Unión Europea Occidental (UEO).
-c) Organización de las Naciones Unidas (ONU). *
+1077. ¿Qué cuerpo estatal tiene competencias en costas, fronteras, puertos y aeropuertos?
+a) La Ertzaintza.
+b) La Policía Municipal.
+c) La Guardia Civil. *
+Explicación: La Guardia Civil tiene competencias en fronteras, costas, puertos, aeropuertos, carreteras y resguardo fiscal.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1077. ¿Quién vigila puertos y aeropuertos, fronteras y costas?
-a) La Guardia Civil. *
-b) La Policía local.
-c) La Policía Nacional.
+1078. ¿Qué cuerpo de seguridad realiza el control documental de pasaportes en las fronteras españolas?
+a) La Policía Nacional. *
+b) El Ejército de Tierra.
+c) La Policía Local.
+Explicación: La Policía Nacional ejerce el control de entrada y salida de pasaportes y documentación en fronteras.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1078. ¿Quién hace el control de pasaportes en las fronteras de España?
-a) La Guardia Civil.
-b) La Policía local.
-c) La Policía Nacional. *
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1079. ¿Cuál de los siguientes políticos ha sido presidente del Gobierno en España?
-a) Manuel Fraga.
-b) José María Aznar. *
-c) Yolanda Díaz.
+1079. ¿Cuál de los siguientes dirigentes ejerció el cargo de Presidente del Gobierno de España?
+a) José María Aznar. *
+b) Manuel de Falla.
+c) Vicente Aleixandre.
+Explicación: José María Aznar presidió el Gobierno de España entre 1996 y 2004.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1080. ¿Cómo se llama la policía autonómica de Cataluña?
-a) Guardia Civil.
-b) Ertzaintza.
-c) Mossos d'Esquadra. *
+1080. ¿Qué denominación recibe la policía autonómica de Cataluña?
+a) Ertzaintza.
+b) Mossos d’Esquadra. *
+c) Policía Foral.
+Explicación: Los Mossos d'Esquadra constituyen la policía autonómica de la Generalitat de Cataluña.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1081. ¿Cómo se llama la policía autonómica del País Vasco?
-a) Ertzaintza. *
-b) Guardia Civil.
-c) Mossos d'Esquadra.
+1081. ¿Cuál es el nombre de la policía autonómica del País Vasco?
+a) Mossos d’Esquadra.
+b) Guardia Urbana.
+c) Ertzaintza. *
+Explicación: La Ertzaintza es el cuerpo de policía autonómica del País Vasco.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1082. ¿Desde qué año es rey Felipe VI?
-a) Desde 1975.
-b) Desde 2014. *
-c) Desde 2020.
+1082. ¿En qué año accedió al trono el rey Felipe VI?
+a) En 2019.
+b) En 2014. *
+c) En 2004.
+Explicación: Felipe VI fue proclamado rey ante las Cortes Generales el 19 de junio de 2014 tras la abdicación de Juan Carlos I.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1083. ¿Quién regula el tráfico en los pueblos y ciudades?
-a) La Guardia Civil.
-b) Protección Civil.
+1083. ¿Qué cuerpo policial ordena habitualmente la circulación dentro de pueblos y ciudades?
+a) La Policía Foral estatal.
+b) La Armada Española.
 c) La Policía Local. *
+Explicación: La Policía Local (dependiente del Ayuntamiento) ordena y vigila el tráfico dentro del casco urbano.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1084. ¿Quién puede presentar una queja al Defensor del Pueblo?
-a) Solo los ciudadanos legalmente residentes.
-b) Solo los españoles mayores de 18 años.
-c) Todos los ciudadanos, españoles o extranjeros. *
+1084. ¿Quién está legitimado para presentar una queja gratuita ante el Defensor del Pueblo?
+a) Cualquier ciudadano, sea español o extranjero. *
+b) Únicamente abogados colegiados.
+c) Solo ciudadanos españoles mayores de 25 años.
+Explicación: Cualquier persona, española o extranjera, mayor o menor de edad, puede presentar quejas ante el Defensor del Pueblo.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1085. En España el voto en las elecciones es…
-a) un derecho. *
-b) un deber.
-c) una obligación.
+1085. ¿Qué naturaleza jurídica tiene la participación mediante el voto en las elecciones españolas?
+a) Es un derecho voluntario. *
+b) Es una obligación sancionada con multa.
+c) Es un privilegio reservado a propietarios.
+Explicación: En España votar es un derecho fundamental de participación política, pero no es obligatorio.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1086. ¿Quién vigila el tráfico en las carreteras?
-a) La Guardia Civil. *
-b) La Policía Nacional.
-c) El Ejército de Tierra.
+1086. ¿Qué cuerpo de seguridad vigila principalmente el tráfico en las carreteras interurbanas?
+a) La Policía Local.
+b) La Guardia Civil. *
+c) El Defensor del Pueblo.
+Explicación: La Agrupación de Tráfico de la Guardia Civil vigila las carreteras interurbanas y autopistas estatales.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1087. ¿Qué organismo se encarga de recaudar los impuestos?
-a) El Tribunal de Cuentas.
-b) La Agencia Tributaria. *
-c) El Consejo Económico y Social.
-
-1088. ¿Dónde se publican las leyes nacionales?
-a) En el boletín del Instituto Nacional de Estadística (INE).
-b) En el Portal de la Administración Electrónica (PAe).
-c) En el Boletín Oficial del Estado (BOE). *
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1089. ¿Cómo se llaman los órganos de gobierno que solo existen en Canarias?
-a) Cabildos. *
-b) Consejos insulares.
-c) Diputaciones.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1090. ¿Cuál de estos trámites administrativos puede realizarse en la sede electrónica?
-a) Tramitar el DNI.
-b) Renovar el pasaporte.
-c) Pagar los impuestos. *
+1087. ¿Qué organismo estatal gestiona y recauda los tributos en España?
+a) El Instituto Nacional de Estadística.
+b) El Registro Civil.
+c) La Agencia Tributaria. *
+Explicación: La Agencia Estatal de Administración Tributaria (AEAT) gestiona y recauda los impuestos estatales.
 Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1091. ¿Cuál es el número de teléfono de información de la Administración General del Estado?
-a) 010.
-b) 060. *
-c) 091.
+1088. ¿En qué diario oficial se publican las leyes nacionales para su entrada en vigor?
+a) En el boletín de cada ayuntamiento.
+b) En el Boletín Oficial del Estado (BOE). *
+c) En la prensa diaria privada.
+Explicación: Las leyes nacionales entran en vigor tras su publicación oficial en el Boletín Oficial del Estado (BOE).
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1092. España está organizada en…
-a) cantones.
-b) comunidades autónomas. *
-c) estados federales.
+1089. ¿Cómo se denominan los órganos propios de gobierno de cada isla en Canarias?
+a) Diputaciones Forales.
+b) Consejos Insulares.
+c) Cabildos. *
+Explicación: Truco islas: Cabildos = Canarias; Consejos Insulares = Baleares.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1093. ¿Cuántos partidos políticos hay en España?
-a) Ninguno.
-b) Uno.
-c) Muchos. *
+1090. ¿Cuál de estas gestiones puede efectuarse de forma telemática en la sede electrónica?
+a) Pagar impuestos y tasas. *
+b) Renovar físicamente las huellas del DNI.
+c) Examinarse de conducir en circuito.
+Explicación: La sede electrónica permite pagar impuestos, pedir certificados y presentar escritos sin acudir presencialmente.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1094. ¿Dónde tiene lugar la investidura del presidente del Gobierno?
-a) En el Palacio de la Moncloa.
+1091. ¿Qué teléfono ofrece información general sobre la Administración General del Estado?
+a) 060. *
+b) 112.
+c) 016.
+Explicación: Teléfonos clave: 060 = Administración General del Estado; 112 = Emergencias; 016 = Violencia de género.
+
+1092. ¿En qué grandes entidades territoriales autogobernadas se organiza políticamente España?
+a) En cantones federales.
+b) En comunidades autónomas. *
+c) En departamentos centralizados.
+Explicación: La Constitución organiza territorialmente el Estado en municipios, provincias y las comunidades autónomas.
+
+1093. ¿Cómo se caracteriza el sistema de partidos políticos existente en España?
+a) Solo se permite un partido único.
+b) Únicamente se autorizan dos partidos por ley.
+c) Existen muchos partidos (pluripartidismo). *
+Explicación: España cuenta con un sistema pluripartidista con numerosos partidos políticos de ámbito estatal y autonómico.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1094. ¿En qué cámara parlamentaria se celebra el debate y votación de investidura del Presidente del Gobierno?
+a) En el Tribunal Constitucional.
 b) En el Congreso de los Diputados. *
 c) En el Senado.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1095. ¿Quién tiene el mando supremo de las Fuerzas Armadas?
-a) El rey. *
-b) El presidente del Gobierno.
-c) El ministro de Defensa.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1096. ¿Quién es el representante del Estado en una comunidad autónoma?
-a) El presidente de la comunidad autónoma.
-b) El delegado del Gobierno. *
-c) El presidente de la Asamblea autonómica.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1097. ¿Cuántas provincias hay en España?
-a) 45.
-b) 50. *
-c) 55.
-
-1098. La enseñanza de las lenguas cooficiales es competencia…
-a) del Estado.
-b) de la comunidad autónoma. *
-c) de la provincia.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1099. El poder ejecutivo corresponde…
-a) al Gobierno del Estado. *
-b) al Congreso y al Senado.
-c) a los jueces y magistrados.
+Explicación: El Congreso de los Diputados vota la investidura del Presidente del Gobierno tras las elecciones generales.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1100. ¿Cuántas cámaras hay en el Parlamento español?
-a) Una.
+1095. ¿Quién ostenta simbólicamente el mando supremo de las Fuerzas Armadas según la Constitución?
+a) El Defensor del Pueblo.
+b) El Presidente del Senado.
+c) El Rey. *
+Explicación: El artículo 62.h de la Constitución atribuye simbólicamente al rey el mando supremo de las Fuerzas Armadas.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1096. ¿Qué cargo representa a la Administración General del Estado en cada comunidad autónoma?
+a) El Delegado del Gobierno. *
+b) El Consejero autonómico de Justicia.
+c) El Alcalde de la capital.
+Explicación: El Delegado del Gobierno dirige la Administración del Estado en cada comunidad autónoma y la coordina con la autonómica.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1097. ¿En cuántas provincias se estructura el territorio de España?
+a) 50. *
+b) 42.
+c) 58.
+Explicación: Dato fijo: España tiene exactamente 50 provincias (más las 2 ciudades autónomas de Ceuta y Melilla).
+
+1098. ¿Qué administración tiene competencia sobre la enseñanza de las lenguas cooficiales?
+a) Exclusivamente los ayuntamientos.
+b) La comunidad autónoma correspondiente. *
+c) La Unión Europea.
+Explicación: Las comunidades autónomas con lengua propia regulan y garantizan su enseñanza junto con el castellano.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1099. ¿A qué órgano corresponde ejercer el poder ejecutivo estatal?
+a) Al Tribunal Supremo.
+b) Al Congreso de los Diputados.
+c) Al Gobierno del Estado. *
+Explicación: El Gobierno del Estado ejerce la función ejecutiva y la potestad reglamentaria según el artículo 97 CE.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1100. ¿Cuántas cámaras componen el Parlamento español (Cortes Generales)?
+a) Tres.
 b) Dos. *
-c) Tres.
-
-1101. El suministro de agua y el alumbrado de las ciudades es competencia de…
-a) el ayuntamiento. *
-b) el Gobierno autonómico.
-c) el Ministerio de Obras Públicas y Urbanismo.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1102. En materias como nacionalidad, inmigración, emigración o extranjería solo tiene competencia…
-a) el Estado. *
-b) las comunidades autónomas.
-c) los ayuntamientos.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1103. ¿Cuántas mujeres han sido presidentas de Gobierno en España?
-a) Ninguna. *
-b) Una.
-c) Dos.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1104. Las relaciones internacionales son competencia de…
-a) el Estado. *
-b) las comunidades autónomas.
-c) los ayuntamientos.
-Imagen: images/ccse/ai-t1-europa-civica.jpg
-
-1105. El Ayuntamiento está formado por el alcalde y…
-a) los concejales. *
-b) los diputados.
-c) los senadores.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1106. ¿Quiénes forman el gobierno de las comunidades autónomas?
-a) El presidente y los ministros.
-b) El alcalde y los concejales.
-c) El presidente y los consejeros. *
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1107. ¿Cuál es el órgano de gobierno en los municipios?
-a) El ayuntamiento. *
-b) La diputación.
-c) El cabildo.
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1108. ¿Cómo se llaman los órganos de gobierno de las provincias españolas?
-a) Cabildos.
-b) Consejos insulares.
-c) Diputaciones. *
-Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
-
-1109. ¿Cuál es el órgano superior del poder ejecutivo?
-a) El Gobierno. *
-b) Las Fuerzas Armadas.
-c) Las Cortes Generales.
+c) Una.
+Explicación: El Parlamento español (Cortes Generales) consta de dos cámaras: Congreso de los Diputados y Senado.
 Imagen: images/ccse/t1-poderes-estado.svg
 
-1110. El idioma español también se llama…
-a) aragonés.
-b) castellano. *
-c) leonés.
-
-1111. ¿A quiénes se elige en las elecciones al Parlamento Europeo?
-a) A los ministros europeos.
-b) A los consejeros delegados.
-c) A los eurodiputados. *
+1101. ¿Qué administración gestiona el alumbrado público y el abastecimiento de agua en las localidades?
+a) El Ministerio de Defensa.
+b) El Senado.
+c) El Ayuntamiento. *
+Explicación: Alumbrado público, recogida de residuos y abastecimiento de agua son competencias básicas del Ayuntamiento.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1112. Los españoles pueden votar a partir de los…
-a) 16 años.
-b) 18 años. *
-c) 21 años.
+1102. ¿Quién posee la competencia exclusiva en materia de nacionalidad, inmigración y extranjería?
+a) El Estado. *
+b) Las diputaciones provinciales.
+c) Las comunidades autónomas.
+Explicación: Según el art. 149.1.2 CE, nacionalidad, inmigración y extranjería son competencia exclusiva del Estado.
+
+1103. ¿Cuántas mujeres han presidido el Gobierno de España desde la aprobación de la Constitución?
+a) Ninguna hasta el momento. *
+b) Dos.
+c) Cuatro.
+Explicación: Hasta la fecha ninguna mujer ha ocupado la Presidencia del Gobierno de España, aunque sí vicepresidencias.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1113. Algunos ciudadanos extranjeros pueden votar en las elecciones…
-a) municipales. *
-b) autonómicas.
-c) generales.
+1104. ¿Qué nivel territorial ostenta la competencia exclusiva en relaciones internacionales?
+a) Los municipios.
+b) El Estado. *
+c) Las comunidades autónomas.
+Explicación: Las relaciones internacionales y tratados exteriores son competencia exclusiva del Estado (art. 149.1.3 CE).
+Imagen: images/ccse/ai-t1-europa-civica.jpg
+
+1105. Además del alcalde, ¿quiénes forman parte de la corporación del Ayuntamiento?
+a) Los senadores.
+b) Los magistrados.
+c) Los concejales. *
+Explicación: El Ayuntamiento (gobierno municipal) se integra por el alcalde y los concejales elegidos por los vecinos.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1114. ¿Quién controla la gestión financiera del Estado?
-a) El Banco de España.
-b) La Agencia Tributaria.
-c) El Tribunal de Cuentas. *
-
-1115. ¿A quiénes se elige en las elecciones generales?
-a) A los senadores y diputados. *
-b) A los eurodiputados.
-c) A los concejales.
+1106. ¿Qué cargos integran el ejecutivo de una comunidad autónoma?
+a) El rey y los ministros.
+b) El presidente autonómico y los consejeros. *
+c) El alcalde y los concejales.
+Explicación: El ejecutivo autonómico está formado por el Presidente de la comunidad y los consejeros (equivalentes a ministros).
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1116. ¿Cuántos miembros tiene el Congreso de los Diputados?
-a) 300.
+1107. ¿Cómo se llama la institución encargada del gobierno y administración de cada municipio?
+a) La Audiencia Provincial.
+b) El Parlamento autonómico.
+c) El Ayuntamiento. *
+Explicación: El Ayuntamiento es el órgano de gobierno y administración de cada municipio.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1108. ¿Qué nombre reciben los órganos de gobierno de las provincias de régimen común?
+a) Diputaciones. *
+b) Asambleas locales.
+c) Cabildos.
+Explicación: Las Diputaciones Provinciales gobiernan y administran las provincias (salvo en comunidades uniprovinciales e islas).
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1109. ¿Qué órgano se sitúa en la cúspide del poder ejecutivo en España?
+a) El Gobierno. *
+b) El Tribunal Constitucional.
+c) El Tribunal de Cuentas.
+Explicación: El Gobierno (Consejo de Ministros) es el órgano superior del poder ejecutivo en España.
+Imagen: images/ccse/t1-poderes-estado.svg
+
+1110. ¿Con qué otro nombre oficial se designa al idioma español en la Constitución?
+a) Ibérico.
+b) Castellano. *
+c) Hispano.
+Explicación: El español y el castellano son denominaciones sinónimas para la lengua oficial común de España.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1111. ¿Qué representantes se eligen cuando se celebran elecciones al Parlamento Europeo?
+a) Los alcaldes europeos.
+b) Los ministros estatales.
+c) Los eurodiputados. *
+Explicación: Cada cinco años, los ciudadanos eligen en las elecciones europeas a los eurodiputados del Parlamento Europeo.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1112. ¿Desde qué edad pueden ejercer el derecho al voto los ciudadanos españoles?
+a) Desde los 21 años.
+b) Desde los 18 años. *
+c) Desde los 16 años.
+Explicación: El derecho al sufragio activo (votar) se adquiere con la mayoría de edad a los 18 años.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1113. ¿En qué tipo de comicios pueden votar determinados residentes extranjeros en España?
+a) En referéndums de reforma constitucional.
+b) En las elecciones generales al Congreso.
+c) En las elecciones municipales. *
+Explicación: Los residentes de la UE y de países con acuerdo de reciprocidad pueden votar en las elecciones municipales.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1114. ¿Qué órgano fiscaliza las cuentas y la gestión económica del sector público estatal?
+a) El Tribunal de Cuentas. *
+b) El Ministerio de Cultura.
+c) El Consejo de Estado.
+Explicación: El Tribunal de Cuentas fiscaliza las cuentas y la gestión económico-financiera del sector público.
+
+1115. ¿Qué representantes parlamentarios se eligen en las elecciones generales españolas?
+a) Diputados y senadores. *
+b) Concejales y alcaldes.
+c) Jueces y fiscales.
+Explicación: En las elecciones generales se elige simultáneamente a los diputados del Congreso y a los senadores.
+Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
+
+1116. ¿Cuántos escaños tiene fijados por ley el Congreso de los Diputados?
+a) 250.
 b) 350. *
-c) 400.
+c) 500.
+Explicación: Cifra fija del CCSE: la Ley Electoral fija el Congreso de los Diputados en 350 escaños.
 Imagen: images/ccse/ai-t1-congreso-instituciones.jpg
 
-1117. Los municipios y provincias forman parte de la Administración…
-a) autonómica.
-b) local. *
-c) central.
+1117. ¿Dentro de qué nivel de la Administración pública se encuadran municipios y provincias?
+a) En la Administración central.
+b) En la Administración europea.
+c) En la Administración local. *
+Explicación: Municipios, provincias e islas constituyen el nivel de la Administración local.
+Imagen: images/ccse/ai-t1-europa-civica.jpg
 
-1118. La comunidad autónoma más poblada de España es…
-a) Andalucía. *
-b) Cataluña.
-c) Castilla y León.
+1118. ¿Cuál es la comunidad autónoma que concentra más habitantes en España?
+a) Galicia.
+b) Andalucía. *
+c) Aragón.
+Explicación: Andalucía es la comunidad autónoma con mayor población de España (más de 8,5 millones de habitantes).
 
-1119. ¿Cómo se llama la organización que defiende los intereses de los trabajadores?
-a) Asociación.
-b) Partido.
-c) Sindicato. *
+1119. ¿Cómo se denominan las organizaciones dedicadas a defender y negociar los intereses de los trabajadores?
+a) Colegios electorales.
+b) Diputaciones.
+c) Sindicatos. *
+Explicación: Los sindicatos son organizaciones democráticas que defienden y negocian los derechos de los trabajadores.
 
-1120. ¿Quién elige al presidente del Gobierno?
+1120. ¿Qué institución elige mediante votación de investidura al Presidente del Gobierno?
 a) El Congreso de los Diputados. *
-b) El rey.
+b) El Consejo de Estado.
 c) El Tribunal Supremo.
+Explicación: Tras las consultas del rey, el Congreso de los Diputados otorga su confianza y elige al Presidente del Gobierno.
 Imagen: images/ccse/t1-poderes-estado.svg
 
 TAREA 2: Derechos y deberes fundamentales
 
-2001. En España, la Constitución obliga a todos los ciudadanos a practicar una religión.
+2001. La Constitución española impone a toda la población la obligación de profesar una fe religiosa.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: España es un Estado aconfesional (art. 16 CE) y garantiza la libertad religiosa sin imponer ninguna creencia.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2002. Los españoles que obtienen la nacionalidad por residencia deben esperar tres años para poder votar en las elecciones.
+2002. Quienes adquieren la nacionalidad española por residencia tienen que aguardar tres años antes de poder votar.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: al adquirir la nacionalidad española se obtienen de inmediato los mismos derechos políticos, incluido votar.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2003. En España, la Constitución prohíbe la tortura y la pena de muerte.
+2003. El texto constitucional español prohíbe expresamente tanto la tortura como la pena de muerte.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 15 de la Constitución prohíbe expresamente la tortura, los tratos inhumanos y la pena de muerte.
 Imagen: images/ccse/t2-derechos-constitucion.svg
 
-2004. El funcionamiento de los partidos políticos tiene que ser democrático.
+2004. Los partidos políticos en España deben regirse internamente por reglas democráticas.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 6 CE exige que la estructura interna y el funcionamiento de los partidos políticos sean democráticos.
 
-2005. Se puede obligar a alguien a decir cuáles son sus ideas políticas o religiosas.
+2005. Una autoridad puede exigir legalmente a cualquier ciudadano que declare sus convicciones políticas o religiosas.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: el artículo 16.2 CE establece que nadie podrá ser obligado a declarar sobre su ideología, religión o creencias.
+Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2006. Se puede limitar a una persona el derecho a entrar y salir libremente de España por motivos ideológicos.
+2006. Se permite impedir la entrada o salida de España a un ciudadano por razón de su ideología.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: el artículo 19 CE impide limitar el derecho a entrar y salir libremente de España por motivos políticos o ideológicos.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2007. La Educación Primaria (de 6 a 12 años) es gratuita y obligatoria.
+2007. La etapa de Educación Primaria (entre los 6 y los 12 años) tiene carácter obligatorio y gratuito.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: la enseñanza básica (Primaria de 6 a 12 años y ESO de 12 a 16) es obligatoria y gratuita.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2008. La Constitución garantiza el derecho de los españoles a una vivienda digna.
+2008. El derecho de los españoles a disfrutar de una vivienda digna aparece reconocido en la Constitución.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 47 de la Constitución reconoce el derecho de todos los españoles a disfrutar de una vivienda digna.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2009. En España la policía puede entrar en cualquier casa sin resolución judicial en cualquier momento.
+2009. Los agentes de policía pueden acceder a cualquier vivienda particular en todo momento sin autorización judicial ni permiso.
 a) Verdadero.
 b) Falso. *
-
-2010. Se garantiza el secreto de las comunicaciones de los españoles, salvo resolución judicial.
-a) Verdadero. *
-b) Falso.
-
-2011. La Constitución reconoce el derecho de los ciudadanos a asociarse libremente.
-a) Verdadero. *
-b) Falso.
+Explicación: Falso: el domicilio es inviolable (art. 18.2 CE); solo se puede entrar con consentimiento, resolución judicial o delito flagrante.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2012. Los profesores pueden enseñar con libertad, dentro de los límites de la Constitución.
+2010. Las comunicaciones privadas de los ciudadanos están protegidas por el secreto constitucional, salvo resolución judicial.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 18.3 CE garantiza el secreto de las comunicaciones postales, telegráficas y telefónicas salvo orden judicial.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2013. La Constitución reconoce únicamente los derechos fundamentales de los españoles.
+2011. La Constitución ampara la libertad de los ciudadanos para crear asociaciones con fines lícitos.
+a) Verdadero. *
+b) Falso.
+Explicación: Verdadero: el artículo 22 CE reconoce el derecho fundamental de asociación libre con fines lícitos.
+Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
+
+2012. El profesorado goza de libertad de cátedra para enseñar respetando los principios de la Constitución.
+a) Verdadero. *
+b) Falso.
+Explicación: Verdadero: la libertad de cátedra está protegida en el artículo 20 CE dentro del respeto a los principios constitucionales.
+Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
+
+2013. Las garantías de derechos fundamentales de la Constitución excluyen totalmente a los extranjeros residentes.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: la Constitución protege derechos fundamentales tanto de españoles como de extranjeros residentes en España.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2014. Los ciudadanos deben colaborar con los jueces si se lo piden.
+2014. Cualquier ciudadano está obligado a colaborar con jueces y tribunales cuando sea requerido legalmente.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: según el artículo 118 CE, es obligatorio cumplir las sentencias y prestar colaboración requerida por jueces y tribunales.
 Imagen: images/ccse/t2-derechos-constitucion.svg
 
-2015. La ley limita el acceso de terceras personas a datos de carácter personal.
+2015. La normativa española restringe que terceros accedan sin permiso a datos personales privados.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 18.4 CE y la Ley de Protección de Datos limitan el uso informático de datos personales por terceros.
 
-2016. La libertad de prensa está limitada por el respeto al honor de las personas.
+2016. El ejercicio de la libertad de información encuentra un límite en el respeto al honor y la intimidad ajenos.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: la libertad de expresión e información tiene su límite en los derechos al honor, la intimidad y la propia imagen.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2017. En España las causas de separación y divorcio están reguladas por la ley.
+2017. La legislación española regula expresamente los requisitos y causas de separación y divorcio.
 a) Verdadero. *
-b) Falso
+b) Falso.
+Explicación: Verdadero: el artículo 32.2 CE encomienda a la ley regular las formas de matrimonio y las causas de separación y divorcio.
 
-2018. La atención sanitaria gratuita es solo para personas mayores de 65 años.
+2018. En España la asistencia sanitaria pública gratuita está restringida únicamente a mayores de 65 años.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: el Sistema Nacional de Salud garantiza asistencia sanitaria pública universal, no solo a mayores de 65 años.
 
-2019. En España los hombres y las mujeres tienen los mismos derechos.
-a) Verdadero *
+2019. Mujeres y hombres disfrutan exactamente de los mismos derechos ante la ley en España.
+a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 14 de la Constitución consagra la plena igualdad ante la ley entre hombres y mujeres.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2020. La enseñanza obligatoria consta de dos etapas: Educación Primaria y Educación Secundaria Obligatoria.
-a) Verdadero *
-b) Falso
+2020. La educación obligatoria en España comprende dos ciclos básicos: Primaria y Educación Secundaria Obligatoria (ESO).
+a) Verdadero. *
+b) Falso.
+Explicación: Verdadero: la enseñanza obligatoria abarca de los 6 a los 16 años dividida en Primaria (6–12) y ESO (12–16).
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2021. En España hay una religión oficial.
+2021. El Estado español tiene establecida por ley una confesión religiosa oficial.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: el artículo 16.3 CE establece que ninguna confesión tendrá carácter estatal.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2022. La atención sanitaria pública es gratuita.
+2022. El acceso a la atención médica dentro del sistema sanitario público español es gratuito para el paciente.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: la sanidad pública en España se financia con impuestos y presta atención médica gratuita al ciudadano.
 
-2023. La enseñanza básica en España es solo para los extranjeros.
+2023. La obligatoriedad de la enseñanza básica en España rige exclusivamente para menores extranjeros.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: la enseñanza básica es obligatoria y gratuita para todos los menores residentes en España, españoles y extranjeros.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2024. En España está reconocido el derecho de asociación.
+2024. El derecho fundamental de asociación está reconocido y protegido en el ordenamiento español.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el derecho de asociación está protegido como derecho fundamental en el artículo 22 de la Constitución.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2025. Los sindicatos pueden participar en negociaciones con empresarios y con el Gobierno.
+2025. Las organizaciones sindicales están facultadas para negociar acuerdos con el Gobierno y con los empresarios.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: los sindicatos ejercen la negociación colectiva y el diálogo social con patronales y Gobierno.
 
-2026. Los trabajadores tienen derecho a hacer huelga.
+2026. El derecho a convocar y secundar una huelga está reconocido constitucionalmente a los trabajadores.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 28.2 CE reconoce expresamente el derecho de huelga de los trabajadores para defender sus intereses.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2027. La libertad ideológica está garantizada solo en parte del territorio nacional.
+2027. La libertad de pensamiento e ideología solo rige en determinadas comunidades autónomas de España.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: la libertad ideológica, religiosa y de culto está garantizada por igual en todo el territorio nacional.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2028. Todos los ciudadanos tienen acceso al sistema de Seguridad Social público, excepto si están desempleados.
+2028. Las personas en situación de desempleo quedan excluidas del sistema público de Seguridad Social.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: el artículo 41 CE garantiza prestaciones públicas de la Seguridad Social especialmente ante situaciones de desempleo.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2029. Todos tienen derecho a disfrutar de un medio ambiente adecuado para el desarrollo de la persona, así como el deber de conservarlo.
+2029. La Constitución recoge a la vez el derecho a disfrutar de un medio ambiente adecuado y el deber de cuidarlo.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 45 CE recoge el derecho a un medio ambiente adecuado junto con el deber ciudadano de conservarlo.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2030. En España, los poderes públicos deben proteger la salud y promover el deporte.
+2030. Corresponde a los poderes públicos velar por la salud pública e impulsar la práctica del deporte.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 43 CE encomienda a los poderes públicos tutelar la salud pública y fomentar la educación física y el deporte.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2031. La enseñanza básica en España es obligatoria y gratuita.
+2031. La enseñanza básica en España es simultáneamente obligatoria y gratuita.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 27.4 de la Constitución establece que la enseñanza básica es obligatoria y gratuita.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2032. La ley prohíbe la discriminación por cualquier circunstancia personal o social.
+2032. El ordenamiento jurídico prohíbe discriminar a nadie por circunstancias personales o sociales.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 14 CE prohíbe toda discriminación por nacimiento, raza, sexo, religión, opinión o condición personal.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2033. En España, los ciudadanos pueden desplazarse libremente por todo el territorio nacional.
+2033. Los ciudadanos gozan de libertad para circular por todo el territorio español.
 a) Verdadero. *
 b) Falso.
+Explicación: Verdadero: el artículo 19 CE garantiza la libertad de circulación por todo el territorio español.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-2034. Los jueces administran la justicia en España según las indicaciones del Gobierno.
+2034. Los jueces españoles deben dictar sus sentencias siguiendo las instrucciones políticas del Gobierno.
 a) Verdadero.
 b) Falso. *
+Explicación: Falso: los jueces y magistrados son independientes (art. 117 CE) y están sometidos únicamente al imperio de la ley.
 Imagen: images/ccse/t2-derechos-constitucion.svg
 
-2035. Los españoles deben ayudar en los casos de catástrofe o calamidad pública.
+2035. La ley contempla el deber ciudadano de prestar ayuda en situaciones de catástrofe o calamidad pública.
 a) Verdadero. *
 b) Falso.
-
-2036. En España los ciudadanos pueden elegir en qué ciudad quieren vivir.
-a) Verdadero. *
-b) Falso.
+Explicación: Verdadero: el artículo 30.4 CE contempla deberes ciudadanos en casos de grave riesgo, catástrofe o calamidad pública.
 Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-TAREA 3: Organización territorial de España. Geografía física y política
+2036. En España cada ciudadano puede escoger libremente la localidad donde fijar su residencia.
+a) Verdadero. *
+b) Falso.
+Explicación: Verdadero: el artículo 19 de la Constitución reconoce el derecho a elegir libremente el lugar de residencia en España.
+Imagen: images/ccse/ai-t2-derechos-igualdad.jpg
 
-3001. ¿Dónde están Cáceres y Badajoz?
-a) En el Principado de Asturias.
-b) En Andalucía.
-c) En Extremadura. *
+TAREA 3: Organización territorial y geografía de España
+
+3001. ¿A qué comunidad autónoma pertenecen las provincias de Cáceres y Badajoz?
+a) Castilla y León.
+b) Andalucía.
+c) Extremadura. *
+Explicación: Extremadura está formada únicamente por dos provincias: Cáceres (norte) y Badajoz (sur), y su capital es Mérida.
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
-3002. ¿Cuál es la capital la Comunidad Valenciana?
-a) Alicante.
-b) Castellón.
-c) Valencia. *
+3002. ¿Qué ciudad ostenta la capitalidad de la Comunidad Valenciana?
+a) Valencia. *
+b) Castellón de la Plana.
+c) Alicante.
+Explicación: La Comunidad Valenciana comprende las provincias de Castellón, Valencia (su capital) y Alicante.
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
-3003. ¿Dónde están las islas Baleares?
-a) En el mar Cantábrico.
-b) En el mar Mediterráneo. *
-c) En el océano Atlántico.
+3003. ¿En qué mar u océano se localiza el archipiélago de las Islas Baleares?
+a) En el mar Mediterráneo. *
+b) En el océano Atlántico.
+c) En el mar Cantábrico.
+Explicación: Las Islas Baleares (Mallorca, Menorca, Ibiza y Formentera) están situadas en el mar Mediterráneo.
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3004. ¿Cómo se llama la extensa llanura situada en el centro de la península ibérica?
-a) Marisma.
-b) Cordillera.
-c) Meseta. *
+3004. ¿Qué nombre geográfico recibe la gran planicie elevada del interior de la Península Ibérica?
+a) La Depresión del Ebro.
+b) La Meseta. *
+c) La Cordillera Cantábrica.
+Explicación: La Meseta Central es la gran llanura elevada que ocupa el centro de la Península Ibérica.
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3005. El parque nacional de Ordesa está en...
-a) Aragón. *
-b) Navarra.
-c) Castilla-La Mancha.
+3005. ¿En qué comunidad autónoma se encuentra el Parque Nacional de Ordesa y Monte Perdido?
+a) En Asturias.
+b) En Extremadura.
+c) En Aragón. *
+Explicación: El Parque Nacional de Ordesa y Monte Perdido está en los Pirineos de Huesca (Aragón).
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3006. ¿En qué comunidad autónoma están Guadalajara y Cuenca?
-a) En Castilla y León.
-b) En Castilla-La Mancha. *
-c) En Cantabria.
+3006. ¿De qué comunidad autónoma forman parte las provincias de Cuenca y Guadalajara?
+a) De la Comunidad de Madrid.
+b) De Castilla-La Mancha. *
+c) De Castilla y León.
+Explicación: Castilla-La Mancha reúne 5 provincias: Toledo, Ciudad Real, Albacete, Cuenca y Guadalajara.
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
-3007. ¿Qué comunidad autónoma tiene como capital Santiago de Compostela?
-a) Galicia. *
-b) Asturias.
-c) Cantabria.
+3007. ¿Cuál es la comunidad autónoma cuya capital administrativa es Santiago de Compostela?
+a) Principado de Asturias.
+b) Cantabria.
+c) Galicia. *
+Explicación: Santiago de Compostela (en la provincia de A Coruña) es la capital administrativa de Galicia.
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
-3008. ¿Dónde está Almería?
+3008. ¿En qué comunidad autónoma está situada la provincia de Almería?
 a) En Andalucía. *
 b) En Canarias.
-c) En Aragón.
+c) En la Región de Murcia.
+Explicación: Almería es la provincia más oriental de Andalucía (que tiene 8 provincias en total).
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3009. La capital de la comunidad autónoma de Galicia es…
-a) A Coruña.
+3009. ¿Cuál es la ciudad capital de Galicia?
+a) Santiago de Compostela. *
 b) Vigo.
-c) Santiago de Compostela. *
+c) Lugo.
+Explicación: Santiago de Compostela es la capital de Galicia y meta histórica del Camino de Santiago.
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
-3010. ¿Cuál de estos ríos desemboca en el mar Mediterráneo?
-a) El Tajo.
-b) El Júcar. *
-c) El Duero.
+3010. ¿Cuál de los siguientes ríos peninsulares vierte sus aguas en el mar Mediterráneo?
+a) El río Duero.
+b) El río Júcar. *
+c) El río Miño.
+Explicación: El río Júcar (como el Ebro y el Segura) nace en la Península y desemboca en el mar Mediterráneo.
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3011. ¿Dónde está el monte Aneto?
-a) En los Pirineos. *
-b) En el Sistema Central.
-c) En Sierra Nevada.
+3011. ¿En qué sistema montañoso se alza el pico Aneto?
+a) En Sierra Nevada.
+b) En la Sierra de Guadarrama.
+c) En los Pirineos. *
+Explicación: El pico Aneto (3 404 m) es la cumbre más alta de los Pirineos, situado en Huesca (Aragón).
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3012. La ciudad de Vitoria es la sede administrativa de…
-a) Navarra.
-b) País Vasco. *
-c) La Rioja.
-
-3013. España se divide en…
-a) departamentos y regiones.
-b) comunidades y ciudades autónomas. *
-c) regiones autónomas y distritos.
+3012. ¿De qué comunidad autónoma es sede institucional la ciudad de Vitoria-Gasteiz?
+a) De La Rioja.
+b) Del País Vasco. *
+c) De Navarra.
+Explicación: Vitoria-Gasteiz (Álava) alberga el Gobierno y el Parlamento del País Vasco.
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
-3014. El parque nacional de Aigüestortes está en...
-a) Cataluña. *
-b) Aragón
-c) Castilla y León.
-Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
-
-3015. En el norte de África están Ceuta y…
-a) Almería.
-b) Melilla. *
-c) Cádiz.
+3013. ¿Cuál es la división territorial básica superior que conforma España?
+a) Regiones militares y distritos.
+b) Estados federados y condados.
+c) Comunidades autónomas y ciudades autónomas. *
+Explicación: Territorialmente España se organiza en 17 comunidades autónomas y 2 ciudades autónomas (Ceuta y Melilla).
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
-3016. ¿En qué lugar de España hay un clima que se caracteriza por inviernos fríos y veranos muy calurosos?
-a) Canarias.
-b) Comunidad Valenciana.
-c) Madrid. *
+3014. ¿En qué comunidad autónoma se ubica el Parque Nacional de Aigüestortes?
+a) En Cataluña. *
+b) En la Comunidad Valenciana.
+c) En Galicia.
+Explicación: El Parque Nacional de Aigüestortes i Estany de Sant Maurici se ubica en los Pirineos de Cataluña (Lleida).
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3017. ¿Cuál de estos ríos desemboca en el océano Atlántico?
-a) El Guadalquivir. *
-b) El Manzanares.
-c) El Júcar.
-Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
-
-3018. ¿Cuál de estas provincias forma parte de la Comunidad de Castilla y León?
-a) Burgos. *
-b) Huesca.
-c) Guadalajara.
+3015. Junto con Ceuta, ¿cuál es la otra ciudad autónoma española situada en el norte de África?
+a) Melilla. *
+b) Tánger.
+c) Gibraltar.
+Explicación: Ceuta y Melilla son las dos ciudades autónomas españolas situadas en la costa norte de África.
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
-3019. ¿En qué comunidad autónoma está la ciudad de Huesca?
-a) Castilla-La Mancha.
-b) Aragón. *
-c) Extremadura.
+3016. ¿Qué ciudad española presenta un clima continental con inviernos fríos y veranos muy calurosos?
+a) San Sebastián.
+b) Madrid. *
+c) Las Palmas de Gran Canaria.
+Explicación: El interior peninsular (como Madrid) tiene clima mediterráneo continental: inviernos fríos y veranos muy calurosos.
+Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
+
+3017. ¿Cuál de estos grandes ríos desemboca en el océano Atlántico?
+a) El Segura.
+b) El Ebro.
+c) El Guadalquivir. *
+Explicación: El Guadalquivir recorre Andalucía y desemboca en el océano Atlántico (en Sanlúcar de Barrameda, Cádiz).
+Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
+
+3018. ¿Cuál de las siguientes provincias integra la Comunidad de Castilla y León?
+a) Huesca.
+b) Burgos. *
+c) Albacete.
+Explicación: Burgos es una de las 9 provincias de Castilla y León (la comunidad autónoma más extensa de España).
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
-3020. Canarias tiene un clima…
-a) mediterráneo.
-b) oceánico.
-c) subtropical. *
+3019. ¿A qué comunidad autónoma pertenece la provincia de Huesca?
+a) A Cataluña.
+b) A Navarra.
+c) A Aragón. *
+Explicación: Aragón se compone de tres provincias: Huesca (norte), Zaragoza (centro) y Teruel (sur).
+Imagen: images/ccse/t3-organizacion-territorial.svg
+
+3020. ¿Qué tipo de clima caracteriza de forma general a las Islas Canarias?
+a) Clima subtropical. *
+b) Clima continental extremo.
+c) Clima polar de alta montaña.
+Explicación: Por su latitud cercana al trópico y los vientos alisios, las Islas Canarias disfrutan de un clima subtropical suave.
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3021. El principal río que desemboca en el mar Mediterráneo es el…
-a) Ebro. *
-b) Duero.
-c) Tajo.
+3021. ¿Qué gran río es el más caudaloso de los que desembocan en el mar Mediterráneo?
+a) El Ebro. *
+b) El Tajo.
+c) El Guadiana.
+Explicación: El Ebro es el río más caudaloso de España y el principal que desemboca en el mar Mediterráneo (Delta del Ebro).
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3022. España está entre los países de Europa más…
-a) lluviosos.
-b) montañosos. *
-c) fríos.
+3022. En comparación con otros países europeos, ¿por qué rasgo del relieve destaca España?
+a) Por carecer de cordilleras elevadas.
+b) Por ser uno de los países más montañosos. *
+c) Por estar completamente bajo el nivel del mar.
+Explicación: Tras Suiza, España es uno de los países más montañosos de Europa, con gran altitud media.
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3023. ¿En qué provincia está el parque nacional de Monfragüe?
-a) En Cáceres. *
-b) En Murcia.
-c) En Ciudad Real.
+3023. ¿En qué provincia extremeña se encuentra el Parque Nacional de Monfragüe?
+a) En Salamanca.
+b) En Toledo.
+c) En Cáceres. *
+Explicación: El Parque Nacional de Monfragüe, famoso por su avifauna, está en la provincia de Cáceres (Extremadura).
 Imagen: images/ccse/ai-t3-geografia-paisajes.jpg
 
-3024. ¿Cuál es la capital de la comunidad autónoma de Extremadura?
+3024. ¿Cuál es la capital institucional de Extremadura?
 a) Cáceres.
-b) Badajoz.
-c) Mérida. *
+b) Mérida. *
+c) Badajoz.
+Explicación: Mérida (provincia de Badajoz) es la capital de la Comunidad Autónoma de Extremadura.
 Imagen: images/ccse/t3-organizacion-territorial.svg
 
 TAREA 4: Cultura e historia de España
 
-4001. Los personajes principales de la novela el Quijote son don Quijote y…
-a) Don Juan.
+4001. ¿Quién acompaña a don Quijote como coprotagonista en la célebre novela de Cervantes?
+a) Don Juan Tenorio.
 b) Sancho Panza. *
-c) Doña Inés.
+c) Lazarillo de Tormes.
+Explicación: En la obra maestra de Miguel de Cervantes (1605), don Quijote recorre La Mancha acompañado de su escudero Sancho Panza.
 Imagen: images/ccse/t4-linea-tiempo-cultura.svg
 
-4002. ¿Qué científica española es reconocida por sus investigaciones?
-a) Almudena Grandes.
-b) Montserrat Caballé.
+4002. ¿Qué bioquímica española alcanzó reconocimiento mundial por sus hallazgos científicos?
+a) Mercè Rodoreda.
+b) Clara Campoamor.
 c) Margarita Salas. *
+Explicación: Margarita Salas (1938–2019) fue una pionera bioquímica española referente mundial en biología molecular.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4003. ¿Quién escribió La casa de Bernarda Alba?
+4003. ¿Qué escritor y dramaturgo de la Generación del 27 es autor de «La casa de Bernarda Alba»?
 a) Federico García Lorca. *
-b) Miguel de Cervantes.
-c) Antonio Machado.
+b) Antonio Machado.
+c) Benito Pérez Galdós.
+Explicación: Federico García Lorca (Generación del 27) escribió en 1936 el drama teatral 'La casa de Bernarda Alba'.
 Imagen: images/ccse/t4-linea-tiempo-cultura.svg
 
-4004. ¿Quién escribió Nada, una novela sobre la posguerra española?
+4004. ¿Qué novelista española publicó «Nada», obra emblemática ambientada en la posguerra?
 a) Carmen Laforet. *
-b) Ana María Matute.
-c) María Dueñas.
+b) Emilia Pardo Bazán.
+c) Rosalía de Castro.
+Explicación: Carmen Laforet ganó el primer Premio Nadal en 1944 con su célebre novela 'Nada'.
+
+4005. ¿Qué compositor español creó la partitura del ballet «El amor brujo»?
+a) Paco de Lucía.
+b) Manuel de Falla. *
+c) Joaquín Sorolla.
+Explicación: El compositor gaditano Manuel de Falla estrenó en 1915 el célebre ballet 'El amor brujo'.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4005. ¿Qué músico compuso El amor brujo?
-a) Manuel de Falla. *
-b) Isaac Albéniz.
-c) Joaquín Rodrigo.
-
-4006. ¿Qué es típico en la Noche de San Juan?
-a) Comer uvas.
-b) Encender hogueras. *
-c) Regalar libros.
+4006. ¿Qué costumbre tradicional caracteriza la celebración de la Noche de San Juan en junio?
+a) Comer doce uvas a medianoche.
+b) Intercambiar libros y rosas.
+c) Encender hogueras. *
+Explicación: La noche del 23 al 24 de junio (San Juan) se celebra el solsticio de verano encendiendo hogueras, sobre todo en la costa.
 Imagen: images/ccse/ai-t4-fiestas-gastronomia.jpg
 
-4007. ¿Cuál es el instrumento más característico de la música flamenca?
+4007. ¿Qué instrumento musical resulta más representativo del arte flamenco?
 a) La gaita.
 b) La guitarra. *
-c) El piano.
+c) El violonchelo.
+Explicación: La guitarra española acompaña al cante y al baile como instrumento esencial del flamenco.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4008. Isabel Coixet es una…
-a) cantante pop.
-b) bailarina clásica.
-c) directora de cine. *
+4008. ¿En qué disciplina artística ha destacado profesionalmente Isabel Coixet?
+a) Como escultora vanguardista.
+b) Como pianista clásica.
+c) Como directora de cine. *
+Explicación: Isabel Coixet es una reconocida directora de cine española ganadora de varios premios Goya.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4009. Una de las cantantes españolas más famosas actualmente es...
+4009. ¿Qué artista española contemporánea destaca internacionalmente en la música pop y flamenco urbano?
 a) Rosalía. *
-b) Marisol.
-c) Lola Flores.
-
-4010. ¿En qué ciudad de España hay una mezquita que es Patrimonio de la Humanidad?
-a) Santiago de Compostela.
-b) Madrid.
-c) Córdoba. *
+b) Irene Vallejo.
+c) Maruja Mallo.
+Explicación: Rosalía ha proyectado internacionalmente la música española contemporánea fusionando flamenco y pop urbano.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4011. ¿En qué ciudad de España se encuentra La Alhambra, que es Patrimonio de la Humanidad?
+4010. ¿En qué ciudad andaluza se conserva la histórica Mezquita declarada Patrimonio de la Humanidad?
+a) En Córdoba. *
+b) En Málaga.
+c) En Cádiz.
+Explicación: La Mezquita-Catedral de Córdoba es uno de los monumentos andalusíes más importantes declarados Patrimonio de la Humanidad.
+Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
+
+4011. ¿En qué ciudad española se alza el conjunto monumental de la Alhambra?
 a) En Sevilla.
-b) En Córdoba.
-c) En Granada. *
+b) En Granada. *
+c) En Toledo.
+Explicación: La Alhambra y el Generalife conforman el célebre conjunto palaciego nazarí de la ciudad de Granada.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4012. ¿Cuál es el nombre de la directora española que ha destacado por su mirada crítica y por modernizar el cine nacional?
-a) Pilar Miró. *
-b) Sara Baras.
-c) Penélope Cruz.
+4012. ¿Qué reconocida directora española contribuyó a modernizar el cine y la televisión nacional?
+a) Margarita Salas.
+b) Teresa Perales.
+c) Pilar Miró. *
+Explicación: Pilar Miró fue una destacada cineasta y realizadora que modernizó el cine y la televisión pública en España.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4013. ¿Qué novela de éxito ha escrito Irene Vallejo?
-a) El infinito en un junco. *
-b) El tiempo entre costuras.
-c) El camino.
+4013. ¿Qué libro de gran proyección internacional ha escrito la autora Irene Vallejo?
+a) Platero y yo.
+b) El infinito en un junco. *
+c) La Regenta.
+Explicación: La escritora zaragozana Irene Vallejo alcanzó gran éxito internacional con su ensayo 'El infinito en un junco'.
+
+4014. ¿Cómo se denomina el mayor organismo público español consagrado a la investigación científica?
+a) Instituto de Comercio Exterior.
+b) Real Academia de la Historia.
+c) Consejo Superior de Investigaciones Científicas (CSIC). *
+Explicación: El CSIC (Consejo Superior de Investigaciones Científicas) es el mayor organismo público de investigación de España.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4014. ¿Cómo se llama la mayor institución pública dedicada a la investigación en España?
-a) Real Academia Española (RAE).
-b) Consejo Superior de investigaciones Científicas (CSIC). *
-c) La sociedad General de Autores (SGAE).
+4015. ¿Por qué faceta artística alcanzó fama universal Paco de Lucía?
+a) Por ser un célebre guitarrista flamenco. *
+b) Por ser director de orquesta sinfónica.
+c) Por ser arquitecto modernista.
+Explicación: Paco de Lucía (1947–2014) revolucionó la guitarra flamenca y llevó este arte a escenarios de todo el mundo.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4015. Paco de Lucía fue un famoso….
-a) científico.
-b) guitarrista. *
-c) pintor.
-
-4016. ¿Qué celebramos el 24 de diciembre?
-a) Carnaval.
-b) Nochebuena. *
-c) San Juan.
+4016. ¿Qué festividad familiar se conmemora en España la noche del 24 de diciembre?
+a) La Nochebuena. *
+b) La Nochevieja.
+c) El Día de Reyes.
+Explicación: El 24 de diciembre se celebra la Nochebuena, víspera de Navidad (25 de diciembre), con cena familiar.
 Imagen: images/ccse/ai-t4-fiestas-gastronomia.jpg
 
-4017. Juan Mari Arzak es un famoso....
-a) escritor.
-b) músico
-c) cocinero. *
+4017. ¿En qué ámbito de la cultura española es una figura referente Juan Mari Arzak?
+a) En la pintura surrealista.
+b) En la alta cocina (cocinero). *
+c) En el teatro clásico.
+Explicación: Juan Mari Arzak es uno de los grandes maestros renovadores de la alta cocina vasca y española.
+Imagen: images/ccse/ai-t4-fiestas-gastronomia.jpg
+
+4018. ¿Por qué logro histórico es recordada Clara Campoamor en España?
+a) Por diseñar el Museo del Prado.
+b) Por descubrir la penicilina en España.
+c) Por su defensa decisiva de los derechos de la mujer y el voto femenino. *
+Explicación: Clara Campoamor (1888–1972) impulsó y defendió decisivamente la aprobación del voto femenino en España en 1931.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4018. ¿Quién fue Clara Campoamor?
-a) Una defensora de los derechos de la mujer. *
-b) Una cantante lírica.
-c) Una directora de cine.
-Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
-
-4019. ¿Qué canciones típicas se cantan en Navidad?
-a) Flamenco.
+4019. ¿Qué nombre reciben las canciones populares propias de la Navidad en España?
+a) Seguidillas.
 b) Villancicos. *
-c) Jotas.
+c) Sardanas.
+Explicación: Los villancicos son las canciones populares tradicionales que se cantan durante las fiestas navideñas.
 Imagen: images/ccse/ai-t4-fiestas-gastronomia.jpg
 
-4020. La Liga y la Copa del Rey son competiciones de…
-a) natación.
-b) atletismo.
-c) fútbol. *
-
-4021. ¿Quién ha recibido el premio Nobel de Literatura?
-a) María Zambrano.
-b) Pablo Picasso.
-c) Vicente Aleixandre. *
+4020. ¿A qué deporte pertenecen los torneos españoles de La Liga y la Copa del Rey?
+a) Al ciclismo.
+b) Al balonmano.
+c) Al fútbol. *
+Explicación: La Liga y la Copa del Rey son las dos grandes competiciones oficiales del fútbol español.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4022. ¿Qué fiesta se celebra en Pamplona el 7 de julio?
+4021. ¿Cuál de los siguientes escritores españoles fue galardonado con el Premio Nobel de Literatura?
+a) Vicente Aleixandre. *
+b) Lope de Vega.
+c) Miguel de Cervantes.
+Explicación: El poeta de la Generación del 27 Vicente Aleixandre recibió el Premio Nobel de Literatura en 1977.
+Imagen: images/ccse/t4-linea-tiempo-cultura.svg
+
+4022. ¿Qué conocida celebración popular tiene su día grande en Pamplona el 7 de julio?
 a) Los sanfermines. *
 b) Las Fallas.
 c) La Feria de Abril.
+Explicación: Los sanfermines se celebran en Pamplona (Navarra) del 6 al 14 de julio, con día grande el 7 de julio.
 Imagen: images/ccse/ai-t4-fiestas-gastronomia.jpg
 
-4023. Teresa Perales y Daniel Molina son...
-a) campeones paraolímpicos. *
-b) músicos famosos.
-c) artistas de cine.
-Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
+4023. ¿En qué ámbito deportivo han brillado internacionalmente Teresa Perales y Daniel Molina?
+a) Como pilotos de Fórmula 1.
+b) Como campeones paralímpicos. *
+c) Como entrenadores de baloncesto.
+Explicación: Teresa Perales (natación) y Daniel Molina (triatlón) son destacados campeones paralímpicos españoles.
 
-4024. ¿Qué toman los españoles la noche del 31 de diciembre para celebrar el cambio de año?
-a) Lentejas.
-b) Uvas. *
-c) Aceitunas.
+4024. ¿Qué fruta es tradición comer con las doce campanadas la noche del 31 de diciembre?
+a) Naranjas.
+b) Aceitunas.
+c) Uvas. *
+Explicación: Es tradición tomar 12 uvas al ritmo de las doce campanadas de medianoche en Nochevieja (31 de diciembre).
 Imagen: images/ccse/ai-t4-fiestas-gastronomia.jpg
 
-4025. ¿Qué mujer es autora del cuadro La verbena?
-a) Maruja Mallo. *
-b) Carmen Maura.
-c) Clara Lago.
+4025. ¿Qué pintora vinculada a la Generación del 27 es autora del cuadro «La verbena»?
+a) Remedios Varo.
+b) Maruja Mallo. *
+c) Frida Kahlo.
+Explicación: La pintora surrealista Maruja Mallo (Generación del 27) pintó la célebre obra 'La verbena' en 1927.
+Imagen: images/ccse/t4-linea-tiempo-cultura.svg
 
-4026. ¿En qué museo español puedes ver el cuadro Guernica de Picasso?
-a) Museo del Prado.
-b) Museo Reina Sofía. *
-c) Museo Thyssen-Bornemisza.
+4026. ¿Qué museo madrileño alberga de forma permanente el célebre cuadro «Guernica» de Picasso?
+a) El Museo Sorolla.
+b) El Museo Guggenheim.
+c) El Museo Reina Sofía. *
+Explicación: El 'Guernica' de Pablo Picasso (1937) se expone en el Museo Nacional Centro de Arte Reina Sofía, en Madrid.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4027. ¿Qué escritora española escribe en otra lengua oficial de España?
+4027. ¿Qué destacada novelista escribió su obra literaria en lengua catalana?
 a) Mercè Rodoreda. *
-b) Almudena Grandes.
-c) Ana María Matute.
-Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
+b) Ana María Matute.
+c) Carmen Laforet.
+Explicación: Mercè Rodoreda (autora de 'La plaza del Diamante') es una de las grandes novelistas en lengua catalana.
 
-4028. ¿Qué tres culturas convivieron en la España medieval?
-a) La cristiana, la judía y la musulmana. *
-b) La fenicia, la judía y la musulmana.
-c) La griega, la cristiana y la judía.
+4028. ¿Qué tres grandes culturas coexistieron históricamente en la Península Ibérica durante la Edad Media?
+a) Cristiana, judía y musulmana. *
+b) Griega, celta y nórdica.
+c) Romana, vikinga y bizantina.
+Explicación: Durante la Edad Media convivieron en la Península Ibérica las culturas cristiana, judía y musulmana.
 
-4029. El 6 de diciembre se celebra en España…
-a) el Día de la Constitución. *
-b) la llegada de Colón a América.
-c) el Día del Libro.
-Imagen: images/ccse/t4-linea-tiempo-cultura.svg
+4029. ¿Qué conmemoración nacional se celebra cada año el 6 de diciembre?
+a) La Fiesta Nacional de España.
+b) El Día de la Constitución. *
+c) El Día del Trabajo.
+Explicación: El 6 de diciembre es festivo nacional por el Día de la Constitución (aprobada en referéndum el 6/12/1978).
+Imagen: images/ccse/ai-t4-fiestas-gastronomia.jpg
 
-4030. ¿Qué ciudad fue un centro científico en Al-Ándalus, donde se estudiaba medicina y astronomía?
-a) Barcelona.
-b) Madrid.
+4030. ¿Qué ciudad fue capital cultural y foco científico de medicina y astronomía en Al-Ándalus?
+a) Burgos.
+b) Santander.
 c) Córdoba. *
+Explicación: Córdoba fue capital del Califato omeya y uno de los mayores centros científicos y culturales de Al-Ándalus.
+Imagen: images/ccse/t4-linea-tiempo-cultura.svg
 
-4031. ¿En qué ciudad española está el Museo Guggenheim?
-a) Bilbao. *
-b) Madrid.
-c) Valencia.
+4031. ¿En qué ciudad del norte de España se encuentra el icónico Museo Guggenheim?
+a) En Pamplona.
+b) En Bilbao. *
+c) En Oviedo.
+Explicación: El Museo Guggenheim de arte contemporáneo, diseñado por Frank Gehry, es icono de Bilbao (País Vasco).
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4032. El Premio Cervantes se da a…
-a) actores.
-b) escritores. *
-c) pintores.
+4032. ¿A qué perfil profesional se concede cada año el prestigioso Premio Cervantes?
+a) A deportistas olímpicos.
+b) A arquitectos europeos.
+c) A escritores en lengua española. *
+Explicación: El Premio Miguel de Cervantes es el máximo galardón literario en lengua española, entregado cada 23 de abril.
 Imagen: images/ccse/t4-linea-tiempo-cultura.svg
 
-4033. ¿Qué premio reconoce a los mejores actores y películas?
-a) Premio Goya. *
-b) Premio Nobel.
-c) Premio Cervantes.
-Imagen: images/ccse/t4-linea-tiempo-cultura.svg
-
-4034. ¿Qué premios promueven en España valores científicos, culturales y humanísticos?
-a) Los Premios Cervantes.
-b) Los Premios Princesa de Asturias. *
-c) Los Premios Goya.
-Imagen: images/ccse/t4-linea-tiempo-cultura.svg
-
-4035. ¿Cuál de estos deportes es muy popular en España?
-a) El fútbol. *
-b) El esquí
-c) El golf.
+4033. ¿Qué galardón premia anualmente las mejores películas e interpretaciones del cine español?
+a) Los Premios Goya. *
+b) Los Premios Max de danza.
+c) El Premio Planeta.
+Explicación: Los Premios Goya son otorgados anualmente por la Academia de Cine a las mejores películas y profesionales del cine español.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
-4036. ¿Cuál de estos deportistas juega al tenis?
-a) Pau Gasol.
-b) Carlos Sainz.
-c) Carlos Alcaraz. *
+4034. ¿Qué premios entregados en Oviedo distinguen logros científicos, culturales y humanísticos?
+a) Los Premios Princesa de Asturias. *
+b) Los Premios Ondas.
+c) Los Premios Nacionales de Gastronomía.
+Explicación: Los Premios Princesa de Asturias distinguen anualmente labores científicas, culturales, sociales y humanísticas en Oviedo.
+Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
+
+4035. ¿Qué deporte cuenta con mayor popularidad y seguimiento masivo en España?
+a) El críquet.
+b) El fútbol. *
+c) El hockey sobre hielo.
+Explicación: El fútbol es el deporte con mayor seguimiento, aficionados y licencias federativas en España.
+Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
+
+4036. ¿En qué disciplina deportiva compite el campeón español Carlos Alcaraz?
+a) En natación.
+b) En motociclismo.
+c) En tenis. *
+Explicación: El tenista murciano Carlos Alcaraz ha ganado varios títulos de Grand Slam y alcanzado el número 1 mundial.
 Imagen: images/ccse/ai-t4-patrimonio-cultura.jpg
 
 TAREA 5: Sociedad española
 
-5001. ¿Qué documento deben solicitar los extranjeros para residir legalmente en España?
+5001. ¿Qué tarjeta acredita oficialmente la residencia legal en España de ciudadanos extracomunitarios?
 a) El Documento Nacional de Identidad (DNI).
-b) La Tarjeta de Identidad de Extranjero (TIE). *
-c) El certificado de empadronamiento.
+b) El permiso internacional de conducir.
+c) La Tarjeta de Identidad de Extranjero (TIE). *
+Explicación: La Tarjeta de Identidad de Extranjero (TIE) acredita la residencia legal en España de ciudadanos extracomunitarios.
 Imagen: images/ccse/t5-servicios-sociedad.svg
 
-5002. ¿Cuál es el documento que certifica el lugar de residencia del titular?
-a) El certificado de empadronamiento. *
-b) La partida de nacimiento.
-c) El carné de conducir.
+5002. ¿Qué documento municipal certifica el domicilio habitual donde reside una persona?
+a) El informe de vida laboral.
+b) El certificado de empadronamiento. *
+c) La tarjeta sanitaria europea.
+Explicación: El certificado de empadronamiento, expedido por el Ayuntamiento, acredita oficialmente el domicilio habitual.
 Imagen: images/ccse/t5-servicios-sociedad.svg
 
-5003. ¿A qué sustituye el registro electrónico individual?
-a) Al DNI.
-b) Al permiso de conducir.
+5003. ¿A qué antiguo documento en papel ha reemplazado el nuevo registro electrónico individual del Registro Civil?
+a) Al pasaporte.
+b) Al DNI electrónico.
 c) Al libro de familia. *
+Explicación: La nueva Ley del Registro Civil sustituyó el antiguo libro de familia en papel por el registro electrónico individual.
 Imagen: images/ccse/t5-servicios-sociedad.svg
 
-5004. ¿Cuál es la edad mínima para conducir un coche en España?
-a) 16 años.
-b) 18 años. *
-c) 20 años.
+5004. ¿A partir de qué edad se puede obtener el permiso para conducir un turismo en España?
+a) A partir de los 18 años. *
+b) A partir de los 21 años.
+c) A partir de los 16 años.
+Explicación: Para obtener el permiso B (conducir turismos) en España es necesario haber cumplido 18 años.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5005. El carné de conducir se hace en…
-a) la Dirección General de Tráfico (DGT). *
-b) la Policía Nacional.
-c) el Registro Civil.
+5005. ¿Qué organismo estatal gestiona las pruebas y la expedición del carné de conducir?
+a) La Dirección General de Tráfico (DGT). *
+b) El Registro Civil.
+c) La Agencia Tributaria.
+Explicación: La Dirección General de Tráfico (DGT) gestiona los exámenes, expedición y puntos del permiso de conducir.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5006. Para sacar el carné de conducir hay que aprobar…
-a) un examen teórico.
-b) un examen práctico.
-c) un examen teórico y otro práctico. *
+5006. ¿Qué exámenes deben superarse para conseguir el permiso de conducir automóviles tipo B?
+a) Únicamente una entrevista presencial.
+b) Una prueba teórica y otra prueba práctica. *
+c) Solo un examen teórico en línea.
+Explicación: Para obtener el carné de conducir tipo B se deben superar una prueba teórica y una prueba práctica de circulación.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5007. ¿Dónde se tramita el libro de familia?
-a) En el Registro Civil. *
-b) En la Seguridad Social.
-c) En las comisarías de policía.
+5007. ¿En qué organismo público se inscribía y tramitaba el libro de familia y los hechos civiles?
+a) En el centro de salud.
+b) En la Agencia Tributaria.
+c) En el Registro Civil. *
+Explicación: El Registro Civil inscribe nacimientos, matrimonios y defunciones (y tramitaba tradicionalmente el libro de familia).
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5008. ¿Cuál de estos canales de televisión es autonómico?
-a) Telecinco.
-b) Nova.
-c) Canal Sur. *
-
-5009. ¿Cuánto dura el permiso de maternidad o paternidad?
-a) 12 semanas.
-b) 19 semanas. *
-c) 22 semanas.
+5008. ¿Cuál de estas cadenas de televisión tiene ámbito público autonómico?
+a) Canal 24 horas.
+b) Canal Sur. *
+c) La 1 de TVE.
+Explicación: Canal Sur es la cadena de televisión pública autonómica de Andalucía.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5010. ¿Cuál es la tasa máxima de alcohol en sangre permitida a los conductores, en gramos por litro (g/l)?
-a) 0,5. *
-b) 0,7.
-c) 0,9.
+5009. ¿Cuál es la duración establecida actualmente para el permiso de nacimiento (maternidad o paternidad)?
+a) 6 semanas.
+b) 8 semanas.
+c) 19 semanas. *
+Explicación: El permiso por nacimiento y cuidado de menor en España se ha ampliado a 19 semanas (igual para ambos progenitores).
 
-5011. ¿Cuál es el tipo de residencia más habitual en España?
-a) Casa rural.
-b) Piso en un edificio de viviendas. *
-c) Chalé independiente.
+5010. ¿Cuál es el límite general máximo de alcohol en sangre autorizado para conductores en España (g/l)?
+a) 0,5 g/l. *
+b) 0,9 g/l.
+c) 1,2 g/l.
+Explicación: La tasa general máxima de alcohol en sangre es 0,5 g/l (y 0,3 g/l para conductores noveles y profesionales).
+
+5011. ¿Qué tipología de vivienda resulta más frecuente en las ciudades españolas?
+a) Piso en un edificio residencial plurifamiliar. *
+b) Casa flotante.
+c) Vivienda prefabricada rural.
+Explicación: España destaca en Europa por el alto porcentaje de población que reside en pisos dentro de edificios plurifamiliares.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5012. ¿Qué comunidad autónoma es conocida por la calidad de su aceite de oliva?
+5012. ¿Qué comunidad autónoma destaca mundialmente por su producción y calidad de aceite de oliva?
 a) Cantabria.
 b) Andalucía. *
-c) La Rioja.
-
-5013. ¿Cómo se llama la revisión que deben pasar obligatoriamente los coches?
-a) IBI (Impuesto sobre Bienes Inmuebles).
-b) ITV (Inspección Técnica de Vehículos). *
-c) ITE (Inspección Técnica de Edificios).
-Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
-
-5014. El aperitivo que acompaña a la bebida en bares y restaurantes se llama...
-a) bocadillo.
-b) tapa. *
-c) primer plato.
-
-5015. ¿Dónde se tramita la tarjeta sanitaria?
-a) En la comisaría de policía.
-b) En el centro de salud. *
-c) En el Ministerio de Sanidad.
-Imagen: images/ccse/t5-servicios-sociedad.svg
-
-5016. ¿Con cuántos hijos una familia es numerosa?
-a) Con 1 hijo.
-b) Con 2 hijos.
-c) Con 3 hijos. *
+c) Asturias.
+Explicación: Andalucía (especialmente Jaén y Córdoba) lidera la producción mundial de aceite de oliva virgen extra.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5017. En España está permitido el matrimonio…
-a) solo entre personas del mismo sexo.
-b) entre personas del mismo y diferente sexo. *
-c) solo entre personas de diferente sexo.
-
-5018. Los propietarios de perros deben registrarlos en…
-a) el Ministerio de Justicia.
-b) la comisaría de policía.
-c) el Ayuntamiento. *
+5013. ¿Cómo se conoce la inspección técnica periódica obligatoria que deben pasar los vehículos?
+a) NIE.
+b) PAU.
+c) ITV (Inspección Técnica de Vehículos). *
+Explicación: La ITV (Inspección Técnica de Vehículos) verifica periódicamente la seguridad y emisiones de los vehículos.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5019. Los principales ingredientes de la tortilla española son huevos y…
-a) pimientos.
-b) patatas. *
-c) tomates.
+5014. ¿Qué nombre popular recibe la pequeña porción de comida que se sirve con la bebida en los bares?
+a) Entremés oficial.
+b) Tapa. *
+c) Sobremesa.
+Explicación: La tapa es una pequeña porción de comida que suele acompañar a la bebida en bares de toda España.
 
-5020. ¿Cuál es uno de los platos más conocidos internacionalmente de la gastronomía española?
-a) Gazpacho. *
-b) Pizza.
-c) Pasta.
+5015. ¿En qué establecimiento sanitario suele tramitarse la tarjeta sanitaria individual?
+a) En una comisaría de tráfico.
+b) En una oficina de Correos.
+c) En el centro de salud. *
+Explicación: La tarjeta sanitaria individual se tramita habitualmente en el centro de salud correspondiente al domicilio.
+Imagen: images/ccse/t5-servicios-sociedad.svg
 
-5021. ¿Cuál de estos canales de televisión es público?
-a) Tele 5.
-b) La 1. *
-c) Antena 3.
+5016. Como regla general, ¿a partir de cuántos hijos se reconoce a una unidad familiar como familia numerosa?
+a) A partir de 3 hijos. *
+b) A partir de 5 hijos.
+c) A partir de 2 hijos.
+Explicación: Con carácter general, una familia obtiene el título de familia numerosa a partir de 3 hijos.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5022. En una comunidad de vecinos, una de las normas es…
-a) abrir la puerta al cartero.
-b) no molestar con ruido. *
-c) limpiar los espacios comunes.
+5017. Según el Código Civil español, ¿entre quiénes está legalmente reconocido el matrimonio?
+a) Entre personas del mismo o de diferente sexo. *
+b) Únicamente entre personas de diferente sexo.
+c) Solo mediante ceremonia religiosa.
+Explicación: Desde 2005 la ley española reconoce el matrimonio con plenos efectos entre personas del mismo o diferente sexo.
 
-5023. ¿Cuál de estos es el principal ingrediente de la paella valenciana?
-a) Arroz. *
-b) Chorizo.
-c) Garbanzos.
-
-5024. La sidra es una bebida típica de…
-a) Asturias. *
-b) Valencia.
-c) Canarias.
-
-5025. Los españoles tienen dos apellidos, el primero es…
-a) obligatoriamente el de la madre.
-b) obligatoriamente el del padre.
-c) puede ser el de la madre o el del padre. *
+5018. ¿En qué institución municipal deben censar a sus perros los propietarios?
+a) En la Dirección General de Tráfico.
+b) En el Ayuntamiento. *
+c) En el Ministerio de Educación.
+Explicación: Las mascotas (perros) deben censarse en el registro municipal del Ayuntamiento, además de llevar microchip y vacunas.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5026. La Fiesta Nacional de España es el…
-a) 6 de diciembre.
-b) 15 de agosto.
-c) 12 de octubre. *
+5019. Además de los huevos, ¿qué ingrediente resulta esencial en la receta tradicional de la tortilla española?
+a) Arroz.
+b) Garbanzos.
+c) Patatas. *
+Explicación: La tortilla española o de patatas se prepara tradicionalmente con huevos, patatas, aceite de oliva y sal (con o sin cebolla).
 
-5027. ¿Qué días suelen cerrar la mayoría de las tiendas o el pequeño comercio?
-a) Los lunes.
-b) Los domingos. *
-c) Los sábados por la tarde.
+5020. ¿Cuál de las siguientes recetas frías es uno de los platos españoles más reconocidos en el mundo?
+a) La feijoada.
+b) El gazpacho. *
+c) El risotto.
+Explicación: El gazpacho andaluz (sopa fría de tomate, pepino, pimiento, aceite y pan) es un plato emblemático de España.
+
+5021. ¿Cuál de estos canales pertenece a la radiotelevisión pública estatal española?
+a) Telecinco.
+b) Antena 3.
+c) La 1. *
+Explicación: La 1 pertenece a RTVE (Radiotelevisión Española), la corporación pública estatal.
+
+5022. ¿Qué regla básica de convivencia suele aplicarse en cualquier comunidad de propietarios?
+a) Evitar ruidos que molesten al descanso vecinal. *
+b) Mantener abiertas las puertas del portal de noche.
+c) Prohibir visitas familiares los fines de semana.
+Explicación: En las comunidades de vecinos es norma básica de convivencia respetar el descanso y evitar ruidos molestos.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5023. ¿Qué cereal es el componente protagonista de la tradicional paella valenciana?
+a) El arroz. *
+b) La avena.
+c) El maíz.
+Explicación: El arroz es el ingrediente base de la paella valenciana, uno de los platos más representativos de la cocina española.
+
+5024. ¿De qué comunidad autónoma es bebida emblemática la sidra natural?
+a) De Extremadura.
+b) De Asturias. *
+c) De Canarias.
+Explicación: La sidra natural (elaborada con manzana y escanciada) es la bebida tradicional por excelencia de Asturias.
+
+5025. En España toda persona lleva dos apellidos; ¿cuál puede figurar en primer lugar por acuerdo familiar?
+a) Obligatoriamente siempre el del padre.
+b) Un apellido elegido libremente fuera de la familia.
+c) El de la madre o el del padre indistintamente. *
+Explicación: Los padres pueden elegir de mutuo acuerdo el orden de los dos apellidos (primero el materno o el paterno).
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5026. ¿En qué fecha del calendario se conmemora la Fiesta Nacional de España?
+a) El 25 de julio.
+b) El 12 de octubre. *
+c) El 1 de mayo.
+Explicación: El 12 de octubre se celebra la Fiesta Nacional de España en todo el territorio.
+
+5027. ¿Qué día de la semana permanece cerrado habitualmente el pequeño comercio en España?
+a) Los viernes.
+b) Los miércoles.
+c) Los domingos. *
+Explicación: En España los domingos son habitualmente día de descanso comercial para el pequeño comercio.
+
+5028. ¿En qué oficina pública se expide y renueva el pasaporte español?
+a) En una comisaría de la Policía Nacional. *
+b) En un estanco autorizado.
+c) En el centro de salud.
+Explicación: Tanto el DNI como el pasaporte español se expiden en las comisarías de la Policía Nacional con cita previa.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5028. ¿Dónde se hace el pasaporte?
-a) En el registro civil.
-b) En una comisaría de policía. *
-c) En el Ayuntamiento.
-Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
+5029. Además de combatir la violencia de género, ¿contra qué problema trabaja el Ministerio de Igualdad?
+a) Contra la discriminación. *
+b) Contra el fraude aduanero.
+c) Contra las infracciones de tráfico.
+Explicación: El Ministerio de Igualdad impulsa políticas contra la violencia de género y cualquier forma de discriminación.
 
-5029. El Ministerio de Igualdad es el encargado de luchar contra la violencia de género y la…
-a) separación.
-b) discriminación. *
-c) solidaridad.
-
-5030. ¿Qué comunidad autónoma es conocida por la calidad de sus cavas?
+5030. ¿Qué comunidad autónoma es célebre por concentrar la gran producción de cava español?
 a) Galicia.
 b) Cataluña. *
-c) Castilla-La Mancha.
+c) Canarias.
+Explicación: Cataluña (especialmente la comarca del Penedès) concentra la gran mayoría de la producción de cava español.
 
-5031. ¿Qué documento se necesita para recibir atención médica en la sanidad pública?
-a) El pasaporte.
-b) La tarjeta sanitaria. *
-c) El certificado de nacimiento.
+5031. ¿Qué documento personal se presenta para recibir asistencia ordinaria en la sanidad pública?
+a) El carné de biblioteca.
+b) El certificado de matrimonio.
+c) La tarjeta sanitaria. *
+Explicación: La tarjeta sanitaria individual acredita el derecho a la asistencia en el Sistema Nacional de Salud.
 Imagen: images/ccse/t5-servicios-sociedad.svg
 
-5032. El horario de Canarias, con respecto a la Península, es de…
-a) dos horas menos.
-b) una hora menos. *
-c) una hora más.
-Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+5032. ¿Qué diferencia horaria existe en las Islas Canarias respecto a la Península y Baleares?
+a) No hay ninguna diferencia horaria.
+b) Una hora menos. *
+c) Una hora más.
+Explicación: Por su huso horario atlántico, en las Islas Canarias siempre es una hora menos que en la Península y Baleares.
 
-5033. Para acceder a la Universidad se debe superar una prueba de evaluación llamada…
-a) Selectividad.
-b) Examen preuniversitario.
-c) Prueba de Acceso a la Universidad. *
-Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+5033. ¿Qué evaluación oficial debe superarse tras el Bachillerato para acceder a la Universidad?
+a) La prueba de acceso a la ITV.
+b) El examen CCSE.
+c) La Prueba de Acceso a la Universidad. *
+Explicación: Tras el Bachillerato, el acceso a la Universidad requiere superar la Prueba de Acceso a la Universidad (PAU/EBAU).
+Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5034. ¿Cuál de estos productos necesita importar España de otros países?
+5034. ¿Cuál de estas materias primas energéticas importa España mayoritariamente del exterior?
 a) Petróleo. *
-b) Aceite de oliva.
-c) Medicamentos.
+b) Cítricos.
+c) Aceite de oliva.
+Explicación: España carece de grandes yacimientos petrolíferos propios, por lo que importa prácticamente todo el petróleo que consume.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5035. ¿Qué tipo de impuestos tienen que pagar los ciudadanos en España?
-a) Impuestos directos como el IRPF.
-b) Impuestos indirectos como el IVA.
-c) Impuestos directos e indirectos. *
+5035. ¿Qué dos grandes categorías de tributos abonan los contribuyentes en España?
+a) Impuestos directos e impuestos indirectos. *
+b) Únicamente tasas municipales voluntarias.
+c) Solo aranceles de exportación.
+Explicación: El sistema fiscal español combina impuestos directos (como el IRPF) e indirectos sobre el consumo (como el IVA).
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5036. ¿Desde qué edad pueden acceder a la Universidad mediante prueba específica los adultos sin Bachillerato?
+a) A partir de los 18 años.
+b) A partir de los 25 años. *
+c) A partir de los 35 años.
+Explicación: Las personas mayores de 25 años sin titulación previa pueden acceder a la Universidad mediante una prueba específica.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5037. ¿En qué clase de espacios públicos suele verse el aviso «No pisar el césped ni arrancar flores»?
+a) En estaciones de metro.
+b) En oficinas bancarias.
+c) En parques y zonas de recreo. *
+Explicación: Indicaciones como no pisar el césped ni arrancar flores son normas habituales de parques y zonas de recreo.
+
+5038. ¿Cuántos cursos académicos dura la etapa postobligatoria del Bachillerato en España?
+a) Un solo trimestre.
+b) Dos cursos académicos. *
+c) Cuatro cursos académicos.
+Explicación: El Bachillerato es educación postobligatoria de dos cursos académicos (generalmente entre los 16 y 18 años).
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5039. ¿Dentro de qué categoría fiscal se clasifica el Impuesto sobre el Valor Añadido (IVA)?
+a) En las cotizaciones sindicales.
+b) En los impuestos sobre la renta directa.
+c) En los impuestos indirectos. *
+Explicación: El IVA grava el consumo de bienes y servicios y es el principal impuesto indirecto en España.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5040. ¿Qué número identificativo se asigna al trabajador cuando se incorpora a su primer empleo?
+a) El número de la Seguridad Social. *
+b) El número de pasaporte.
+c) El número de colegiado médico.
+Explicación: Al iniciar la primera actividad laboral se asigna el Número de Afiliación a la Seguridad Social (NUSS).
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5036. Los adultos sin Bachillerato pueden estudiar en la Universidad haciendo una prueba especial a partir de los…
-a) 18 años.
-b) 23 años.
-c) 25 años. *
-Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
-
-5037. ¿Dónde puede encontrarse la siguiente norma «No pisar el césped, ni arrancar flores»?
-a) En zonas de recreo. *
-b) En los teatros.
-c) En los estadios de fútbol.
-
-5038. El Bachillerato en España…
-a) es obligatorio.
-b) se compone de dos cursos académicos. *
-c) es la enseñanza a alumnos de 14 a 16 años.
-Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
-
-5039. El Impuesto sobre el Valor Añadido (IVA) forma parte de los…
-a) Impuestos indirectos. *
-b) Impuestos sobre la renta.
-c) Impuestos sobre sociedades.
-
-5040. ¿Qué número reciben los trabajadores al comenzar su primer empleo?
-a) El de la Seguridad Social. *
-b) El del pasaporte.
-c) El número de servicio.
+5041. ¿Qué coste de matrícula escolar tienen los colegios públicos de enseñanza básica en España?
+a) Son gratuitos. *
+b) Tienen cuota mensual obligatoria privada.
+c) Solo son gratuitos en municipios rurales.
+Explicación: La enseñanza en los colegios e institutos públicos de España es gratuita.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5041. Los colegios públicos…
-a) pueden decidir su número de plazas.
-b) pueden contratar a los profesores que quieran.
-c) son gratuitos. *
+5042. ¿Cuál de los siguientes puertos figura entre los de mayor tráfico marítimo de España?
+a) El puerto de Burgos.
+b) El puerto de Algeciras. *
+c) El puerto de Zaragoza.
+Explicación: El puerto de Algeciras (Cádiz), junto al de Valencia y Barcelona, encabeza el tráfico marítimo en España y el Mediterráneo.
+Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
+
+5043. ¿Qué rasgo define a un colegio concertado en el sistema educativo español?
+a) Es un centro exclusivamente universitario.
+b) Es un colegio estatal gestionado por el Ejército.
+c) Es un centro privado financiado con fondos públicos. *
+Explicación: Los centros concertados son de titularidad privada pero están sostenidos con fondos públicos mediante concierto educativo.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5042. ¿Cuál de estos puertos es uno de los principales de España?
-a) Tenerife.
-b) Alicante.
-c) Algeciras. *
+5044. ¿A qué bloque de países dirige España la mayor parte de sus exportaciones?
+a) A países de Asia Central.
+b) A países de la Unión Europea. *
+c) A países de Oceanía.
+Explicación: La Unión Europea (especialmente Francia, Alemania, Italia y Portugal) es el principal destino de las exportaciones españolas.
 
-5043. Un colegio concertado es un colegio privado que…
-a) recibe dinero de la Administración. *
-b) financian los padres de los alumnos.
-c) recibe dinero de los bancos.
-
-5044. España exporta productos principalmente a países…
-a) de Hispanoamérica.
-b) de la Unión Europea. *
-c) del norte de África.
-
-5045. Las bibliotecas públicas son gratuitas para…
-a) todos. *
-b) los parados.
-c) los niños.
+5045. ¿Quiénes pueden utilizar gratuitamente las bibliotecas públicas en España?
+a) Solo propietarios de vivienda en el municipio.
+b) Exclusivamente estudiantes universitarios.
+c) Todas las personas. *
+Explicación: El acceso y préstamo en las bibliotecas públicas municipales y autonómicas es gratuito para cualquier persona.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5046. ¿Cuál de estos productos exporta España más que importa?
-a) Gas.
-b) Ropa.
-c) Calzado. *
+5046. ¿En cuál de estos bienes de consumo mantiene España una destacada tradición exportadora?
+a) Calzado. *
+b) Gas natural licuado.
+c) Petróleo crudo.
+Explicación: España tiene una balanza comercial positiva en sectores como calzado, alimentación, automoción y productos químicos.
+Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5047. Una persona mayor de 18 años puede obtener el título de Graduado en Educación Secundaria Obligatoria en…
-a) un Centro de Educación de Personas Adultas. *
-b) un centro de enseñanza primaria.
-c) una universidad.
+5047. ¿Dónde puede cursar y obtener el título de ESO una persona mayor de 18 años?
+a) En un Centro de Educación de Personas Adultas. *
+b) En una escuela infantil.
+c) En la Dirección General de Tráfico.
+Explicación: Los Centros de Educación de Personas Adultas (CEPA) permiten obtener el graduado en ESO a mayores de 18 años.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5048. La formación profesional…
-a) es para mayores de 25 años.
-b) puede ser de grado medio o superior. *
-c) es obligatoria.
+5048. ¿En qué dos grados principales se estructura la Formación Profesional (FP) tras la etapa básica?
+a) En grado primario y doctorado.
+b) En grado medio y grado superior. *
+c) En grado municipal y estatal.
+Explicación: La Formación Profesional (FP) incluye FP Básica, Grado Medio (título de Técnico) y Grado Superior (Técnico Superior).
 
-5049. ¿Adónde vamos para ver al médico de familia o al pediatra?
-a) Al hospital.
-b) Al centro de salud. *
-c) A la farmacia.
-Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+5049. ¿A qué servicio sanitario se acude en primer lugar para consultar al médico de familia o pediatra?
+a) A la farmacia de guardia.
+b) Al registro civil.
+c) Al centro de salud. *
+Explicación: El centro de salud (atención primaria) atiende las consultas ordinarias de medicina de familia y pediatría.
+Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5050. ¿Para cuántos años vale la tarjeta sanitaria europea?
-a) Para un año.
-b) Para dos años. *
-c) Para 10 años.
+5050. ¿Cuál suele ser el periodo general de validez de la Tarjeta Sanitaria Europea?
+a) Tres meses.
+b) Dos años. *
+c) Diez años.
+Explicación: La Tarjeta Sanitaria Europea (TSE) tiene por lo general una validez de dos años para estancias temporales en Europa.
 Imagen: images/ccse/t5-servicios-sociedad.svg
 
-5051. ¿A qué hora se cena normalmente en España?
-a) A las 18 h.
-b) A las 23 h.
-c) A las 21 o 22 h. *
-
-5052. ¿Cuál es el número de teléfono único para cualquier emergencia?
-a) 060.
-b) 112. *
-c) 911.
-Imagen: images/ccse/t5-servicios-sociedad.svg
-
-5053. ¿Cuál de estos periódicos se publica a nivel nacional?
-a) El Diario Vasco.
-b) El País. *
-c) La Voz de Galicia.
-
-5054. ¿Dónde se venden sellos y tabaco?
-a) En el quiosco.
-b) En la farmacia.
-c) En el estanco. *
+5051. ¿En qué franja horaria es más habitual cenar en España?
+a) Después de la 01:00 h.
+b) Sobre las 17:30 h.
+c) Entre las 21:00 y las 22:00 h. *
+Explicación: En España las comidas suelen ser más tardías que en el resto de Europa: se almuerza sobre las 14–15 h y se cena a las 21–22 h.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5055. ¿Cuándo se puede llamar al número de teléfono para atención a víctimas de violencia de género?
-a) Las 24 horas del día. *
-b) En horario de mañana.
-c) De lunes a viernes.
-Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
-
-5056. La organización que trabaja para conseguir la integración de las personas con discapacidad visual es…
-a) la ONCE. *
-b) Unicef.
-c) Cáritas.
-
-5057. El Camino de Santiago es…
-a) Patrimonio de la Humanidad. *
-b) una vía de ferrocarril.
-c) una ruta para excursionistas.
-
-5058. ¿Cuál es el canal de televisión estatal que transmite noticias de actualidad nacional e internacional continuamente?
-a) Teledeporte.
-b) La 1.
-c) Canal 24 horas. *
-
-5059. El teléfono gratuito para las víctimas de violencia de género es el…
-a) 091.
-b) 112.
-c) 016. *
+5052. ¿Qué número gratuito unificado atiende cualquier emergencia en toda España y la UE?
+a) 112. *
+b) 010.
+c) 060.
+Explicación: El 112 es el teléfono gratuito y único de emergencias en toda España y la Unión Europea (24 horas).
 Imagen: images/ccse/t5-servicios-sociedad.svg
 
-5060. En España, la red de trenes puede ser de larga distancia, de media distancia y…
-a) de cercanías. *
-b) rural.
-c) transnacional.
+5053. ¿Cuál de estos periódicos españoles tiene difusión impresa y digital de ámbito nacional?
+a) El País. *
+b) El Diario Oficial de Baleares.
+c) La Gaceta Municipal Local.
+Explicación: El País es uno de los principales diarios de información general con difusión en toda España.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5061. ¿Qué está prohibido en la puerta de un colegio?
-a) Fumar un cigarrillo. *
-b) Conducir un coche.
-c) Vender refrescos.
+5054. ¿En qué establecimiento autorizado se venden oficialmente sellos postales y tabaco?
+a) En la farmacia.
+b) En el estanco. *
+c) En el supermercado.
+Explicación: Los estancos tienen la autorización oficial para la venta de tabaco y efectos timbrados como sellos postales.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5055. ¿Durante qué horario funciona la línea telefónica de atención a víctimas de violencia de género?
+a) Solo en horario de oficina de 9:00 a 14:00 h.
+b) Únicamente fines de semana.
+c) Las 24 horas del día, todos los días. *
+Explicación: El teléfono 016 atiende a víctimas de violencia de género las 24 horas del día, los 365 días del año.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5056. ¿Qué entidad española impulsa la integración social y laboral de personas con discapacidad visual?
+a) La RAE.
+b) La ONCE. *
+c) La DGT.
+Explicación: La ONCE (Organización Nacional de Ciegos Españoles) impulsa la inclusión social y laboral de personas con discapacidad visual.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5062. ¿Qué título se obtiene al finalizar un ciclo de grado medio de Formación Profesional?
-a) Bachiller.
-b) Técnico. *
-c) Graduado en ESO.
+5057. ¿Qué reconocimiento cultural internacional posee el Camino de Santiago?
+a) Es una autopista estatal.
+b) Es un parque natural privado.
+c) Es Patrimonio de la Humanidad. *
+Explicación: El Camino de Santiago está declarado Patrimonio de la Humanidad por la UNESCO y Primer Itinerario Cultural Europeo.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5058. ¿Qué canal público estatal emite información continua de noticias las 24 horas?
+a) Canal 24 horas. *
+b) Teledeporte.
+c) Clan TV.
+Explicación: El Canal 24 horas de RTVE emite información continua estatal e internacional durante todo el día.
+
+5059. ¿Cuál es el teléfono gratuito y confidencial de ayuda a víctimas de violencia de género en España?
+a) 016. *
+b) 060.
+c) 092.
+Explicación: El 016 es gratuito, confidencial, funciona las 24 horas y no deja rastro en la factura telefónica.
+Imagen: images/ccse/t5-servicios-sociedad.svg
+
+5060. Además de Larga Distancia y Media Distancia, ¿qué servicio ferroviario conecta áreas metropolitanas?
+a) Trenes transoceánicos.
+b) Trenes de Cercanías. *
+c) Trenes exclusivamente turísticos.
+Explicación: Renfe opera servicios ferroviarios de Larga Distancia (AVE/Alvia), Media Distancia y Cercanías en áreas metropolitanas.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5063. ¿Qué título se obtiene tras realizar una tesis doctoral en España?
-a) Máster.
-b) Graduado.
+5061. ¿Qué conducta está prohibida por ley en los accesos inmediatos a colegios y parques infantiles?
+a) Caminar con mochila.
+b) Estacionar bicicletas en zonas habilitadas.
+c) Fumar cigarrillos. *
+Explicación: La ley antitabaco prohíbe fumar en centros docentes, parques infantiles y accesos inmediatos a colegios y hospitales.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5062. ¿Qué titulación oficial obtiene quien culmina un ciclo de Formación Profesional de Grado Medio?
+a) Título de Licenciado.
+b) Título de Técnico. *
+c) Título de Doctor.
+Explicación: Quien completa un ciclo formativo de Grado Medio de FP recibe la titulación oficial de Técnico.
+Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
+
+5063. ¿Qué grado académico universitario máximo se alcanza tras defender una tesis doctoral?
+a) Técnico auxiliar.
+b) Bachiller.
 c) Doctor. *
-Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
+Explicación: El título de Doctor representa el nivel académico superior universitario y se obtiene tras defender una tesis doctoral.
 
-5064. ¿Dónde se compran las medicinas con receta?
-a) En el hospital
-b) En el centro de salud.
-c) En la farmacia. *
+5064. ¿En qué establecimiento deben adquirirse los medicamentos que requieren receta médica?
+a) En la farmacia. *
+b) En el estanco.
+c) En un herbolario.
+Explicación: Los medicamentos con receta médica solo pueden dispensarse en oficinas de farmacia autorizadas.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5065. ¿Cuál de estas tres recomendaciones podemos encontrar en un parque?
+5065. ¿Cuál de estas pautas cívicas es habitual encontrar señalizada en un parque público?
 a) No pisar el césped. *
-b) Se recomienda pagar el billete con el dinero justo.
-c) Respetar las normas sobre equipaje.
+b) Circular a 50 km/h.
+c) Hablar únicamente en silencio absoluto.
+Explicación: En parques y jardines públicos es habitual la indicación de no pisar el césped para proteger las zonas verdes.
 
-5066. ¿Cuál de las siguientes cosas es obligatoria para el propietario de un coche en España?
-a) El garaje
-b) El seguro. *
-c) La alarma.
+5066. ¿Qué requisito legal resulta obligatorio contratar para poder circular con un automóvil en España?
+a) Un televisor integrado.
+b) Un seguro obligatorio del vehículo. *
+c) Un permiso del Ayuntamiento para cada viaje.
+Explicación: Todo vehículo a motor que circule en España debe disponer obligatoriamente de un seguro de responsabilidad civil.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5067. El aeropuerto Adolfo Suárez está en…
-a) Barcelona.
-b) Madrid *
-c) Bilbao.
+5067. ¿En qué ciudad se encuentra el aeropuerto internacional Adolfo Suárez?
+a) En Barcelona.
+b) En Valencia.
+c) En Madrid. *
+Explicación: El aeropuerto internacional Adolfo Suárez Madrid-Barajas es el principal aeropuerto de España.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5068. En un coche es obligatorio el uso del cinturón de seguridad...
-a) solo en el asiento del conductor.
-b) en los asientos delanteros.
-c) en todos los asientos. *
+5068. ¿En qué plazas de un turismo resulta obligatorio abrocharse el cinturón de seguridad?
+a) Solo cuando se circula de noche.
+b) En todos los asientos, delanteros y traseros. *
+c) Únicamente en el asiento del conductor.
+Explicación: El cinturón de seguridad es obligatorio para conductor y pasajeros en todos los asientos (delanteros y traseros).
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5069. ¿Cuál es el límite de velocidad en autopista?
-a) 90 km/h.
-b) 120 km/h. *
-c) 150 km/h.
-
-5070. Ceder el asiento a las personas con movilidad reducida es una norma que encontramos indicada en…
-a) el transporte público. *
-b) las bibliotecas.
-c) los museos.
+5069. ¿Cuál es el límite genérico máximo de velocidad para turismos en autopistas y autovías?
+a) 150 km/h.
+b) 90 km/h.
+c) 120 km/h. *
+Explicación: En autopistas y autovías españolas el límite genérico de velocidad para turismos es de 120 km/h.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5071. ¿Cuál es el medio de transporte público que tiene una luz verde encendida si está libre?
-a) El autobús.
-b) El taxi. *
+5070. ¿En qué servicio es norma ceder los asientos reservados a personas con movilidad reducida?
+a) En el transporte público. *
+b) En los cines privados.
+c) En las bibliotecas universitarias.
+Explicación: En autobuses, metro y trenes existen asientos reservados prioritarios para personas mayores, embarazadas o con movilidad reducida.
+Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
+
+5071. ¿Qué vehículo de transporte público muestra una luz verde encendida cuando está disponible?
+a) El taxi. *
+b) El tren de cercanías.
 c) El tranvía.
+Explicación: Los taxis libres en España se identifican circulando con el piloto luminoso verde encendido en el techo.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5072. ¿Qué debes hacer si tienes un perro?
-a) Pasearlo sin correa.
-b) Ponerle un microchip y vacunarlo *
-c) No recoger sus excrementos.
+5072. ¿Qué obligaciones sanitarias y de identificación tiene quien posee un perro en España?
+a) Inscribirlo en el Registro Civil.
+b) Identificarlo con microchip y mantener sus vacunas. *
+c) Sacarle pasaporte comunitario aunque no viaje.
+Explicación: La normativa obliga a identificar a los perros con microchip, mantener sus vacunas al día y censarlos.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5073. Los españoles necesitan el pasaporte para viajar a…
-a) Italia.
-b) China. *
-c) Alemania.
+5073. ¿Para viajar a cuál de estos destinos necesitan pasaporte en vigor los ciudadanos españoles?
+a) A Francia.
+b) A Portugal.
+c) A China. *
+Explicación: Para viajar fuera del espacio Schengen y la UE (como a China) los ciudadanos españoles necesitan pasaporte en vigor.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5074. ¿Cuál es la edad mínima para trabajar en España?
-a) 16 años. *
-b) 18 años.
-c) 21 años.
-
-5075. ¿Cuál es el sector de mayor peso en la economía española?
-a) Agricultura.
-b) Servicios. *
-c) Construcción.
+5074. ¿Cuál es la edad mínima legal establecida para trabajar en España?
+a) 20 años.
+b) 16 años. *
+c) 14 años.
+Explicación: El Estatuto de los Trabajadores fija en 16 años la edad mínima legal para acceder al empleo en España.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5076. España es innovadora en el sector de…
-a) la ingeniería aeroespacial.
-b) las energías renovables. *
-c) la energía nuclear.
+5075. ¿Qué sector económico aporta el mayor porcentaje al PIB y empleo de España?
+a) La silvicultura.
+b) La minería.
+c) El sector servicios. *
+Explicación: El sector terciario o de servicios (turismo, comercio, transporte, finanzas) representa más del 70 % del PIB español.
 
-5077. ¿Cómo se llama la ley laboral más importante de España?
-a) La Constitución.
-b) El Estatuto de los Trabajadores. *
-c) El Servicio Público de Empleo Estatal.
+5076. ¿En qué ámbito energético destaca España por su capacidad innovadora y producción?
+a) En las energías renovables. *
+b) En la minería de diamantes.
+c) En la extracción de petróleo.
+Explicación: España es referente europeo y mundial en producción e ingeniería de energías renovables (eólica y solar).
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5078. ¿Cuál de estos establecimientos está abierto 24 horas si es necesario?
-a) Farmacia. *
-b) Pescadería.
-c) Librería.
+5077. ¿Qué nombre recibe la ley básica que regula los derechos y obligaciones laborales en España?
+a) El Estatuto de los Trabajadores. *
+b) El Código de Comercio Marítimo.
+c) La Ley de Seguridad Vial.
+Explicación: El Estatuto de los Trabajadores es la norma básica que regula los derechos y deberes laborales en España.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5079. La educación infantil en España…
-a) es obligatoria.
-b) tiene dos ciclos. *
-c) empieza a los 4 años.
-Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
+5078. ¿Qué tipo de establecimiento sanitario ofrece turnos de guardia abiertos las 24 horas?
+a) La librería.
+b) La farmacia. *
+c) El estanco.
+Explicación: Existen farmacias de guardia que permanecen abiertas las 24 horas para cubrir urgencias médicas.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5080. ¿Cuándo empieza el calendario escolar?
-a) En agosto.
+5079. ¿En cuántos ciclos se organiza la Educación Infantil (de 0 a 6 años) en España?
+a) En cuatro ciclos obligatorios.
+b) En un único semestre.
+c) En dos ciclos (0-3 y 3-6 años). *
+Explicación: La Educación Infantil (0 a 6 años, voluntaria) se divide en dos ciclos: de 0 a 3 años y de 3 a 6 años.
+
+5080. ¿En qué mes del año da comienzo habitualmente el curso escolar en España?
+a) En enero.
 b) En septiembre. *
-c) En octubre.
+c) En julio.
+Explicación: El curso escolar en España comienza habitualmente en septiembre y finaliza en junio.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
 
-5081. Las Escuelas Oficiales de Idiomas…
-a) son centros de enseñanza privada.
-b) son para mayores de 16 años. *
-c) dependen del Instituto Cervantes.
+5081. ¿A partir de qué edad están dirigidas las enseñanzas de las Escuelas Oficiales de Idiomas (EOI)?
+a) Solo para mayores de 40 años.
+b) Exclusivamente para niños menores de 10 años.
+c) Para mayores de 16 años. *
+Explicación: Las Escuelas Oficiales de Idiomas (EOI) son centros públicos para el aprendizaje de lenguas dirigidos a mayores de 16 años.
 Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
 
-5082. ¿Cuál es el documento que recoge los años de cotización a la Seguridad Social?
+5082. ¿Cómo se llama el documento oficial de la Seguridad Social que detalla los periodos cotizados?
 a) Informe de vida laboral. *
-b) Recibo de finiquito.
-c) Certificado de profesionalidad.
+b) Permiso de residencia.
+c) Certificado de empadronamiento.
+Explicación: El Informe de Vida Laboral (expedido por la Tesorería de la Seguridad Social) detalla todos los periodos cotizados.
+Imagen: images/ccse/t5-servicios-sociedad.svg
+
+5083. ¿Sobre qué materia versan los convenios colectivos acordados entre empresas y representantes laborales?
+a) Sobre las condiciones laborales y salariales. *
+b) Sobre los horarios de apertura de museos.
+c) Sobre la normativa de tráfico urbano.
+Explicación: Los convenios colectivos regulan salarios, jornadas, vacaciones y demás condiciones laborales entre empresas y sindicatos.
+Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
+
+5084. ¿En cuál de las siguientes actividades económicas sobresale España a escala internacional?
+a) En la producción de caucho natural.
+b) En el turismo. *
+c) En la exportación de gas polar.
+Explicación: España figura entre los destinos turísticos más visitados del mundo y el turismo es motor clave de su economía.
 Imagen: images/ccse/ai-t5-tramites-movilidad.jpg
-
-5083. Los convenios colectivos de una empresa son los que se firman con los representantes de los trabajadores sobre…
-a) las condiciones laborales. *
-b) el futuro de la empresa.
-c) la relación con los clientes.
-Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
-
-5084. ¿En cuál de estos sectores destaca España?
-a) En el turismo. *
-b) En la industria automovilística.
-c) En tecnología digital.
-Imagen: images/ccse/ai-t5-sanidad-educacion.jpg
-

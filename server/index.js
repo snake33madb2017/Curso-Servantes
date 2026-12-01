@@ -142,9 +142,26 @@ function createApp() {
   // API REST local
   app.use('/api', createApiRouter(db));
 
-  // Archivos estáticos de la PWA (HTML, CSS, JS, iconos e imágenes originales en public/images/ccse/)
+  // Landing de conversión para redes sociales en `/`
+  app.get('/', (req, res) => {
+    if (req.query.launch || req.query.checkout) {
+      const qs = new URLSearchParams(req.query).toString();
+      return res.redirect(`/app?${qs}`);
+    }
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(path.join(PUBLIC_DIR, 'landing.html'));
+  });
+
+  // PWA CCSE Studio completa en `/app`
+  app.get(['/app', '/app/*'], (_req, res) => {
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  });
+
+  // Archivos estáticos de la PWA (sin interceptar `/` con index.html)
   app.use(
     express.static(PUBLIC_DIR, {
+      index: false,
       maxAge: '1h',
       setHeaders(res, filePath) {
         if (filePath.endsWith('.html')) {
@@ -154,7 +171,7 @@ function createApp() {
     })
   );
 
-  // Fallback SPA para rutas del frontend
+  // Fallback SPA hacia la PWA
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api/')) return next();
     res.sendFile(path.join(PUBLIC_DIR, 'index.html'));

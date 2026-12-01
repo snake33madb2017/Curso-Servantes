@@ -2667,18 +2667,18 @@
     const params = new URLSearchParams(window.location.search);
     const checkoutState = params.get('checkout');
     if (checkoutState === 'success') {
-      window.history.replaceState({}, '', '/');
+      window.history.replaceState({}, '', '/app');
       await loadSavedUser();
       renderCurrentView();
       showToast('Pago completado. Verificando activación del Pack Completo...', 'success');
     } else if (checkoutState === 'cancel') {
-      window.history.replaceState({}, '', '/');
+      window.history.replaceState({}, '', '/app');
       showToast('Pago cancelado. Puedes desbloquear el Pack Completo cuando quieras.', 'info');
     }
 
     const launch = params.get('launch');
     if (launch === 'quick' || launch === 'simulacro' || launch === 'review') {
-      window.history.replaceState({}, '', '/');
+      window.history.replaceState({}, '', '/app');
       startSession(launch);
     }
   });

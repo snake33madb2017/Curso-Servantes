@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
+    "build-original-bank": "node scripts/build-original-bank.js && npm run build-questions && node scripts/import-db.js --replace",
     "extract-pdf": "python scripts/extract-pdf.py",
     "build-questions": "node scripts/build-questions.js",
     "import-db": "node scripts/import-db.js",

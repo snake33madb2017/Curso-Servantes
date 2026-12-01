@@ -2,11 +2,11 @@
   {
     "id": 1001,
     "tarea": 1,
-    "pregunta": "España es…",
+    "pregunta": "¿Cuál es la forma política que establece la Constitución para el Estado español?",
     "opciones": [
-      "una monarquía parlamentaria.",
-      "una república federal.",
-      "una monarquía federal."
+      "Monarquía parlamentaria.",
+      "República parlamentaria.",
+      "Estado confederal."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El artículo 1.3 de la Constitución de 1978 define a España como una monarquía parlamentaria.",
@@ -15,37 +15,37 @@
   {
     "id": 1002,
     "tarea": 1,
-    "pregunta": "La ley fundamental de España se llama…",
+    "pregunta": "¿Qué nombre recibe la norma jurídica suprema del ordenamiento español?",
     "opciones": [
-      "Constitución.",
-      "Ley básica.",
-      "Ordenamiento esencial."
+      "El Código Civil.",
+      "La Constitución.",
+      "El Estatuto General."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La Constitución española de 1978 es la norma suprema del ordenamiento jurídico.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1003,
     "tarea": 1,
-    "pregunta": "Según la Constitución española, la soberanía nacional reside en…",
+    "pregunta": "¿En quién reside la soberanía nacional de acuerdo con la Carta Magna española?",
     "opciones": [
-      "el pueblo español.",
-      "el Gobierno del Estado.",
-      "el Congreso de los Diputados."
+      "En el Consejo de Ministros.",
+      "En el Tribunal Supremo.",
+      "En el pueblo español."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Según el artículo 1.2 de la Constitución, la soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1004,
     "tarea": 1,
-    "pregunta": "El Instituto de las Mujeres es…",
+    "pregunta": "¿Qué naturaleza tiene el Instituto de las Mujeres?",
     "opciones": [
-      "una institución europea.",
-      "un organismo español.",
-      "una ONG."
+      "Es una fundación privada europea.",
+      "Es un organismo público español.",
+      "Es una agencia de Naciones Unidas."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El Instituto de las Mujeres es un organismo autónomo estatal español adscrito al Ministerio de Igualdad.",
@@ -54,24 +54,24 @@
   {
     "id": 1005,
     "tarea": 1,
-    "pregunta": "¿Cuándo puedo hacer los trámites en la sede electrónica?",
+    "pregunta": "¿En qué franja horaria se pueden presentar trámites en la sede electrónica estatal?",
     "opciones": [
-      "En cualquier horario.",
-      "Únicamente por la mañana.",
-      "De lunes a viernes."
+      "Solo en días laborables hasta las 20:00 h.",
+      "Únicamente de lunes a viernes por la mañana.",
+      "Durante las 24 horas de cualquier día."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Las sedes electrónicas de la Administración están disponibles 24 horas al día, todos los días del año.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1006,
     "tarea": 1,
-    "pregunta": "El castellano o español es lengua oficial…",
+    "pregunta": "¿En qué ámbito territorial tiene carácter oficial el idioma castellano o español?",
     "opciones": [
-      "en toda España.",
-      "solo donde no hay otras lenguas.",
-      "en toda la península ibérica."
+      "En todo el territorio de España.",
+      "Exclusivamente en la capital y territorios peninsulares.",
+      "Solo en las comunidades sin lengua propia."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El artículo 3 de la Constitución declara el castellano lengua española oficial en todo el territorio del Estado.",
@@ -80,24 +80,24 @@
   {
     "id": 1007,
     "tarea": 1,
-    "pregunta": "¿Cuál de estas fuerzas de seguridad es de ámbito autonómico?",
+    "pregunta": "¿Cuál de los siguientes cuerpos policiales depende de una comunidad autónoma?",
     "opciones": [
-      "Policía local.",
-      "Guardia Civil.",
-      "Policía Foral de Navarra."
+      "La Policía Foral de Navarra.",
+      "La Guardia Civil.",
+      "La Policía Nacional."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Navarra cuenta con policía autonómica propia (Policía Foral), al igual que Cataluña (Mossos) y País Vasco (Ertzaintza).",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1008,
     "tarea": 1,
-    "pregunta": "¿Qué fuerza de seguridad está en toda España?",
+    "pregunta": "¿Qué cuerpo policial estatal despliega competencias en toda España?",
     "opciones": [
-      "La Policía Foral de Navarra.",
+      "Los Mossos d’Esquadra.",
       "El Cuerpo Nacional de Policía.",
-      "Los Mossos d’Esquadra."
+      "La Policía Local."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La Policía Nacional y la Guardia Civil son Fuerzas y Cuerpos de Seguridad del Estado con ámbito en toda España.",
@@ -106,76 +106,76 @@
   {
     "id": 1009,
     "tarea": 1,
-    "pregunta": "En la Constitución se establece la separación de poderes: el poder ejecutivo, el legislativo y el…",
+    "pregunta": "Además del poder ejecutivo y del legislativo, ¿cuál es el tercer poder constitucional del Estado?",
     "opciones": [
-      "judicial.",
-      "informativo.",
-      "político."
+      "El poder municipal.",
+      "El poder sindical.",
+      "El poder judicial."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Los tres poderes clásicos del Estado son Legislativo (Cortes), Ejecutivo (Gobierno) y Judicial (Jueces y Tribunales).",
     "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1010,
     "tarea": 1,
-    "pregunta": "La bandera de España debe utilizarse…",
+    "pregunta": "¿En qué clase de inmuebles es obligatorio colocar la bandera de España?",
     "opciones": [
-      "solo los días de fiesta oficial.",
-      "en todos los edificios públicos.",
-      "solo en actos del Gobierno español."
+      "Únicamente en los edificios de Madrid.",
+      "En todos los edificios públicos.",
+      "Solo en embajadas y cuarteles."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La bandera de España debe ondear en el exterior y ocupar lugar preferente en el interior de todos los edificios públicos.",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1011,
     "tarea": 1,
-    "pregunta": "¿Quién es el jefe del Estado en España?",
+    "pregunta": "¿Qué figura ostenta la Jefatura del Estado en España?",
     "opciones": [
-      "El presidente del Gobierno.",
-      "El rey.",
-      "El ministro de Economía."
+      "El Presidente del Gobierno.",
+      "El Presidente del Congreso.",
+      "El Rey."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El rey es el Jefe del Estado y símbolo de su unidad y permanencia según el artículo 56 de la Constitución.",
     "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1012,
     "tarea": 1,
-    "pregunta": "La gestión de la sanidad es competencia de…",
+    "pregunta": "¿Qué nivel administrativo gestiona directamente la sanidad pública en España?",
     "opciones": [
-      "el Estado.",
-      "las comunidades autónomas.",
-      "los ayuntamientos."
+      "Las comunidades autónomas.",
+      "Las diputaciones provinciales.",
+      "Los ayuntamientos locales."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Las comunidades autónomas tienen transferida la gestión directa de la sanidad pública y la educación.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1013,
     "tarea": 1,
-    "pregunta": "¿Quién fue el primer presidente del Gobierno de España en democracia?",
+    "pregunta": "¿Qué político encabezó el primer Gobierno democrático español tras las elecciones de 1977?",
     "opciones": [
-      "Mariano Rajoy.",
       "Adolfo Suárez.",
-      "José Luis Rodríguez Zapatero."
+      "Felipe González.",
+      "Leopoldo Calvo-Sotelo."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Adolfo Suárez fue el primer presidente democrático tras las elecciones generales de 1977 durante la Transición.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1014,
     "tarea": 1,
-    "pregunta": "¿Cuál de estos organismos se encarga de interpretar la Constitución?",
+    "pregunta": "¿Qué órgano tiene encomendada la interpretación suprema de la Constitución?",
     "opciones": [
-      "El Poder Constitucional.",
+      "El Consejo de Estado.",
       "El Tribunal Constitucional.",
-      "El Consejo General del Poder Judicial."
+      "La Audiencia Nacional."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El Tribunal Constitucional es el intérprete supremo de la Constitución, independiente del poder judicial ordinario.",
@@ -184,63 +184,63 @@
   {
     "id": 1015,
     "tarea": 1,
-    "pregunta": "¿Quién modera el funcionamiento de las instituciones españolas?",
+    "pregunta": "¿A quién corresponde constitucionalmente arbitrar y moderar el funcionamiento regular de las instituciones?",
     "opciones": [
-      "El presidente del Gobierno.",
-      "El rey.",
-      "El director de la Real Academia Española."
+      "Al Defensor del Pueblo.",
+      "Al Ministro de Justicia.",
+      "Al Rey."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El rey arbitra y modera el funcionamiento regular de las instituciones, sin dirigir la política del Gobierno.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1016,
     "tarea": 1,
-    "pregunta": "¿Cómo se llama la cámara de representación territorial en España?",
+    "pregunta": "¿Qué nombre recibe la cámara parlamentaria de representación territorial?",
     "opciones": [
-      "Senado.",
-      "Diputación permanente.",
-      "Congreso de los Diputados."
+      "La Asamblea Federal.",
+      "El Senado.",
+      "El Congreso de los Diputados."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El Senado es la Cámara Alta y cumple la función constitucional de cámara de representación territorial.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1017,
     "tarea": 1,
-    "pregunta": "¿Qué se necesita para hacer trámites por internet con la Administración?",
+    "pregunta": "¿Qué herramienta digital se exige para identificarse y firmar trámites online con la Administración?",
     "opciones": [
-      "Un pasaporte válido.",
-      "Una firma electrónica.",
-      "Una firma en papel."
+      "Un visado consular vigente.",
+      "Una tarjeta bancaria española.",
+      "Una firma electrónica o certificado digital."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Para acreditar la identidad en la Administración digital se utiliza certificado digital, DNIe o Cl@ve (firma electrónica).",
     "imagen": null
   },
   {
     "id": 1018,
     "tarea": 1,
-    "pregunta": "¿Cómo se aprobó la Constitución?",
+    "pregunta": "¿Mediante qué procedimiento ratificó la ciudadanía española la Constitución de 1978?",
     "opciones": [
-      "Por imposición legal.",
       "Por referéndum.",
-      "Por el Tribunal Constitucional."
+      "Por votación únicamente municipal.",
+      "Por decreto real."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "La Constitución española fue ratificada por el pueblo español en referéndum el 6 de diciembre de 1978.",
-    "imagen": "images/ccse/t1-poderes-estado.svg"
+    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1019,
     "tarea": 1,
-    "pregunta": "¿Cómo se llama la ley más importante de cada comunidad autónoma?",
+    "pregunta": "¿Cómo se denomina la norma institucional básica de cada comunidad autónoma?",
     "opciones": [
       "Estatuto de Autonomía.",
-      "Normativa autonómica.",
-      "Ley de la comunidad."
+      "Carta Provincial.",
+      "Ley Municipal Orgánica."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El Estatuto de Autonomía es la norma institucional básica de cada comunidad autónoma, aprobada como ley orgánica.",
@@ -249,63 +249,63 @@
   {
     "id": 1020,
     "tarea": 1,
-    "pregunta": "Las instalaciones culturales y deportivas públicas son competencia del…",
+    "pregunta": "¿A qué administración corresponde habitualmente gestionar las instalaciones deportivas y culturales locales?",
     "opciones": [
-      "Ayuntamiento.",
-      "Ministerio de Educación, Formación Profesional y Deportes.",
-      "Ministerio de Igualdad."
+      "Al Ministerio del Interior.",
+      "Al Ayuntamiento.",
+      "Al Senado."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Los ayuntamientos gestionan servicios de proximidad como instalaciones deportivas, bibliotecas y centros culturales municipales.",
-    "imagen": "images/ccse/ai-t1-europa-civica.jpg"
+    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1021,
     "tarea": 1,
-    "pregunta": "¿Quién dirige la administración militar de España?",
+    "pregunta": "¿Qué órgano constitucional dirige la Administración militar y la defensa del Estado?",
     "opciones": [
-      "Los ayuntamientos.",
-      "El Gobierno.",
-      "Las Cortes Generales."
+      "El Tribunal Constitucional.",
+      "El Consejo General del Poder Judicial.",
+      "El Gobierno."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Según el artículo 97 de la Constitución, el Gobierno dirige la política interior y exterior y la Administración civil y militar.",
     "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1022,
     "tarea": 1,
-    "pregunta": "¿Qué hay en las Islas Baleares, en vez de diputaciones?",
+    "pregunta": "¿Qué institución insular sustituye a las diputaciones provinciales en las Islas Baleares?",
     "opciones": [
-      "Cabildos.",
-      "Consejos insulares.",
-      "Centros de diputados."
+      "Las Juntas Generales.",
+      "Los Consejos Insulares.",
+      "Los Cabildos."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "En Baleares cada isla tiene su Consejo Insular (en Canarias se llaman Cabildos, y en la Península Diputaciones).",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": null
   },
   {
     "id": 1023,
     "tarea": 1,
-    "pregunta": "¿Qué ciudad tiene más habitantes?",
+    "pregunta": "Entre las grandes urbes españolas, ¿cuál de estas posee mayor número de habitantes?",
     "opciones": [
-      "Sevilla.",
-      "Barcelona.",
-      "Zaragoza."
+      "Zaragoza.",
+      "Bilbao.",
+      "Barcelona."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Barcelona es la segunda ciudad más poblada de España (tras Madrid), superando el millón y medio de habitantes.",
     "imagen": null
   },
   {
     "id": 1024,
     "tarea": 1,
-    "pregunta": "Las Cortes Generales representan…",
+    "pregunta": "¿A quién representan constitucionalmente las Cortes Generales?",
     "opciones": [
-      "al pueblo español.",
-      "a los partidos políticos.",
-      "a los ministros."
+      "Al pueblo español.",
+      "Al poder judicial.",
+      "A los gobiernos autonómicos únicamente."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Las Cortes Generales (Congreso y Senado) representan directamente al pueblo español.",
@@ -314,50 +314,50 @@
   {
     "id": 1025,
     "tarea": 1,
-    "pregunta": "El Congreso de los Diputados y el Senado constituyen el poder…",
+    "pregunta": "¿Qué poder del Estado integran conjuntamente el Congreso de los Diputados y el Senado?",
     "opciones": [
-      "ejecutivo.",
-      "legislativo.",
-      "judicial."
+      "El poder legislativo.",
+      "El poder ejecutivo.",
+      "El poder judicial."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El poder legislativo reside en las Cortes Generales, compuestas por el Congreso de los Diputados y el Senado.",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1026,
     "tarea": 1,
-    "pregunta": "¿Cómo pueden los ciudadanos proponer nuevas leyes al Congreso?",
+    "pregunta": "¿Qué requisito de apoyo ciudadano permite impulsar una iniciativa legislativa popular ante el Congreso?",
     "opciones": [
-      "Reuniendo 500 000 firmas.",
-      "Solicitándolo al rey.",
-      "Creando una asociación."
+      "Reunir 50 000 firmas.",
+      "Recoger un mínimo de 500 000 firmas.",
+      "Contar con el aval de 10 ayuntamientos."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La iniciativa legislativa popular (ILP) exige un mínimo de 500 000 firmas acreditadas ante el Congreso.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1027,
     "tarea": 1,
-    "pregunta": "¿Cuántas comunidades autónomas hay en España?",
+    "pregunta": "¿Por cuántas comunidades autónomas está integrada España?",
     "opciones": [
-      "8.",
-      "17.",
-      "25."
+      "15.",
+      "19.",
+      "17."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Regla clave: 17 Comunidades Autónomas + 2 Ciudades Autónomas (Ceuta y Melilla) = organización territorial de España.",
     "imagen": null
   },
   {
     "id": 1028,
     "tarea": 1,
-    "pregunta": "Los colores de la bandera española son…",
+    "pregunta": "¿Qué dos colores componen las franjas de la bandera española?",
     "opciones": [
-      "blanco y rojo.",
-      "rojo y amarillo.",
-      "amarillo y blanco."
+      "Azul y amarillo.",
+      "Rojo y amarillo.",
+      "Rojo y blanco."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La bandera española consta de tres franjas horizontales: roja, amarilla (de doble anchura) y roja.",
@@ -366,24 +366,24 @@
   {
     "id": 1029,
     "tarea": 1,
-    "pregunta": "¿Dónde está la sede del Gobierno de España?",
+    "pregunta": "¿En qué ciudad se ubica la sede del Gobierno de España?",
     "opciones": [
-      "En Madrid.",
-      "En Barcelona.",
-      "En Sevilla."
+      "En Valencia.",
+      "En Toledo.",
+      "En Madrid."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Madrid es la capital del Estado y sede del Gobierno, las Cortes Generales y la Jefatura del Estado.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1030,
     "tarea": 1,
-    "pregunta": "La bandera azul con 12 estrellas amarillas en círculo es la bandera de…",
+    "pregunta": "¿A qué organización identifica una bandera azul con un círculo de doce estrellas doradas?",
     "opciones": [
-      "la Unión Europea.",
-      "el Parlamento Europeo.",
-      "la Comisión de Europa."
+      "A la Unión Europea.",
+      "A la Organización de las Naciones Unidas.",
+      "A la OTAN."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "La bandera de la Unión Europea es azul con un círculo de 12 estrellas doradas, símbolo de unidad y armonía.",
@@ -392,11 +392,11 @@
   {
     "id": 1031,
     "tarea": 1,
-    "pregunta": "En las elecciones municiales se vota a…",
+    "pregunta": "¿A qué representantes públicos se elige directamente a través de las elecciones municipales?",
     "opciones": [
-      "alcaldes y concejales",
-      "ministros y ministras.",
-      "diputados y senadores."
+      "Alcaldes y concejales.",
+      "Diputados y senadores.",
+      "Consejeros autonómicos y ministros."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "En las elecciones municipales (cada 4 años) se eligen los concejales, quienes a su vez invisten al alcalde.",
@@ -405,63 +405,63 @@
   {
     "id": 1032,
     "tarea": 1,
-    "pregunta": "¿Qué lengua es oficial en el País Vasco?",
+    "pregunta": "Además del castellano, ¿qué lengua tiene rango oficial en el País Vasco?",
     "opciones": [
-      "El bable.",
-      "El aragonés.",
-      "El euskera."
+      "El gallego.",
+      "El euskera.",
+      "El aranés."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El euskera es lengua cooficial junto con el castellano en el País Vasco y en parte de Navarra.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1033,
     "tarea": 1,
-    "pregunta": "Todos los españoles tienen el deber de conocer la lengua…",
+    "pregunta": "De acuerdo con el artículo 3 de la Constitución, ¿qué lengua tienen el deber de conocer todos los españoles?",
     "opciones": [
-      "autonómica del Estado.",
-      "oficial del Estado.",
-      "local del Estado."
+      "Todas las lenguas cooficiales.",
+      "El inglés y el castellano.",
+      "La lengua oficial del Estado (castellano)."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El artículo 3.1 de la Constitución establece el deber de conocer el castellano y el derecho a usarlo.",
-    "imagen": "images/ccse/ai-t1-europa-civica.jpg"
+    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1034,
     "tarea": 1,
-    "pregunta": "El aranés es una lengua cooficial que se habla en un pequeño territorio de…",
+    "pregunta": "¿En qué comunidad autónoma se habla el aranés como lengua cooficial en un pequeño valle?",
     "opciones": [
-      "Cataluña.",
-      "La Rioja.",
-      "Aragón."
+      "En Navarra.",
+      "En Cataluña.",
+      "En Aragón."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El aranés (variante del occitano) es cooficial en el Valle de Arán, situado en la provincia de Lleida (Cataluña).",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1035,
     "tarea": 1,
-    "pregunta": "Las instituciones de una comunidad autónoma son: el consejo de gobierno, el presidente y…",
+    "pregunta": "Junto al presidente y al consejo de gobierno, ¿qué tercera institución integra la organización básica autonómica?",
     "opciones": [
-      "el ayuntamiento.",
-      "la asamblea legislativa.",
-      "la delegación de gobierno."
+      "El tribunal constitucional propio.",
+      "La diputación estatal.",
+      "La asamblea legislativa."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Cada comunidad autónoma se articula en Asamblea Legislativa, Consejo de Gobierno y Presidente autonómico.",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1036,
     "tarea": 1,
-    "pregunta": "¿Cuál de estas opciones es una lengua cooficial en alguna comunidad autónoma?",
+    "pregunta": "¿Cuál de los siguientes idiomas es lengua cooficial en una comunidad autónoma española?",
     "opciones": [
       "El gallego.",
-      "El aragonés.",
-      "El murciano."
+      "El italiano.",
+      "El portugués."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El gallego es lengua cooficial en Galicia junto con el castellano.",
@@ -470,37 +470,37 @@
   {
     "id": 1037,
     "tarea": 1,
-    "pregunta": "¿Qué institución tiene como fin la promoción de la enseñanza de la lengua española y la difusión de la cultura en español?",
+    "pregunta": "¿Qué institución pública promueve internacionalmente la enseñanza del español y la cultura hispánica?",
     "opciones": [
-      "El Instituto Nacional de Administración Pública.",
-      "El Instituto Nacional de Estadística.",
-      "El Instituto Cervantes."
+      "El Instituto Cervantes.",
+      "El Consejo de Estado.",
+      "La Agencia Tributaria."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El Instituto Cervantes es la institución pública creada en 1991 para promover la enseñanza y difusión del español y su cultura.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1038,
     "tarea": 1,
-    "pregunta": "¿Cuál de los siguientes organismos trabaja para conseguir la normalización lingüística?",
+    "pregunta": "¿Qué entidad académica vela históricamente por la unidad y normalización normativa del español?",
     "opciones": [
-      "El Institut Ramon Llull.",
-      "El Instituto Cervantes.",
-      "La Real Academia Española."
+      "El Defensor del Pueblo.",
+      "La Real Academia Española.",
+      "El Instituto Nacional de Estadística."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La Real Academia Española (RAE), fundada en 1713, vela por la unidad y normalización normativa del idioma español.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1039,
     "tarea": 1,
-    "pregunta": "¿Dónde vive el presidente del Gobierno?",
+    "pregunta": "¿Cuál es la residencia oficial del Presidente del Gobierno en Madrid?",
     "opciones": [
-      "En el Palacio Real.",
-      "En el Palacio de la Zarzuela.",
-      "En el Palacio de la Moncloa."
+      "El Palacio de la Zarzuela.",
+      "El Palacio de Oriente.",
+      "El Palacio de la Moncloa."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "Truco: Moncloa = Presidente del Gobierno; Zarzuela = Rey; Palacio Real = actos oficiales.",
@@ -509,50 +509,50 @@
   {
     "id": 1040,
     "tarea": 1,
-    "pregunta": "¿Cuál de los siguientes cuerpos forma parte de las Fuerzas Armadas de España?",
+    "pregunta": "¿Cuál de estos ejércitos forma parte de las Fuerzas Armadas españolas?",
     "opciones": [
-      "La Policía Foral.",
-      "La Guardia Civil.",
-      "El Ejército del Aire."
+      "La Agencia Aduanera.",
+      "El Ejército del Aire.",
+      "La Policía Local."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Las Fuerzas Armadas se componen del Ejército de Tierra, la Armada y el Ejército del Aire y del Espacio.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1041,
     "tarea": 1,
-    "pregunta": "¿Quiénes forman parte del Gobierno?",
+    "pregunta": "Además del Presidente y los vicepresidentes, ¿quiénes componen el Gobierno de España?",
     "opciones": [
-      "Los ministros.",
-      "Los concejales.",
-      "Los alcaldes."
+      "Los magistrados.",
+      "Los alcaldes.",
+      "Los ministros."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Gobierno está formado por el Presidente, los vicepresidentes (en su caso) y los ministros.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1042,
     "tarea": 1,
-    "pregunta": "España es un…",
+    "pregunta": "¿Cómo define el artículo 1.1 de la Constitución el modelo político-jurídico de España?",
     "opciones": [
-      "estado social y democrático de Derecho.",
-      "estado libre asociado.",
-      "estado confederado."
+      "Estado social y democrático de Derecho.",
+      "Estado confesional centralizado.",
+      "Estado federal presidencialista."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El artículo 1.1 de la Constitución constituye a España en un Estado social y democrático de Derecho.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1043,
     "tarea": 1,
-    "pregunta": "¿Cuál de las siguientes siglas corresponde a un partido político?",
+    "pregunta": "¿Cuál de estas siglas identifica a un partido político español?",
     "opciones": [
       "PP.",
-      "PIB.",
-      "UE."
+      "INE.",
+      "BOE."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "PP (Partido Popular) es uno de los principales partidos políticos de ámbito nacional en España.",
@@ -561,37 +561,37 @@
   {
     "id": 1044,
     "tarea": 1,
-    "pregunta": "¿Qué título tiene la futura reina, hija del rey?",
+    "pregunta": "¿Qué título histórico corresponde a la heredera de la Corona española?",
     "opciones": [
+      "Duquesa de Madrid.",
       "Princesa de Asturias.",
-      "Princesa de Aragón.",
-      "Duquesa de Alba."
+      "Infanta de Castilla."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El heredero o heredera de la Corona ostenta históricamente el título de Príncipe o Princesa de Asturias.",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": null
   },
   {
     "id": 1045,
     "tarea": 1,
-    "pregunta": "¿Con qué rey se restaura la democracia en España después del régimen de Franco?",
+    "pregunta": "¿Bajo el reinado de qué monarca se llevó a cabo la Transición democrática tras la dictadura de Franco?",
     "opciones": [
-      "Con Carlos III.",
-      "Con Alfonso XIII.",
-      "Con Juan Carlos I."
+      "Alfonso XIII.",
+      "Felipe V.",
+      "Juan Carlos I."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "Tras la muerte de Franco en 1975, el rey Juan Carlos I impulsó la Transición hacia la democracia y la Constitución de 1978.",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": null
   },
   {
     "id": 1046,
     "tarea": 1,
-    "pregunta": "¿En qué año se aprobó la Constitución española?",
+    "pregunta": "¿En qué año fue aprobada la Constitución española actualmente vigente?",
     "opciones": [
-      "En 1957.",
+      "En 1986.",
       "En 1978.",
-      "En 2001."
+      "En 1975."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Fecha imprescindible: la Constitución española vigente se aprobó en 1978 (6 de diciembre).",
@@ -600,50 +600,50 @@
   {
     "id": 1047,
     "tarea": 1,
-    "pregunta": "¿Cuántas comunidades autónomas tienen su propia bandera?",
+    "pregunta": "¿Cuántas de las comunidades autónomas españolas disponen de bandera propia?",
     "opciones": [
-      "Ninguna.",
-      "Todas.",
-      "Las que tienen una lengua cooficial."
+      "Solo las peninsulares.",
+      "Únicamente las comunidades históricas.",
+      "Todas."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Todas las comunidades autónomas (las 17) tienen bandera propia reconocida en sus Estatutos de Autonomía.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1048,
     "tarea": 1,
-    "pregunta": "¿Qué organismo oficial atiende las quejas de los ciudadanos por el mal funcionamiento de las administraciones?",
+    "pregunta": "¿Qué alto comisionado atiende las reclamaciones ciudadanas por fallos de las administraciones públicas?",
     "opciones": [
-      "La Oficina de Atención al Consumidor.",
-      "La Policía Nacional.",
-      "El Defensor del Pueblo."
+      "El Defensor del Pueblo.",
+      "La Dirección General de Tráfico.",
+      "El Tribunal de Cuentas."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El Defensor del Pueblo tramita de forma gratuita quejas de cualquier ciudadano ante abusos o fallos administrativos.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1049,
     "tarea": 1,
-    "pregunta": "¿Cuántas firmas, como mínimo, deben recoger los ciudadanos para poder presentar una proposición de ley?",
+    "pregunta": "¿Qué número mínimo de firmas ciudadanas exige la ley para presentar una proposición de ley popular?",
     "opciones": [
-      "250 000.",
+      "500 000.",
       "100 000.",
-      "500 000."
+      "250 000."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Dato fijo del art. 87.3 CE: se necesitan al menos 500 000 firmas para presentar una iniciativa legislativa popular.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1050,
     "tarea": 1,
-    "pregunta": "¿A cuál de las siguientes organizaciones internacionales pertenece España?",
+    "pregunta": "¿De cuál de las siguientes organizaciones internacionales forma parte España?",
     "opciones": [
-      "Comunidad de Estados Independientes (CEI).",
+      "Unión Económica Euroasiática (UEE).",
       "Fondo Monetario Internacional (FMI).",
-      "Unión Económica Euroasiática (UEE)."
+      "Comunidad de Estados Independientes (CEI)."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "España es miembro de organismos internacionales como la ONU, UE, OTAN, OCDE y el Fondo Monetario Internacional (FMI).",
@@ -652,11 +652,11 @@
   {
     "id": 1051,
     "tarea": 1,
-    "pregunta": "En la organización de la Administración se distinguen tres niveles: central, autonómica y…",
+    "pregunta": "Junto a la Administración central y la autonómica, ¿cuál es el tercer nivel administrativo en España?",
     "opciones": [
-      "estatal.",
-      "regional.",
-      "local."
+      "La Administración judicial.",
+      "La Administración parlamentaria.",
+      "La Administración local."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "La Administración pública española se divide en tres niveles: Administración General del Estado (central), autonómica y local.",
@@ -665,37 +665,37 @@
   {
     "id": 1052,
     "tarea": 1,
-    "pregunta": "El poder legislativo corresponde...",
+    "pregunta": "¿Qué representantes públicos ejercen la potestad legislativa a nivel estatal?",
     "opciones": [
-      "al presidente y los ministros.",
-      "a los jueces y magistrados.",
-      "a los diputados y senadores."
+      "Los ministros y secretarios de Estado.",
+      "Los diputados y senadores.",
+      "Los jueces y fiscales."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Diputados (Congreso) y senadores (Senado) ejercen la potestad legislativa elaborando y aprobando las leyes.",
-    "imagen": "images/ccse/t1-poderes-estado.svg"
+    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1053,
     "tarea": 1,
-    "pregunta": "¿Dónde vive el rey?",
+    "pregunta": "¿En qué palacio madrileño tiene su residencia oficial el Rey de España?",
     "opciones": [
-      "En el Palacio de la Moneda.",
-      "En el Palacio de la Zarzuela.",
-      "En el Palacio de la Moncloa."
+      "En el Palacio del Senado.",
+      "En el Palacio de la Moncloa.",
+      "En el Palacio de la Zarzuela."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Palacio de la Zarzuela (Madrid) es la residencia oficial del rey Felipe VI y la Familia Real.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1054,
     "tarea": 1,
-    "pregunta": "El nombre oficial del parlamento español es…",
+    "pregunta": "¿Qué denominación oficial recibe el Parlamento español?",
     "opciones": [
       "Cortes Generales.",
-      "Congreso de los Diputados.",
-      "Senado."
+      "Consejo Federal.",
+      "Asamblea Nacional."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El Parlamento español recibe el nombre oficial de Cortes Generales (Congreso + Senado).",
@@ -704,76 +704,76 @@
   {
     "id": 1055,
     "tarea": 1,
-    "pregunta": "El Instituto de Comercio Exterior de España, el Instituto de las Mujeres y la Dirección General de Tráfico…",
+    "pregunta": "¿De qué estructura dependen organismos como la DGT, el ICEX o el Instituto de las Mujeres?",
     "opciones": [
-      "son organismos autónomos.",
-      "dependen de ministerios.",
-      "son organismos internacionales."
+      "De distintos ministerios del Gobierno.",
+      "Directamente del Tribunal Supremo.",
+      "De los ayuntamientos provinciales."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "ICEX, Instituto de las Mujeres y DGT son organismos públicos dependientes de distintos ministerios estatales.",
-    "imagen": "images/ccse/ai-t1-europa-civica.jpg"
+    "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1056,
     "tarea": 1,
-    "pregunta": "¿Quién puede reinar en España?",
+    "pregunta": "Según las reglas constitucionales de sucesión a la Corona española, ¿quién puede llegar a reinar?",
     "opciones": [
-      "Solo los hombres.",
-      "Solo las mujeres.",
-      "Tanto los hombres como las mujeres."
+      "Exclusivamente varones.",
+      "Tanto hombres como mujeres.",
+      "Solo personas elegidas por el Senado."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La Constitución permite reinar tanto a hombres como a mujeres en la línea de sucesión de la Corona.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1057,
     "tarea": 1,
-    "pregunta": "El Tribunal de Cuentas depende de…",
+    "pregunta": "¿De qué institución constitucional depende directamente el Tribunal de Cuentas?",
     "opciones": [
-      "la Presidencia del Gobierno.",
-      "las Cortes Generales.",
-      "el Ministerio de Hacienda."
+      "Del Ministerio de Economía.",
+      "De los gobiernos autonómicos.",
+      "De las Cortes Generales."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Tribunal de Cuentas es el supremo órgano fiscalizador de las cuentas del Estado y depende directamente de las Cortes Generales.",
     "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1058,
     "tarea": 1,
-    "pregunta": "¿Quién es la tercera autoridad del Estado, después del rey y el presidente del Gobierno?",
+    "pregunta": "Tras el Rey y el Presidente del Gobierno, ¿quién ocupa el tercer puesto protocolario del Estado?",
     "opciones": [
-      "El presidente del Senado.",
-      "El ministro de Economía.",
-      "El presidente del Congreso de los Diputados."
+      "El Alcalde de Madrid.",
+      "El Presidente del Congreso de los Diputados.",
+      "El Presidente del Tribunal Supremo."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Orden protocolario del Estado: 1.º Rey, 2.º Presidente del Gobierno, 3.º Presidente del Congreso de los Diputados.",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1059,
     "tarea": 1,
-    "pregunta": "¿Qué lengua cooficial se habla en las Islas Baleares?",
+    "pregunta": "¿Qué idioma es lengua cooficial junto al castellano en las Islas Baleares?",
     "opciones": [
-      "Gallego.",
-      "Catalán.",
-      "Euskera."
+      "El gallego.",
+      "El euskera.",
+      "El catalán."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "En las Islas Baleares el catalán es lengua cooficial junto con el castellano.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1060,
     "tarea": 1,
-    "pregunta": "La Constitución defiende valores tales como la libertad, la igualdad, el pluralismo político y…",
+    "pregunta": "Junto a libertad, igualdad y pluralismo político, ¿qué cuarto valor superior proclama el artículo 1 de la Constitución?",
     "opciones": [
-      "la justicia.",
-      "la solidaridad.",
-      "la fraternidad."
+      "La justicia.",
+      "La obligatoriedad del voto.",
+      "La centralización."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Los cuatro valores superiores del art. 1.1 CE son: libertad, justicia, igualdad y pluralismo político.",
@@ -782,24 +782,24 @@
   {
     "id": 1061,
     "tarea": 1,
-    "pregunta": "Cuando una ley ya está aprobada, ¿qué necesita para poder aplicarse?",
+    "pregunta": "Una vez aprobada una ley parlamentaria, ¿qué suele requerirse para detallar su aplicación práctica?",
     "opciones": [
-      "Nada.",
-      "Normas que la desarrollen.",
-      "Ser revisada por el Parlamento."
+      "Normas reglamentarias que la desarrollen.",
+      "Un segundo referéndum ciudadano.",
+      "La firma de todos los ayuntamientos."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Tras aprobarse una ley en las Cortes, suele requerir reglamentos o normas de desarrollo para su aplicación práctica.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1062,
     "tarea": 1,
-    "pregunta": "¿Cuántos habitantes hay en España?",
+    "pregunta": "¿Qué cifra se aproxima más a la población total actual de España?",
     "opciones": [
-      "95 millones.",
-      "49 millones.",
-      "67 millones."
+      "Unos 28 millones de habitantes.",
+      "Unos 49 millones de habitantes.",
+      "Unos 72 millones de habitantes."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La población actual de España ronda los 49 millones de habitantes según el padrón del INE.",
@@ -808,24 +808,24 @@
   {
     "id": 1063,
     "tarea": 1,
-    "pregunta": "¿Cuál de estos es un órgano consultivo del Gobierno de España?",
+    "pregunta": "¿Cuál de estas instituciones actúa como órgano supremo consultivo del Gobierno?",
     "opciones": [
-      "El Parlamento Europeo.",
-      "El Consejo de Estado.",
-      "El Tribunal Constitucional."
+      "El Tribunal Constitucional.",
+      "El Instituto Cervantes.",
+      "El Consejo de Estado."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Consejo de Estado es el supremo órgano consultivo del Gobierno (emite dictámenes no vinculantes).",
     "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1064,
     "tarea": 1,
-    "pregunta": "¿Quién dirige la política interior y exterior de España?",
+    "pregunta": "¿Qué órgano constitucional asume la dirección de la política interior y exterior del país?",
     "opciones": [
-      "El rey.",
+      "El Tribunal de Cuentas.",
       "El Gobierno.",
-      "El Congreso de los Diputados."
+      "El Senado."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El Gobierno es el titular del poder ejecutivo y dirige tanto la política interior como la política exterior.",
@@ -834,11 +834,11 @@
   {
     "id": 1065,
     "tarea": 1,
-    "pregunta": "El Defensor del Pueblo depende de…",
+    "pregunta": "¿Ante qué institución parlamentaria rinde cuentas el Defensor del Pueblo?",
     "opciones": [
-      "el Consejo de Ministros.",
-      "el Tribunal de Cuentas.",
-      "las Cortes Generales."
+      "Ante las diputaciones provinciales.",
+      "Ante el Consejo de Ministros.",
+      "Ante las Cortes Generales."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "El Defensor del Pueblo es el alto comisionado designado por las Cortes Generales para defender los derechos fundamentales.",
@@ -847,11 +847,11 @@
   {
     "id": 1066,
     "tarea": 1,
-    "pregunta": "El Instituto Etxepare tiene como misión la difusión del…",
+    "pregunta": "¿Qué lengua y cultura promueve internacionalmente el Instituto Etxepare?",
     "opciones": [
-      "euskera y la cultura vasca.",
-      "bable y la cultura cántabra.",
-      "gallego y la cultura galaica."
+      "El euskera y la cultura vasca.",
+      "El catalán y la cultura balear.",
+      "El gallego y la cultura gallega."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El Instituto Vasco Etxepare promueve internacionalmente la lengua euskera y la cultura vasca.",
@@ -860,24 +860,24 @@
   {
     "id": 1067,
     "tarea": 1,
-    "pregunta": "¿Cuál de estas ciudades se encuentra entre las 10 más pobladas de España?",
+    "pregunta": "¿Cuál de estas ciudades figura entre las diez más pobladas de España?",
     "opciones": [
-      "Cádiz.",
       "Málaga.",
-      "Albacete."
+      "Segovia.",
+      "Teruel."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Málaga figura entre las 6 ciudades más pobladas de España (junto a Madrid, Barcelona, Valencia, Sevilla y Zaragoza).",
     "imagen": null
   },
   {
     "id": 1068,
     "tarea": 1,
-    "pregunta": "¿Quién puede realizar trámites en línea ante la Administración Pública?",
+    "pregunta": "¿Quién está habilitado para gestionar trámites electrónicos ante las Administraciones Públicas?",
     "opciones": [
-      "Jueces y magistrados.",
+      "Exclusivamente los funcionarios públicos.",
       "Cualquier ciudadano.",
-      "Abogados colegiados."
+      "Solo personas con título universitario."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Cualquier ciudadano con identificación digital puede realizar trámites electrónicos ante la Administración Pública.",
@@ -886,22 +886,22 @@
   {
     "id": 1069,
     "tarea": 1,
-    "pregunta": "¿Cómo se llama el rey de España?",
+    "pregunta": "¿Cómo se llama el actual monarca y Jefe del Estado español?",
     "opciones": [
-      "Juan Carlos I.",
-      "Felipe VI.",
-      "Alfonso XIII."
+      "Juan Carlos II.",
+      "Carlos V.",
+      "Felipe VI."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Felipe VI es el actual jefe del Estado y rey de España desde su proclamación en junio de 2014.",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1070,
     "tarea": 1,
-    "pregunta": "¿Cómo se llama el órgano de gobierno de los jueces y magistrados?",
+    "pregunta": "¿Qué nombre recibe el órgano de gobierno propio de jueces y magistrados?",
     "opciones": [
-      "Tribunal Supremo.",
+      "Ministerio Fiscal.",
       "Consejo General del Poder Judicial.",
       "Consejo de Estado."
     ],
@@ -912,24 +912,24 @@
   {
     "id": 1071,
     "tarea": 1,
-    "pregunta": "¿Quién aprueba los presupuestos generales del Estado?",
+    "pregunta": "¿Qué institución tiene la potestad de aprobar los Presupuestos Generales del Estado?",
     "opciones": [
-      "Las Cortes Generales.",
-      "El Tribunal de Cuentas.",
-      "El Gobierno de España."
+      "El Tribunal Supremo.",
+      "El Banco de España.",
+      "Las Cortes Generales."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Gobierno elabora el proyecto de Presupuestos Generales del Estado, pero son las Cortes Generales quienes los aprueban.",
     "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1072,
     "tarea": 1,
-    "pregunta": "La Constitución española es…",
+    "pregunta": "¿Qué rango ocupa la Constitución dentro del sistema legal español?",
     "opciones": [
-      "la ley fundamental.",
-      "parte de otra ley.",
-      "una ley secundaria."
+      "Es la ley fundamental del Estado.",
+      "Es un tratado autonómico.",
+      "Es un reglamento administrativo."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "La Constitución es la ley fundamental de España a la que quedan sujetos ciudadanos y poderes públicos.",
@@ -938,11 +938,11 @@
   {
     "id": 1073,
     "tarea": 1,
-    "pregunta": "Las Cortes Generales están compuestas por el Senado y…",
+    "pregunta": "Además del Senado, ¿qué otra cámara integra las Cortes Generales?",
     "opciones": [
-      "el Congreso de los Diputados.",
-      "el Tribunal Supremo.",
-      "el Consejo de Estado."
+      "El Congreso de los Diputados.",
+      "El Consejo de Ministros.",
+      "La Junta Electoral Central."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Las Cortes Generales son bicamerales: Congreso de los Diputados (Cámara Baja) y Senado (Cámara Alta).",
@@ -951,11 +951,11 @@
   {
     "id": 1074,
     "tarea": 1,
-    "pregunta": "¿Quién elabora las leyes?",
+    "pregunta": "¿Cuál de los tres poderes del Estado tiene la función de elaborar y aprobar las leyes?",
     "opciones": [
-      "El poder ejecutivo.",
+      "El poder judicial.",
       "El poder legislativo.",
-      "El poder judicial."
+      "El poder ejecutivo."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El poder legislativo (Cortes Generales a nivel estatal y parlamentos autonómicos) es quien elabora las leyes.",
@@ -964,102 +964,102 @@
   {
     "id": 1075,
     "tarea": 1,
-    "pregunta": "La defensa de la integridad territorial de España corresponde a…",
+    "pregunta": "¿Qué institución tiene asignada constitucionalmente la defensa de la integridad territorial de España?",
     "opciones": [
-      "la Policía Nacional y la Guardia Civil.",
-      "las Fuerzas Armadas.",
-      "la Policía Nacional y las policías autonómicas."
+      "La Policía Local.",
+      "El Tribunal Constitucional.",
+      "Las Fuerzas Armadas."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Según el artículo 8 CE, las Fuerzas Armadas garantizan la soberanía, independencia e integridad territorial de España.",
-    "imagen": "images/ccse/ai-t1-europa-civica.jpg"
+    "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1076,
     "tarea": 1,
-    "pregunta": "El Ejército español participa desde 1989 en misiones de paz de la…",
+    "pregunta": "¿Bajo el mandato de qué organismo internacional participa el Ejército español en misiones de paz desde 1989?",
     "opciones": [
-      "Organización de Estados Iberoamericanos (OEI).",
-      "Unión Europea Occidental (UEO).",
-      "Organización de las Naciones Unidas (ONU)."
+      "La Liga Árabe.",
+      "La Organización de las Naciones Unidas (ONU).",
+      "La Organización Mundial del Comercio (OMC)."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Desde 1989, las Fuerzas Armadas españolas colaboran en misiones internacionales de paz bajo mandato de la ONU.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1077,
     "tarea": 1,
-    "pregunta": "¿Quién vigila puertos y aeropuertos, fronteras y costas?",
+    "pregunta": "¿Qué cuerpo estatal tiene competencias en costas, fronteras, puertos y aeropuertos?",
     "opciones": [
-      "La Guardia Civil.",
-      "La Policía local.",
-      "La Policía Nacional."
+      "La Ertzaintza.",
+      "La Policía Municipal.",
+      "La Guardia Civil."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La Guardia Civil tiene competencias en fronteras, costas, puertos, aeropuertos, carreteras y resguardo fiscal.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1078,
     "tarea": 1,
-    "pregunta": "¿Quién hace el control de pasaportes en las fronteras de España?",
+    "pregunta": "¿Qué cuerpo de seguridad realiza el control documental de pasaportes en las fronteras españolas?",
     "opciones": [
-      "La Guardia Civil.",
-      "La Policía local.",
-      "La Policía Nacional."
+      "La Policía Nacional.",
+      "El Ejército de Tierra.",
+      "La Policía Local."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "La Policía Nacional ejerce el control de entrada y salida de pasaportes y documentación en fronteras.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1079,
     "tarea": 1,
-    "pregunta": "¿Cuál de los siguientes políticos ha sido presidente del Gobierno en España?",
+    "pregunta": "¿Cuál de los siguientes dirigentes ejerció el cargo de Presidente del Gobierno de España?",
     "opciones": [
-      "Manuel Fraga.",
       "José María Aznar.",
-      "Yolanda Díaz."
+      "Manuel de Falla.",
+      "Vicente Aleixandre."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "José María Aznar presidió el Gobierno de España entre 1996 y 2004.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1080,
     "tarea": 1,
-    "pregunta": "¿Cómo se llama la policía autonómica de Cataluña?",
+    "pregunta": "¿Qué denominación recibe la policía autonómica de Cataluña?",
     "opciones": [
-      "Guardia Civil.",
       "Ertzaintza.",
-      "Mossos d'Esquadra."
+      "Mossos d’Esquadra.",
+      "Policía Foral."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Los Mossos d'Esquadra constituyen la policía autonómica de la Generalitat de Cataluña.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1081,
     "tarea": 1,
-    "pregunta": "¿Cómo se llama la policía autonómica del País Vasco?",
+    "pregunta": "¿Cuál es el nombre de la policía autonómica del País Vasco?",
     "opciones": [
-      "Ertzaintza.",
-      "Guardia Civil.",
-      "Mossos d'Esquadra."
+      "Mossos d’Esquadra.",
+      "Guardia Urbana.",
+      "Ertzaintza."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La Ertzaintza es el cuerpo de policía autonómica del País Vasco.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1082,
     "tarea": 1,
-    "pregunta": "¿Desde qué año es rey Felipe VI?",
+    "pregunta": "¿En qué año accedió al trono el rey Felipe VI?",
     "opciones": [
-      "Desde 1975.",
-      "Desde 2014.",
-      "Desde 2020."
+      "En 2019.",
+      "En 2014.",
+      "En 2004."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Felipe VI fue proclamado rey ante las Cortes Generales el 19 de junio de 2014 tras la abdicación de Juan Carlos I.",
@@ -1068,10 +1068,10 @@
   {
     "id": 1083,
     "tarea": 1,
-    "pregunta": "¿Quién regula el tráfico en los pueblos y ciudades?",
+    "pregunta": "¿Qué cuerpo policial ordena habitualmente la circulación dentro de pueblos y ciudades?",
     "opciones": [
-      "La Guardia Civil.",
-      "Protección Civil.",
+      "La Policía Foral estatal.",
+      "La Armada Española.",
       "La Policía Local."
     ],
     "respuesta_correcta": 2,
@@ -1081,24 +1081,24 @@
   {
     "id": 1084,
     "tarea": 1,
-    "pregunta": "¿Quién puede presentar una queja al Defensor del Pueblo?",
+    "pregunta": "¿Quién está legitimado para presentar una queja gratuita ante el Defensor del Pueblo?",
     "opciones": [
-      "Solo los ciudadanos legalmente residentes.",
-      "Solo los españoles mayores de 18 años.",
-      "Todos los ciudadanos, españoles o extranjeros."
+      "Cualquier ciudadano, sea español o extranjero.",
+      "Únicamente abogados colegiados.",
+      "Solo ciudadanos españoles mayores de 25 años."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Cualquier persona, española o extranjera, mayor o menor de edad, puede presentar quejas ante el Defensor del Pueblo.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1085,
     "tarea": 1,
-    "pregunta": "En España el voto en las elecciones es…",
+    "pregunta": "¿Qué naturaleza jurídica tiene la participación mediante el voto en las elecciones españolas?",
     "opciones": [
-      "un derecho.",
-      "un deber.",
-      "una obligación."
+      "Es un derecho voluntario.",
+      "Es una obligación sancionada con multa.",
+      "Es un privilegio reservado a propietarios."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "En España votar es un derecho fundamental de participación política, pero no es obligatorio.",
@@ -1107,89 +1107,89 @@
   {
     "id": 1086,
     "tarea": 1,
-    "pregunta": "¿Quién vigila el tráfico en las carreteras?",
+    "pregunta": "¿Qué cuerpo de seguridad vigila principalmente el tráfico en las carreteras interurbanas?",
     "opciones": [
+      "La Policía Local.",
       "La Guardia Civil.",
-      "La Policía Nacional.",
-      "El Ejército de Tierra."
+      "El Defensor del Pueblo."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La Agrupación de Tráfico de la Guardia Civil vigila las carreteras interurbanas y autopistas estatales.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1087,
     "tarea": 1,
-    "pregunta": "¿Qué organismo se encarga de recaudar los impuestos?",
+    "pregunta": "¿Qué organismo estatal gestiona y recauda los tributos en España?",
     "opciones": [
-      "El Tribunal de Cuentas.",
-      "La Agencia Tributaria.",
-      "El Consejo Económico y Social."
+      "El Instituto Nacional de Estadística.",
+      "El Registro Civil.",
+      "La Agencia Tributaria."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La Agencia Estatal de Administración Tributaria (AEAT) gestiona y recauda los impuestos estatales.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1088,
     "tarea": 1,
-    "pregunta": "¿Dónde se publican las leyes nacionales?",
+    "pregunta": "¿En qué diario oficial se publican las leyes nacionales para su entrada en vigor?",
     "opciones": [
-      "En el boletín del Instituto Nacional de Estadística (INE).",
-      "En el Portal de la Administración Electrónica (PAe).",
-      "En el Boletín Oficial del Estado (BOE)."
+      "En el boletín de cada ayuntamiento.",
+      "En el Boletín Oficial del Estado (BOE).",
+      "En la prensa diaria privada."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Las leyes nacionales entran en vigor tras su publicación oficial en el Boletín Oficial del Estado (BOE).",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1089,
     "tarea": 1,
-    "pregunta": "¿Cómo se llaman los órganos de gobierno que solo existen en Canarias?",
+    "pregunta": "¿Cómo se denominan los órganos propios de gobierno de cada isla en Canarias?",
     "opciones": [
-      "Cabildos.",
-      "Consejos insulares.",
-      "Diputaciones."
+      "Diputaciones Forales.",
+      "Consejos Insulares.",
+      "Cabildos."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Truco islas: Cabildos = Canarias; Consejos Insulares = Baleares.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1090,
     "tarea": 1,
-    "pregunta": "¿Cuál de estos trámites administrativos puede realizarse en la sede electrónica?",
+    "pregunta": "¿Cuál de estas gestiones puede efectuarse de forma telemática en la sede electrónica?",
     "opciones": [
-      "Tramitar el DNI.",
-      "Renovar el pasaporte.",
-      "Pagar los impuestos."
+      "Pagar impuestos y tasas.",
+      "Renovar físicamente las huellas del DNI.",
+      "Examinarse de conducir en circuito."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "La sede electrónica permite pagar impuestos, pedir certificados y presentar escritos sin acudir presencialmente.",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1091,
     "tarea": 1,
-    "pregunta": "¿Cuál es el número de teléfono de información de la Administración General del Estado?",
+    "pregunta": "¿Qué teléfono ofrece información general sobre la Administración General del Estado?",
     "opciones": [
-      "010.",
       "060.",
-      "091."
+      "112.",
+      "016."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Teléfonos clave: 060 = Administración General del Estado; 112 = Emergencias; 016 = Violencia de género.",
     "imagen": null
   },
   {
     "id": 1092,
     "tarea": 1,
-    "pregunta": "España está organizada en…",
+    "pregunta": "¿En qué grandes entidades territoriales autogobernadas se organiza políticamente España?",
     "opciones": [
-      "cantones.",
-      "comunidades autónomas.",
-      "estados federales."
+      "En cantones federales.",
+      "En comunidades autónomas.",
+      "En departamentos centralizados."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La Constitución organiza territorialmente el Estado en municipios, provincias y las comunidades autónomas.",
@@ -1198,76 +1198,76 @@
   {
     "id": 1093,
     "tarea": 1,
-    "pregunta": "¿Cuántos partidos políticos hay en España?",
+    "pregunta": "¿Cómo se caracteriza el sistema de partidos políticos existente en España?",
     "opciones": [
-      "Ninguno.",
-      "Uno.",
-      "Muchos."
+      "Solo se permite un partido único.",
+      "Únicamente se autorizan dos partidos por ley.",
+      "Existen muchos partidos (pluripartidismo)."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "España cuenta con un sistema pluripartidista con numerosos partidos políticos de ámbito estatal y autonómico.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1094,
     "tarea": 1,
-    "pregunta": "¿Dónde tiene lugar la investidura del presidente del Gobierno?",
+    "pregunta": "¿En qué cámara parlamentaria se celebra el debate y votación de investidura del Presidente del Gobierno?",
     "opciones": [
-      "En el Palacio de la Moncloa.",
+      "En el Tribunal Constitucional.",
       "En el Congreso de los Diputados.",
       "En el Senado."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El Congreso de los Diputados vota la investidura del Presidente del Gobierno tras las elecciones generales.",
-    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
+    "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1095,
     "tarea": 1,
-    "pregunta": "¿Quién tiene el mando supremo de las Fuerzas Armadas?",
+    "pregunta": "¿Quién ostenta simbólicamente el mando supremo de las Fuerzas Armadas según la Constitución?",
     "opciones": [
-      "El rey.",
-      "El presidente del Gobierno.",
-      "El ministro de Defensa."
+      "El Defensor del Pueblo.",
+      "El Presidente del Senado.",
+      "El Rey."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El artículo 62.h de la Constitución atribuye simbólicamente al rey el mando supremo de las Fuerzas Armadas.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1096,
     "tarea": 1,
-    "pregunta": "¿Quién es el representante del Estado en una comunidad autónoma?",
+    "pregunta": "¿Qué cargo representa a la Administración General del Estado en cada comunidad autónoma?",
     "opciones": [
-      "El presidente de la comunidad autónoma.",
-      "El delegado del Gobierno.",
-      "El presidente de la Asamblea autonómica."
+      "El Delegado del Gobierno.",
+      "El Consejero autonómico de Justicia.",
+      "El Alcalde de la capital."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El Delegado del Gobierno dirige la Administración del Estado en cada comunidad autónoma y la coordina con la autonómica.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1097,
     "tarea": 1,
-    "pregunta": "¿Cuántas provincias hay en España?",
+    "pregunta": "¿En cuántas provincias se estructura el territorio de España?",
     "opciones": [
-      "45.",
       "50.",
-      "55."
+      "42.",
+      "58."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Dato fijo: España tiene exactamente 50 provincias (más las 2 ciudades autónomas de Ceuta y Melilla).",
     "imagen": null
   },
   {
     "id": 1098,
     "tarea": 1,
-    "pregunta": "La enseñanza de las lenguas cooficiales es competencia…",
+    "pregunta": "¿Qué administración tiene competencia sobre la enseñanza de las lenguas cooficiales?",
     "opciones": [
-      "del Estado.",
-      "de la comunidad autónoma.",
-      "de la provincia."
+      "Exclusivamente los ayuntamientos.",
+      "La comunidad autónoma correspondiente.",
+      "La Unión Europea."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Las comunidades autónomas con lengua propia regulan y garantizan su enseñanza junto con el castellano.",
@@ -1276,63 +1276,63 @@
   {
     "id": 1099,
     "tarea": 1,
-    "pregunta": "El poder ejecutivo corresponde…",
+    "pregunta": "¿A qué órgano corresponde ejercer el poder ejecutivo estatal?",
     "opciones": [
-      "al Gobierno del Estado.",
-      "al Congreso y al Senado.",
-      "a los jueces y magistrados."
+      "Al Tribunal Supremo.",
+      "Al Congreso de los Diputados.",
+      "Al Gobierno del Estado."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Gobierno del Estado ejerce la función ejecutiva y la potestad reglamentaria según el artículo 97 CE.",
     "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1100,
     "tarea": 1,
-    "pregunta": "¿Cuántas cámaras hay en el Parlamento español?",
+    "pregunta": "¿Cuántas cámaras componen el Parlamento español (Cortes Generales)?",
     "opciones": [
-      "Una.",
+      "Tres.",
       "Dos.",
-      "Tres."
+      "Una."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El Parlamento español (Cortes Generales) consta de dos cámaras: Congreso de los Diputados y Senado.",
-    "imagen": null
+    "imagen": "images/ccse/t1-poderes-estado.svg"
   },
   {
     "id": 1101,
     "tarea": 1,
-    "pregunta": "El suministro de agua y el alumbrado de las ciudades es competencia de…",
+    "pregunta": "¿Qué administración gestiona el alumbrado público y el abastecimiento de agua en las localidades?",
     "opciones": [
-      "el ayuntamiento.",
-      "el Gobierno autonómico.",
-      "el Ministerio de Obras Públicas y Urbanismo."
+      "El Ministerio de Defensa.",
+      "El Senado.",
+      "El Ayuntamiento."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Alumbrado público, recogida de residuos y abastecimiento de agua son competencias básicas del Ayuntamiento.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1102,
     "tarea": 1,
-    "pregunta": "En materias como nacionalidad, inmigración, emigración o extranjería solo tiene competencia…",
+    "pregunta": "¿Quién posee la competencia exclusiva en materia de nacionalidad, inmigración y extranjería?",
     "opciones": [
-      "el Estado.",
-      "las comunidades autónomas.",
-      "los ayuntamientos."
+      "El Estado.",
+      "Las diputaciones provinciales.",
+      "Las comunidades autónomas."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Según el art. 149.1.2 CE, nacionalidad, inmigración y extranjería son competencia exclusiva del Estado.",
-    "imagen": "images/ccse/ai-t1-europa-civica.jpg"
+    "imagen": null
   },
   {
     "id": 1103,
     "tarea": 1,
-    "pregunta": "¿Cuántas mujeres han sido presidentas de Gobierno en España?",
+    "pregunta": "¿Cuántas mujeres han presidido el Gobierno de España desde la aprobación de la Constitución?",
     "opciones": [
-      "Ninguna.",
-      "Una.",
-      "Dos."
+      "Ninguna hasta el momento.",
+      "Dos.",
+      "Cuatro."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Hasta la fecha ninguna mujer ha ocupado la Presidencia del Gobierno de España, aunque sí vicepresidencias.",
@@ -1341,76 +1341,76 @@
   {
     "id": 1104,
     "tarea": 1,
-    "pregunta": "Las relaciones internacionales son competencia de…",
+    "pregunta": "¿Qué nivel territorial ostenta la competencia exclusiva en relaciones internacionales?",
     "opciones": [
-      "el Estado.",
-      "las comunidades autónomas.",
-      "los ayuntamientos."
+      "Los municipios.",
+      "El Estado.",
+      "Las comunidades autónomas."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Las relaciones internacionales y tratados exteriores son competencia exclusiva del Estado (art. 149.1.3 CE).",
     "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1105,
     "tarea": 1,
-    "pregunta": "El Ayuntamiento está formado por el alcalde y…",
+    "pregunta": "Además del alcalde, ¿quiénes forman parte de la corporación del Ayuntamiento?",
     "opciones": [
-      "los concejales.",
-      "los diputados.",
-      "los senadores."
+      "Los senadores.",
+      "Los magistrados.",
+      "Los concejales."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Ayuntamiento (gobierno municipal) se integra por el alcalde y los concejales elegidos por los vecinos.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1106,
     "tarea": 1,
-    "pregunta": "¿Quiénes forman el gobierno de las comunidades autónomas?",
+    "pregunta": "¿Qué cargos integran el ejecutivo de una comunidad autónoma?",
     "opciones": [
-      "El presidente y los ministros.",
-      "El alcalde y los concejales.",
-      "El presidente y los consejeros."
+      "El rey y los ministros.",
+      "El presidente autonómico y los consejeros.",
+      "El alcalde y los concejales."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El ejecutivo autonómico está formado por el Presidente de la comunidad y los consejeros (equivalentes a ministros).",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1107,
     "tarea": 1,
-    "pregunta": "¿Cuál es el órgano de gobierno en los municipios?",
+    "pregunta": "¿Cómo se llama la institución encargada del gobierno y administración de cada municipio?",
     "opciones": [
-      "El ayuntamiento.",
-      "La diputación.",
-      "El cabildo."
+      "La Audiencia Provincial.",
+      "El Parlamento autonómico.",
+      "El Ayuntamiento."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Ayuntamiento es el órgano de gobierno y administración de cada municipio.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1108,
     "tarea": 1,
-    "pregunta": "¿Cómo se llaman los órganos de gobierno de las provincias españolas?",
+    "pregunta": "¿Qué nombre reciben los órganos de gobierno de las provincias de régimen común?",
     "opciones": [
-      "Cabildos.",
-      "Consejos insulares.",
-      "Diputaciones."
+      "Diputaciones.",
+      "Asambleas locales.",
+      "Cabildos."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Las Diputaciones Provinciales gobiernan y administran las provincias (salvo en comunidades uniprovinciales e islas).",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1109,
     "tarea": 1,
-    "pregunta": "¿Cuál es el órgano superior del poder ejecutivo?",
+    "pregunta": "¿Qué órgano se sitúa en la cúspide del poder ejecutivo en España?",
     "opciones": [
       "El Gobierno.",
-      "Las Fuerzas Armadas.",
-      "Las Cortes Generales."
+      "El Tribunal Constitucional.",
+      "El Tribunal de Cuentas."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El Gobierno (Consejo de Ministros) es el órgano superior del poder ejecutivo en España.",
@@ -1419,24 +1419,24 @@
   {
     "id": 1110,
     "tarea": 1,
-    "pregunta": "El idioma español también se llama…",
+    "pregunta": "¿Con qué otro nombre oficial se designa al idioma español en la Constitución?",
     "opciones": [
-      "aragonés.",
-      "castellano.",
-      "leonés."
+      "Ibérico.",
+      "Castellano.",
+      "Hispano."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El español y el castellano son denominaciones sinónimas para la lengua oficial común de España.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1111,
     "tarea": 1,
-    "pregunta": "¿A quiénes se elige en las elecciones al Parlamento Europeo?",
+    "pregunta": "¿Qué representantes se eligen cuando se celebran elecciones al Parlamento Europeo?",
     "opciones": [
-      "A los ministros europeos.",
-      "A los consejeros delegados.",
-      "A los eurodiputados."
+      "Los alcaldes europeos.",
+      "Los ministros estatales.",
+      "Los eurodiputados."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "Cada cinco años, los ciudadanos eligen en las elecciones europeas a los eurodiputados del Parlamento Europeo.",
@@ -1445,11 +1445,11 @@
   {
     "id": 1112,
     "tarea": 1,
-    "pregunta": "Los españoles pueden votar a partir de los…",
+    "pregunta": "¿Desde qué edad pueden ejercer el derecho al voto los ciudadanos españoles?",
     "opciones": [
-      "16 años.",
-      "18 años.",
-      "21 años."
+      "Desde los 21 años.",
+      "Desde los 18 años.",
+      "Desde los 16 años."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El derecho al sufragio activo (votar) se adquiere con la mayoría de edad a los 18 años.",
@@ -1458,37 +1458,37 @@
   {
     "id": 1113,
     "tarea": 1,
-    "pregunta": "Algunos ciudadanos extranjeros pueden votar en las elecciones…",
+    "pregunta": "¿En qué tipo de comicios pueden votar determinados residentes extranjeros en España?",
     "opciones": [
-      "municipales.",
-      "autonómicas.",
-      "generales."
+      "En referéndums de reforma constitucional.",
+      "En las elecciones generales al Congreso.",
+      "En las elecciones municipales."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Los residentes de la UE y de países con acuerdo de reciprocidad pueden votar en las elecciones municipales.",
     "imagen": "images/ccse/ai-t1-congreso-instituciones.jpg"
   },
   {
     "id": 1114,
     "tarea": 1,
-    "pregunta": "¿Quién controla la gestión financiera del Estado?",
+    "pregunta": "¿Qué órgano fiscaliza las cuentas y la gestión económica del sector público estatal?",
     "opciones": [
-      "El Banco de España.",
-      "La Agencia Tributaria.",
-      "El Tribunal de Cuentas."
+      "El Tribunal de Cuentas.",
+      "El Ministerio de Cultura.",
+      "El Consejo de Estado."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El Tribunal de Cuentas fiscaliza las cuentas y la gestión económico-financiera del sector público.",
     "imagen": null
   },
   {
     "id": 1115,
     "tarea": 1,
-    "pregunta": "¿A quiénes se elige en las elecciones generales?",
+    "pregunta": "¿Qué representantes parlamentarios se eligen en las elecciones generales españolas?",
     "opciones": [
-      "A los senadores y diputados.",
-      "A los eurodiputados.",
-      "A los concejales."
+      "Diputados y senadores.",
+      "Concejales y alcaldes.",
+      "Jueces y fiscales."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "En las elecciones generales se elige simultáneamente a los diputados del Congreso y a los senadores.",
@@ -1497,11 +1497,11 @@
   {
     "id": 1116,
     "tarea": 1,
-    "pregunta": "¿Cuántos miembros tiene el Congreso de los Diputados?",
+    "pregunta": "¿Cuántos escaños tiene fijados por ley el Congreso de los Diputados?",
     "opciones": [
-      "300.",
+      "250.",
       "350.",
-      "400."
+      "500."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Cifra fija del CCSE: la Ley Electoral fija el Congreso de los Diputados en 350 escaños.",
@@ -1510,37 +1510,37 @@
   {
     "id": 1117,
     "tarea": 1,
-    "pregunta": "Los municipios y provincias forman parte de la Administración…",
+    "pregunta": "¿Dentro de qué nivel de la Administración pública se encuadran municipios y provincias?",
     "opciones": [
-      "autonómica.",
-      "local.",
-      "central."
+      "En la Administración central.",
+      "En la Administración europea.",
+      "En la Administración local."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Municipios, provincias e islas constituyen el nivel de la Administración local.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t1-europa-civica.jpg"
   },
   {
     "id": 1118,
     "tarea": 1,
-    "pregunta": "La comunidad autónoma más poblada de España es…",
+    "pregunta": "¿Cuál es la comunidad autónoma que concentra más habitantes en España?",
     "opciones": [
+      "Galicia.",
       "Andalucía.",
-      "Cataluña.",
-      "Castilla y León."
+      "Aragón."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Andalucía es la comunidad autónoma con mayor población de España (más de 8,5 millones de habitantes).",
     "imagen": null
   },
   {
     "id": 1119,
     "tarea": 1,
-    "pregunta": "¿Cómo se llama la organización que defiende los intereses de los trabajadores?",
+    "pregunta": "¿Cómo se denominan las organizaciones dedicadas a defender y negociar los intereses de los trabajadores?",
     "opciones": [
-      "Asociación.",
-      "Partido.",
-      "Sindicato."
+      "Colegios electorales.",
+      "Diputaciones.",
+      "Sindicatos."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "Los sindicatos son organizaciones democráticas que defienden y negocian los derechos de los trabajadores.",
@@ -1549,10 +1549,10 @@
   {
     "id": 1120,
     "tarea": 1,
-    "pregunta": "¿Quién elige al presidente del Gobierno?",
+    "pregunta": "¿Qué institución elige mediante votación de investidura al Presidente del Gobierno?",
     "opciones": [
       "El Congreso de los Diputados.",
-      "El rey.",
+      "El Consejo de Estado.",
       "El Tribunal Supremo."
     ],
     "respuesta_correcta": 0,
@@ -1562,7 +1562,7 @@
   {
     "id": 2001,
     "tarea": 2,
-    "pregunta": "En España, la Constitución obliga a todos los ciudadanos a practicar una religión.",
+    "pregunta": "La Constitución española impone a toda la población la obligación de profesar una fe religiosa.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1574,7 +1574,7 @@
   {
     "id": 2002,
     "tarea": 2,
-    "pregunta": "Los españoles que obtienen la nacionalidad por residencia deben esperar tres años para poder votar en las elecciones.",
+    "pregunta": "Quienes adquieren la nacionalidad española por residencia tienen que aguardar tres años antes de poder votar.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1586,7 +1586,7 @@
   {
     "id": 2003,
     "tarea": 2,
-    "pregunta": "En España, la Constitución prohíbe la tortura y la pena de muerte.",
+    "pregunta": "El texto constitucional español prohíbe expresamente tanto la tortura como la pena de muerte.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1598,7 +1598,7 @@
   {
     "id": 2004,
     "tarea": 2,
-    "pregunta": "El funcionamiento de los partidos políticos tiene que ser democrático.",
+    "pregunta": "Los partidos políticos en España deben regirse internamente por reglas democráticas.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1610,19 +1610,19 @@
   {
     "id": 2005,
     "tarea": 2,
-    "pregunta": "Se puede obligar a alguien a decir cuáles son sus ideas políticas o religiosas.",
+    "pregunta": "Una autoridad puede exigir legalmente a cualquier ciudadano que declare sus convicciones políticas o religiosas.",
     "opciones": [
       "Verdadero.",
       "Falso."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Falso: el artículo 16.2 CE establece que nadie podrá ser obligado a declarar sobre su ideología, religión o creencias.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t2-derechos-igualdad.jpg"
   },
   {
     "id": 2006,
     "tarea": 2,
-    "pregunta": "Se puede limitar a una persona el derecho a entrar y salir libremente de España por motivos ideológicos.",
+    "pregunta": "Se permite impedir la entrada o salida de España a un ciudadano por razón de su ideología.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1634,7 +1634,7 @@
   {
     "id": 2007,
     "tarea": 2,
-    "pregunta": "La Educación Primaria (de 6 a 12 años) es gratuita y obligatoria.",
+    "pregunta": "La etapa de Educación Primaria (entre los 6 y los 12 años) tiene carácter obligatorio y gratuito.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1646,7 +1646,7 @@
   {
     "id": 2008,
     "tarea": 2,
-    "pregunta": "La Constitución garantiza el derecho de los españoles a una vivienda digna.",
+    "pregunta": "El derecho de los españoles a disfrutar de una vivienda digna aparece reconocido en la Constitución.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1658,31 +1658,31 @@
   {
     "id": 2009,
     "tarea": 2,
-    "pregunta": "En España la policía puede entrar en cualquier casa sin resolución judicial en cualquier momento.",
+    "pregunta": "Los agentes de policía pueden acceder a cualquier vivienda particular en todo momento sin autorización judicial ni permiso.",
     "opciones": [
       "Verdadero.",
       "Falso."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Falso: el domicilio es inviolable (art. 18.2 CE); solo se puede entrar con consentimiento, resolución judicial o delito flagrante.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t2-derechos-igualdad.jpg"
   },
   {
     "id": 2010,
     "tarea": 2,
-    "pregunta": "Se garantiza el secreto de las comunicaciones de los españoles, salvo resolución judicial.",
+    "pregunta": "Las comunicaciones privadas de los ciudadanos están protegidas por el secreto constitucional, salvo resolución judicial.",
     "opciones": [
       "Verdadero.",
       "Falso."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Verdadero: el artículo 18.3 CE garantiza el secreto de las comunicaciones postales, telegráficas y telefónicas salvo orden judicial.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t2-derechos-igualdad.jpg"
   },
   {
     "id": 2011,
     "tarea": 2,
-    "pregunta": "La Constitución reconoce el derecho de los ciudadanos a asociarse libremente.",
+    "pregunta": "La Constitución ampara la libertad de los ciudadanos para crear asociaciones con fines lícitos.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1694,7 +1694,7 @@
   {
     "id": 2012,
     "tarea": 2,
-    "pregunta": "Los profesores pueden enseñar con libertad, dentro de los límites de la Constitución.",
+    "pregunta": "El profesorado goza de libertad de cátedra para enseñar respetando los principios de la Constitución.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1706,7 +1706,7 @@
   {
     "id": 2013,
     "tarea": 2,
-    "pregunta": "La Constitución reconoce únicamente los derechos fundamentales de los españoles.",
+    "pregunta": "Las garantías de derechos fundamentales de la Constitución excluyen totalmente a los extranjeros residentes.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1718,7 +1718,7 @@
   {
     "id": 2014,
     "tarea": 2,
-    "pregunta": "Los ciudadanos deben colaborar con los jueces si se lo piden.",
+    "pregunta": "Cualquier ciudadano está obligado a colaborar con jueces y tribunales cuando sea requerido legalmente.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1730,7 +1730,7 @@
   {
     "id": 2015,
     "tarea": 2,
-    "pregunta": "La ley limita el acceso de terceras personas a datos de carácter personal.",
+    "pregunta": "La normativa española restringe que terceros accedan sin permiso a datos personales privados.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1742,7 +1742,7 @@
   {
     "id": 2016,
     "tarea": 2,
-    "pregunta": "La libertad de prensa está limitada por el respeto al honor de las personas.",
+    "pregunta": "El ejercicio de la libertad de información encuentra un límite en el respeto al honor y la intimidad ajenos.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1754,10 +1754,10 @@
   {
     "id": 2017,
     "tarea": 2,
-    "pregunta": "En España las causas de separación y divorcio están reguladas por la ley.",
+    "pregunta": "La legislación española regula expresamente los requisitos y causas de separación y divorcio.",
     "opciones": [
       "Verdadero.",
-      "Falso"
+      "Falso."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Verdadero: el artículo 32.2 CE encomienda a la ley regular las formas de matrimonio y las causas de separación y divorcio.",
@@ -1766,7 +1766,7 @@
   {
     "id": 2018,
     "tarea": 2,
-    "pregunta": "La atención sanitaria gratuita es solo para personas mayores de 65 años.",
+    "pregunta": "En España la asistencia sanitaria pública gratuita está restringida únicamente a mayores de 65 años.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1778,9 +1778,9 @@
   {
     "id": 2019,
     "tarea": 2,
-    "pregunta": "En España los hombres y las mujeres tienen los mismos derechos.",
+    "pregunta": "Mujeres y hombres disfrutan exactamente de los mismos derechos ante la ley en España.",
     "opciones": [
-      "Verdadero",
+      "Verdadero.",
       "Falso."
     ],
     "respuesta_correcta": 0,
@@ -1790,10 +1790,10 @@
   {
     "id": 2020,
     "tarea": 2,
-    "pregunta": "La enseñanza obligatoria consta de dos etapas: Educación Primaria y Educación Secundaria Obligatoria.",
+    "pregunta": "La educación obligatoria en España comprende dos ciclos básicos: Primaria y Educación Secundaria Obligatoria (ESO).",
     "opciones": [
-      "Verdadero",
-      "Falso"
+      "Verdadero.",
+      "Falso."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Verdadero: la enseñanza obligatoria abarca de los 6 a los 16 años dividida en Primaria (6–12) y ESO (12–16).",
@@ -1802,7 +1802,7 @@
   {
     "id": 2021,
     "tarea": 2,
-    "pregunta": "En España hay una religión oficial.",
+    "pregunta": "El Estado español tiene establecida por ley una confesión religiosa oficial.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1814,7 +1814,7 @@
   {
     "id": 2022,
     "tarea": 2,
-    "pregunta": "La atención sanitaria pública es gratuita.",
+    "pregunta": "El acceso a la atención médica dentro del sistema sanitario público español es gratuito para el paciente.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1826,7 +1826,7 @@
   {
     "id": 2023,
     "tarea": 2,
-    "pregunta": "La enseñanza básica en España es solo para los extranjeros.",
+    "pregunta": "La obligatoriedad de la enseñanza básica en España rige exclusivamente para menores extranjeros.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1838,7 +1838,7 @@
   {
     "id": 2024,
     "tarea": 2,
-    "pregunta": "En España está reconocido el derecho de asociación.",
+    "pregunta": "El derecho fundamental de asociación está reconocido y protegido en el ordenamiento español.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1850,7 +1850,7 @@
   {
     "id": 2025,
     "tarea": 2,
-    "pregunta": "Los sindicatos pueden participar en negociaciones con empresarios y con el Gobierno.",
+    "pregunta": "Las organizaciones sindicales están facultadas para negociar acuerdos con el Gobierno y con los empresarios.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1862,7 +1862,7 @@
   {
     "id": 2026,
     "tarea": 2,
-    "pregunta": "Los trabajadores tienen derecho a hacer huelga.",
+    "pregunta": "El derecho a convocar y secundar una huelga está reconocido constitucionalmente a los trabajadores.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1874,7 +1874,7 @@
   {
     "id": 2027,
     "tarea": 2,
-    "pregunta": "La libertad ideológica está garantizada solo en parte del territorio nacional.",
+    "pregunta": "La libertad de pensamiento e ideología solo rige en determinadas comunidades autónomas de España.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1886,7 +1886,7 @@
   {
     "id": 2028,
     "tarea": 2,
-    "pregunta": "Todos los ciudadanos tienen acceso al sistema de Seguridad Social público, excepto si están desempleados.",
+    "pregunta": "Las personas en situación de desempleo quedan excluidas del sistema público de Seguridad Social.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1898,7 +1898,7 @@
   {
     "id": 2029,
     "tarea": 2,
-    "pregunta": "Todos tienen derecho a disfrutar de un medio ambiente adecuado para el desarrollo de la persona, así como el deber de conservarlo.",
+    "pregunta": "La Constitución recoge a la vez el derecho a disfrutar de un medio ambiente adecuado y el deber de cuidarlo.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1910,7 +1910,7 @@
   {
     "id": 2030,
     "tarea": 2,
-    "pregunta": "En España, los poderes públicos deben proteger la salud y promover el deporte.",
+    "pregunta": "Corresponde a los poderes públicos velar por la salud pública e impulsar la práctica del deporte.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1922,7 +1922,7 @@
   {
     "id": 2031,
     "tarea": 2,
-    "pregunta": "La enseñanza básica en España es obligatoria y gratuita.",
+    "pregunta": "La enseñanza básica en España es simultáneamente obligatoria y gratuita.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1934,7 +1934,7 @@
   {
     "id": 2032,
     "tarea": 2,
-    "pregunta": "La ley prohíbe la discriminación por cualquier circunstancia personal o social.",
+    "pregunta": "El ordenamiento jurídico prohíbe discriminar a nadie por circunstancias personales o sociales.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1946,7 +1946,7 @@
   {
     "id": 2033,
     "tarea": 2,
-    "pregunta": "En España, los ciudadanos pueden desplazarse libremente por todo el territorio nacional.",
+    "pregunta": "Los ciudadanos gozan de libertad para circular por todo el territorio español.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1958,7 +1958,7 @@
   {
     "id": 2034,
     "tarea": 2,
-    "pregunta": "Los jueces administran la justicia en España según las indicaciones del Gobierno.",
+    "pregunta": "Los jueces españoles deben dictar sus sentencias siguiendo las instrucciones políticas del Gobierno.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1970,19 +1970,19 @@
   {
     "id": 2035,
     "tarea": 2,
-    "pregunta": "Los españoles deben ayudar en los casos de catástrofe o calamidad pública.",
+    "pregunta": "La ley contempla el deber ciudadano de prestar ayuda en situaciones de catástrofe o calamidad pública.",
     "opciones": [
       "Verdadero.",
       "Falso."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Verdadero: el artículo 30.4 CE contempla deberes ciudadanos en casos de grave riesgo, catástrofe o calamidad pública.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t2-derechos-igualdad.jpg"
   },
   {
     "id": 2036,
     "tarea": 2,
-    "pregunta": "En España los ciudadanos pueden elegir en qué ciudad quieren vivir.",
+    "pregunta": "En España cada ciudadano puede escoger libremente la localidad donde fijar su residencia.",
     "opciones": [
       "Verdadero.",
       "Falso."
@@ -1994,11 +1994,11 @@
   {
     "id": 3001,
     "tarea": 3,
-    "pregunta": "¿Dónde están Cáceres y Badajoz?",
+    "pregunta": "¿A qué comunidad autónoma pertenecen las provincias de Cáceres y Badajoz?",
     "opciones": [
-      "En el Principado de Asturias.",
-      "En Andalucía.",
-      "En Extremadura."
+      "Castilla y León.",
+      "Andalucía.",
+      "Extremadura."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "Extremadura está formada únicamente por dos provincias: Cáceres (norte) y Badajoz (sur), y su capital es Mérida.",
@@ -2007,63 +2007,63 @@
   {
     "id": 3002,
     "tarea": 3,
-    "pregunta": "¿Cuál es la capital la Comunidad Valenciana?",
+    "pregunta": "¿Qué ciudad ostenta la capitalidad de la Comunidad Valenciana?",
     "opciones": [
-      "Alicante.",
-      "Castellón.",
-      "Valencia."
+      "Valencia.",
+      "Castellón de la Plana.",
+      "Alicante."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "La Comunidad Valenciana comprende las provincias de Castellón, Valencia (su capital) y Alicante.",
     "imagen": "images/ccse/t3-organizacion-territorial.svg"
   },
   {
     "id": 3003,
     "tarea": 3,
-    "pregunta": "¿Dónde están las islas Baleares?",
+    "pregunta": "¿En qué mar u océano se localiza el archipiélago de las Islas Baleares?",
     "opciones": [
-      "En el mar Cantábrico.",
       "En el mar Mediterráneo.",
-      "En el océano Atlántico."
+      "En el océano Atlántico.",
+      "En el mar Cantábrico."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Las Islas Baleares (Mallorca, Menorca, Ibiza y Formentera) están situadas en el mar Mediterráneo.",
     "imagen": "images/ccse/ai-t3-geografia-paisajes.jpg"
   },
   {
     "id": 3004,
     "tarea": 3,
-    "pregunta": "¿Cómo se llama la extensa llanura situada en el centro de la península ibérica?",
+    "pregunta": "¿Qué nombre geográfico recibe la gran planicie elevada del interior de la Península Ibérica?",
     "opciones": [
-      "Marisma.",
-      "Cordillera.",
-      "Meseta."
+      "La Depresión del Ebro.",
+      "La Meseta.",
+      "La Cordillera Cantábrica."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La Meseta Central es la gran llanura elevada que ocupa el centro de la Península Ibérica.",
     "imagen": "images/ccse/ai-t3-geografia-paisajes.jpg"
   },
   {
     "id": 3005,
     "tarea": 3,
-    "pregunta": "El parque nacional de Ordesa está en...",
+    "pregunta": "¿En qué comunidad autónoma se encuentra el Parque Nacional de Ordesa y Monte Perdido?",
     "opciones": [
-      "Aragón.",
-      "Navarra.",
-      "Castilla-La Mancha."
+      "En Asturias.",
+      "En Extremadura.",
+      "En Aragón."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Parque Nacional de Ordesa y Monte Perdido está en los Pirineos de Huesca (Aragón).",
     "imagen": "images/ccse/ai-t3-geografia-paisajes.jpg"
   },
   {
     "id": 3006,
     "tarea": 3,
-    "pregunta": "¿En qué comunidad autónoma están Guadalajara y Cuenca?",
+    "pregunta": "¿De qué comunidad autónoma forman parte las provincias de Cuenca y Guadalajara?",
     "opciones": [
-      "En Castilla y León.",
-      "En Castilla-La Mancha.",
-      "En Cantabria."
+      "De la Comunidad de Madrid.",
+      "De Castilla-La Mancha.",
+      "De Castilla y León."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Castilla-La Mancha reúne 5 provincias: Toledo, Ciudad Real, Albacete, Cuenca y Guadalajara.",
@@ -2072,24 +2072,24 @@
   {
     "id": 3007,
     "tarea": 3,
-    "pregunta": "¿Qué comunidad autónoma tiene como capital Santiago de Compostela?",
+    "pregunta": "¿Cuál es la comunidad autónoma cuya capital administrativa es Santiago de Compostela?",
     "opciones": [
-      "Galicia.",
-      "Asturias.",
-      "Cantabria."
+      "Principado de Asturias.",
+      "Cantabria.",
+      "Galicia."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Santiago de Compostela (en la provincia de A Coruña) es la capital administrativa de Galicia.",
     "imagen": "images/ccse/t3-organizacion-territorial.svg"
   },
   {
     "id": 3008,
     "tarea": 3,
-    "pregunta": "¿Dónde está Almería?",
+    "pregunta": "¿En qué comunidad autónoma está situada la provincia de Almería?",
     "opciones": [
       "En Andalucía.",
       "En Canarias.",
-      "En Aragón."
+      "En la Región de Murcia."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Almería es la provincia más oriental de Andalucía (que tiene 8 provincias en total).",
@@ -2098,24 +2098,24 @@
   {
     "id": 3009,
     "tarea": 3,
-    "pregunta": "La capital de la comunidad autónoma de Galicia es…",
+    "pregunta": "¿Cuál es la ciudad capital de Galicia?",
     "opciones": [
-      "A Coruña.",
+      "Santiago de Compostela.",
       "Vigo.",
-      "Santiago de Compostela."
+      "Lugo."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Santiago de Compostela es la capital de Galicia y meta histórica del Camino de Santiago.",
     "imagen": "images/ccse/t3-organizacion-territorial.svg"
   },
   {
     "id": 3010,
     "tarea": 3,
-    "pregunta": "¿Cuál de estos ríos desemboca en el mar Mediterráneo?",
+    "pregunta": "¿Cuál de los siguientes ríos peninsulares vierte sus aguas en el mar Mediterráneo?",
     "opciones": [
-      "El Tajo.",
-      "El Júcar.",
-      "El Duero."
+      "El río Duero.",
+      "El río Júcar.",
+      "El río Miño."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El río Júcar (como el Ebro y el Segura) nace en la Península y desemboca en el mar Mediterráneo.",
@@ -2124,50 +2124,50 @@
   {
     "id": 3011,
     "tarea": 3,
-    "pregunta": "¿Dónde está el monte Aneto?",
+    "pregunta": "¿En qué sistema montañoso se alza el pico Aneto?",
     "opciones": [
-      "En los Pirineos.",
-      "En el Sistema Central.",
-      "En Sierra Nevada."
+      "En Sierra Nevada.",
+      "En la Sierra de Guadarrama.",
+      "En los Pirineos."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El pico Aneto (3 404 m) es la cumbre más alta de los Pirineos, situado en Huesca (Aragón).",
     "imagen": "images/ccse/ai-t3-geografia-paisajes.jpg"
   },
   {
     "id": 3012,
     "tarea": 3,
-    "pregunta": "La ciudad de Vitoria es la sede administrativa de…",
+    "pregunta": "¿De qué comunidad autónoma es sede institucional la ciudad de Vitoria-Gasteiz?",
     "opciones": [
-      "Navarra.",
-      "País Vasco.",
-      "La Rioja."
+      "De La Rioja.",
+      "Del País Vasco.",
+      "De Navarra."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Vitoria-Gasteiz (Álava) alberga el Gobierno y el Parlamento del País Vasco.",
-    "imagen": null
+    "imagen": "images/ccse/t3-organizacion-territorial.svg"
   },
   {
     "id": 3013,
     "tarea": 3,
-    "pregunta": "España se divide en…",
+    "pregunta": "¿Cuál es la división territorial básica superior que conforma España?",
     "opciones": [
-      "departamentos y regiones.",
-      "comunidades y ciudades autónomas.",
-      "regiones autónomas y distritos."
+      "Regiones militares y distritos.",
+      "Estados federados y condados.",
+      "Comunidades autónomas y ciudades autónomas."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Territorialmente España se organiza en 17 comunidades autónomas y 2 ciudades autónomas (Ceuta y Melilla).",
     "imagen": "images/ccse/t3-organizacion-territorial.svg"
   },
   {
     "id": 3014,
     "tarea": 3,
-    "pregunta": "El parque nacional de Aigüestortes está en...",
+    "pregunta": "¿En qué comunidad autónoma se ubica el Parque Nacional de Aigüestortes?",
     "opciones": [
-      "Cataluña.",
-      "Aragón",
-      "Castilla y León."
+      "En Cataluña.",
+      "En la Comunidad Valenciana.",
+      "En Galicia."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El Parque Nacional de Aigüestortes i Estany de Sant Maurici se ubica en los Pirineos de Cataluña (Lleida).",
@@ -2176,89 +2176,89 @@
   {
     "id": 3015,
     "tarea": 3,
-    "pregunta": "En el norte de África están Ceuta y…",
+    "pregunta": "Junto con Ceuta, ¿cuál es la otra ciudad autónoma española situada en el norte de África?",
     "opciones": [
-      "Almería.",
       "Melilla.",
-      "Cádiz."
+      "Tánger.",
+      "Gibraltar."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Ceuta y Melilla son las dos ciudades autónomas españolas situadas en la costa norte de África.",
     "imagen": "images/ccse/t3-organizacion-territorial.svg"
   },
   {
     "id": 3016,
     "tarea": 3,
-    "pregunta": "¿En qué lugar de España hay un clima que se caracteriza por inviernos fríos y veranos muy calurosos?",
+    "pregunta": "¿Qué ciudad española presenta un clima continental con inviernos fríos y veranos muy calurosos?",
     "opciones": [
-      "Canarias.",
-      "Comunidad Valenciana.",
-      "Madrid."
+      "San Sebastián.",
+      "Madrid.",
+      "Las Palmas de Gran Canaria."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El interior peninsular (como Madrid) tiene clima mediterráneo continental: inviernos fríos y veranos muy calurosos.",
     "imagen": "images/ccse/ai-t3-geografia-paisajes.jpg"
   },
   {
     "id": 3017,
     "tarea": 3,
-    "pregunta": "¿Cuál de estos ríos desemboca en el océano Atlántico?",
+    "pregunta": "¿Cuál de estos grandes ríos desemboca en el océano Atlántico?",
     "opciones": [
-      "El Guadalquivir.",
-      "El Manzanares.",
-      "El Júcar."
+      "El Segura.",
+      "El Ebro.",
+      "El Guadalquivir."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Guadalquivir recorre Andalucía y desemboca en el océano Atlántico (en Sanlúcar de Barrameda, Cádiz).",
     "imagen": "images/ccse/ai-t3-geografia-paisajes.jpg"
   },
   {
     "id": 3018,
     "tarea": 3,
-    "pregunta": "¿Cuál de estas provincias forma parte de la Comunidad de Castilla y León?",
+    "pregunta": "¿Cuál de las siguientes provincias integra la Comunidad de Castilla y León?",
     "opciones": [
-      "Burgos.",
       "Huesca.",
-      "Guadalajara."
+      "Burgos.",
+      "Albacete."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Burgos es una de las 9 provincias de Castilla y León (la comunidad autónoma más extensa de España).",
     "imagen": "images/ccse/t3-organizacion-territorial.svg"
   },
   {
     "id": 3019,
     "tarea": 3,
-    "pregunta": "¿En qué comunidad autónoma está la ciudad de Huesca?",
+    "pregunta": "¿A qué comunidad autónoma pertenece la provincia de Huesca?",
     "opciones": [
-      "Castilla-La Mancha.",
-      "Aragón.",
-      "Extremadura."
+      "A Cataluña.",
+      "A Navarra.",
+      "A Aragón."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Aragón se compone de tres provincias: Huesca (norte), Zaragoza (centro) y Teruel (sur).",
     "imagen": "images/ccse/t3-organizacion-territorial.svg"
   },
   {
     "id": 3020,
     "tarea": 3,
-    "pregunta": "Canarias tiene un clima…",
+    "pregunta": "¿Qué tipo de clima caracteriza de forma general a las Islas Canarias?",
     "opciones": [
-      "mediterráneo.",
-      "oceánico.",
-      "subtropical."
+      "Clima subtropical.",
+      "Clima continental extremo.",
+      "Clima polar de alta montaña."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Por su latitud cercana al trópico y los vientos alisios, las Islas Canarias disfrutan de un clima subtropical suave.",
     "imagen": "images/ccse/ai-t3-geografia-paisajes.jpg"
   },
   {
     "id": 3021,
     "tarea": 3,
-    "pregunta": "El principal río que desemboca en el mar Mediterráneo es el…",
+    "pregunta": "¿Qué gran río es el más caudaloso de los que desembocan en el mar Mediterráneo?",
     "opciones": [
-      "Ebro.",
-      "Duero.",
-      "Tajo."
+      "El Ebro.",
+      "El Tajo.",
+      "El Guadiana."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El Ebro es el río más caudaloso de España y el principal que desemboca en el mar Mediterráneo (Delta del Ebro).",
@@ -2267,11 +2267,11 @@
   {
     "id": 3022,
     "tarea": 3,
-    "pregunta": "España está entre los países de Europa más…",
+    "pregunta": "En comparación con otros países europeos, ¿por qué rasgo del relieve destaca España?",
     "opciones": [
-      "lluviosos.",
-      "montañosos.",
-      "fríos."
+      "Por carecer de cordilleras elevadas.",
+      "Por ser uno de los países más montañosos.",
+      "Por estar completamente bajo el nivel del mar."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Tras Suiza, España es uno de los países más montañosos de Europa, con gran altitud media.",
@@ -2280,37 +2280,37 @@
   {
     "id": 3023,
     "tarea": 3,
-    "pregunta": "¿En qué provincia está el parque nacional de Monfragüe?",
+    "pregunta": "¿En qué provincia extremeña se encuentra el Parque Nacional de Monfragüe?",
     "opciones": [
-      "En Cáceres.",
-      "En Murcia.",
-      "En Ciudad Real."
+      "En Salamanca.",
+      "En Toledo.",
+      "En Cáceres."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Parque Nacional de Monfragüe, famoso por su avifauna, está en la provincia de Cáceres (Extremadura).",
     "imagen": "images/ccse/ai-t3-geografia-paisajes.jpg"
   },
   {
     "id": 3024,
     "tarea": 3,
-    "pregunta": "¿Cuál es la capital de la comunidad autónoma de Extremadura?",
+    "pregunta": "¿Cuál es la capital institucional de Extremadura?",
     "opciones": [
       "Cáceres.",
-      "Badajoz.",
-      "Mérida."
+      "Mérida.",
+      "Badajoz."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Mérida (provincia de Badajoz) es la capital de la Comunidad Autónoma de Extremadura.",
     "imagen": "images/ccse/t3-organizacion-territorial.svg"
   },
   {
     "id": 4001,
     "tarea": 4,
-    "pregunta": "Los personajes principales de la novela el Quijote son don Quijote y…",
+    "pregunta": "¿Quién acompaña a don Quijote como coprotagonista en la célebre novela de Cervantes?",
     "opciones": [
-      "Don Juan.",
+      "Don Juan Tenorio.",
       "Sancho Panza.",
-      "Doña Inés."
+      "Lazarillo de Tormes."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "En la obra maestra de Miguel de Cervantes (1605), don Quijote recorre La Mancha acompañado de su escudero Sancho Panza.",
@@ -2319,10 +2319,10 @@
   {
     "id": 4002,
     "tarea": 4,
-    "pregunta": "¿Qué científica española es reconocida por sus investigaciones?",
+    "pregunta": "¿Qué bioquímica española alcanzó reconocimiento mundial por sus hallazgos científicos?",
     "opciones": [
-      "Almudena Grandes.",
-      "Montserrat Caballé.",
+      "Mercè Rodoreda.",
+      "Clara Campoamor.",
       "Margarita Salas."
     ],
     "respuesta_correcta": 2,
@@ -2332,11 +2332,11 @@
   {
     "id": 4003,
     "tarea": 4,
-    "pregunta": "¿Quién escribió La casa de Bernarda Alba?",
+    "pregunta": "¿Qué escritor y dramaturgo de la Generación del 27 es autor de «La casa de Bernarda Alba»?",
     "opciones": [
       "Federico García Lorca.",
-      "Miguel de Cervantes.",
-      "Antonio Machado."
+      "Antonio Machado.",
+      "Benito Pérez Galdós."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Federico García Lorca (Generación del 27) escribió en 1936 el drama teatral 'La casa de Bernarda Alba'.",
@@ -2345,50 +2345,50 @@
   {
     "id": 4004,
     "tarea": 4,
-    "pregunta": "¿Quién escribió Nada, una novela sobre la posguerra española?",
+    "pregunta": "¿Qué novelista española publicó «Nada», obra emblemática ambientada en la posguerra?",
     "opciones": [
       "Carmen Laforet.",
-      "Ana María Matute.",
-      "María Dueñas."
+      "Emilia Pardo Bazán.",
+      "Rosalía de Castro."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Carmen Laforet ganó el primer Premio Nadal en 1944 con su célebre novela 'Nada'.",
-    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
+    "imagen": null
   },
   {
     "id": 4005,
     "tarea": 4,
-    "pregunta": "¿Qué músico compuso El amor brujo?",
+    "pregunta": "¿Qué compositor español creó la partitura del ballet «El amor brujo»?",
     "opciones": [
+      "Paco de Lucía.",
       "Manuel de Falla.",
-      "Isaac Albéniz.",
-      "Joaquín Rodrigo."
+      "Joaquín Sorolla."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El compositor gaditano Manuel de Falla estrenó en 1915 el célebre ballet 'El amor brujo'.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4006,
     "tarea": 4,
-    "pregunta": "¿Qué es típico en la Noche de San Juan?",
+    "pregunta": "¿Qué costumbre tradicional caracteriza la celebración de la Noche de San Juan en junio?",
     "opciones": [
-      "Comer uvas.",
-      "Encender hogueras.",
-      "Regalar libros."
+      "Comer doce uvas a medianoche.",
+      "Intercambiar libros y rosas.",
+      "Encender hogueras."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La noche del 23 al 24 de junio (San Juan) se celebra el solsticio de verano encendiendo hogueras, sobre todo en la costa.",
     "imagen": "images/ccse/ai-t4-fiestas-gastronomia.jpg"
   },
   {
     "id": 4007,
     "tarea": 4,
-    "pregunta": "¿Cuál es el instrumento más característico de la música flamenca?",
+    "pregunta": "¿Qué instrumento musical resulta más representativo del arte flamenco?",
     "opciones": [
       "La gaita.",
       "La guitarra.",
-      "El piano."
+      "El violonchelo."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La guitarra española acompaña al cante y al baile como instrumento esencial del flamenco.",
@@ -2397,11 +2397,11 @@
   {
     "id": 4008,
     "tarea": 4,
-    "pregunta": "Isabel Coixet es una…",
+    "pregunta": "¿En qué disciplina artística ha destacado profesionalmente Isabel Coixet?",
     "opciones": [
-      "cantante pop.",
-      "bailarina clásica.",
-      "directora de cine."
+      "Como escultora vanguardista.",
+      "Como pianista clásica.",
+      "Como directora de cine."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "Isabel Coixet es una reconocida directora de cine española ganadora de varios premios Goya.",
@@ -2410,141 +2410,141 @@
   {
     "id": 4009,
     "tarea": 4,
-    "pregunta": "Una de las cantantes españolas más famosas actualmente es...",
+    "pregunta": "¿Qué artista española contemporánea destaca internacionalmente en la música pop y flamenco urbano?",
     "opciones": [
       "Rosalía.",
-      "Marisol.",
-      "Lola Flores."
+      "Irene Vallejo.",
+      "Maruja Mallo."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Rosalía ha proyectado internacionalmente la música española contemporánea fusionando flamenco y pop urbano.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4010,
     "tarea": 4,
-    "pregunta": "¿En qué ciudad de España hay una mezquita que es Patrimonio de la Humanidad?",
+    "pregunta": "¿En qué ciudad andaluza se conserva la histórica Mezquita declarada Patrimonio de la Humanidad?",
     "opciones": [
-      "Santiago de Compostela.",
-      "Madrid.",
-      "Córdoba."
+      "En Córdoba.",
+      "En Málaga.",
+      "En Cádiz."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "La Mezquita-Catedral de Córdoba es uno de los monumentos andalusíes más importantes declarados Patrimonio de la Humanidad.",
     "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4011,
     "tarea": 4,
-    "pregunta": "¿En qué ciudad de España se encuentra La Alhambra, que es Patrimonio de la Humanidad?",
+    "pregunta": "¿En qué ciudad española se alza el conjunto monumental de la Alhambra?",
     "opciones": [
       "En Sevilla.",
-      "En Córdoba.",
-      "En Granada."
+      "En Granada.",
+      "En Toledo."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La Alhambra y el Generalife conforman el célebre conjunto palaciego nazarí de la ciudad de Granada.",
     "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4012,
     "tarea": 4,
-    "pregunta": "¿Cuál es el nombre de la directora española que ha destacado por su mirada crítica y por modernizar el cine nacional?",
+    "pregunta": "¿Qué reconocida directora española contribuyó a modernizar el cine y la televisión nacional?",
     "opciones": [
-      "Pilar Miró.",
-      "Sara Baras.",
-      "Penélope Cruz."
+      "Margarita Salas.",
+      "Teresa Perales.",
+      "Pilar Miró."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Pilar Miró fue una destacada cineasta y realizadora que modernizó el cine y la televisión pública en España.",
     "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4013,
     "tarea": 4,
-    "pregunta": "¿Qué novela de éxito ha escrito Irene Vallejo?",
+    "pregunta": "¿Qué libro de gran proyección internacional ha escrito la autora Irene Vallejo?",
     "opciones": [
+      "Platero y yo.",
       "El infinito en un junco.",
-      "El tiempo entre costuras.",
-      "El camino."
+      "La Regenta."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La escritora zaragozana Irene Vallejo alcanzó gran éxito internacional con su ensayo 'El infinito en un junco'.",
-    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
+    "imagen": null
   },
   {
     "id": 4014,
     "tarea": 4,
-    "pregunta": "¿Cómo se llama la mayor institución pública dedicada a la investigación en España?",
+    "pregunta": "¿Cómo se denomina el mayor organismo público español consagrado a la investigación científica?",
     "opciones": [
-      "Real Academia Española (RAE).",
-      "Consejo Superior de investigaciones Científicas (CSIC).",
-      "La sociedad General de Autores (SGAE)."
+      "Instituto de Comercio Exterior.",
+      "Real Academia de la Historia.",
+      "Consejo Superior de Investigaciones Científicas (CSIC)."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El CSIC (Consejo Superior de Investigaciones Científicas) es el mayor organismo público de investigación de España.",
     "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4015,
     "tarea": 4,
-    "pregunta": "Paco de Lucía fue un famoso….",
+    "pregunta": "¿Por qué faceta artística alcanzó fama universal Paco de Lucía?",
     "opciones": [
-      "científico.",
-      "guitarrista.",
-      "pintor."
+      "Por ser un célebre guitarrista flamenco.",
+      "Por ser director de orquesta sinfónica.",
+      "Por ser arquitecto modernista."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Paco de Lucía (1947–2014) revolucionó la guitarra flamenca y llevó este arte a escenarios de todo el mundo.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4016,
     "tarea": 4,
-    "pregunta": "¿Qué celebramos el 24 de diciembre?",
+    "pregunta": "¿Qué festividad familiar se conmemora en España la noche del 24 de diciembre?",
     "opciones": [
-      "Carnaval.",
-      "Nochebuena.",
-      "San Juan."
+      "La Nochebuena.",
+      "La Nochevieja.",
+      "El Día de Reyes."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El 24 de diciembre se celebra la Nochebuena, víspera de Navidad (25 de diciembre), con cena familiar.",
     "imagen": "images/ccse/ai-t4-fiestas-gastronomia.jpg"
   },
   {
     "id": 4017,
     "tarea": 4,
-    "pregunta": "Juan Mari Arzak es un famoso....",
+    "pregunta": "¿En qué ámbito de la cultura española es una figura referente Juan Mari Arzak?",
     "opciones": [
-      "escritor.",
-      "músico",
-      "cocinero."
+      "En la pintura surrealista.",
+      "En la alta cocina (cocinero).",
+      "En el teatro clásico."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Juan Mari Arzak es uno de los grandes maestros renovadores de la alta cocina vasca y española.",
-    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
+    "imagen": "images/ccse/ai-t4-fiestas-gastronomia.jpg"
   },
   {
     "id": 4018,
     "tarea": 4,
-    "pregunta": "¿Quién fue Clara Campoamor?",
+    "pregunta": "¿Por qué logro histórico es recordada Clara Campoamor en España?",
     "opciones": [
-      "Una defensora de los derechos de la mujer.",
-      "Una cantante lírica.",
-      "Una directora de cine."
+      "Por diseñar el Museo del Prado.",
+      "Por descubrir la penicilina en España.",
+      "Por su defensa decisiva de los derechos de la mujer y el voto femenino."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Clara Campoamor (1888–1972) impulsó y defendió decisivamente la aprobación del voto femenino en España en 1931.",
     "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4019,
     "tarea": 4,
-    "pregunta": "¿Qué canciones típicas se cantan en Navidad?",
+    "pregunta": "¿Qué nombre reciben las canciones populares propias de la Navidad en España?",
     "opciones": [
-      "Flamenco.",
+      "Seguidillas.",
       "Villancicos.",
-      "Jotas."
+      "Sardanas."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Los villancicos son las canciones populares tradicionales que se cantan durante las fiestas navideñas.",
@@ -2553,33 +2553,33 @@
   {
     "id": 4020,
     "tarea": 4,
-    "pregunta": "La Liga y la Copa del Rey son competiciones de…",
+    "pregunta": "¿A qué deporte pertenecen los torneos españoles de La Liga y la Copa del Rey?",
     "opciones": [
-      "natación.",
-      "atletismo.",
-      "fútbol."
+      "Al ciclismo.",
+      "Al balonmano.",
+      "Al fútbol."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "La Liga y la Copa del Rey son las dos grandes competiciones oficiales del fútbol español.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4021,
     "tarea": 4,
-    "pregunta": "¿Quién ha recibido el premio Nobel de Literatura?",
+    "pregunta": "¿Cuál de los siguientes escritores españoles fue galardonado con el Premio Nobel de Literatura?",
     "opciones": [
-      "María Zambrano.",
-      "Pablo Picasso.",
-      "Vicente Aleixandre."
+      "Vicente Aleixandre.",
+      "Lope de Vega.",
+      "Miguel de Cervantes."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El poeta de la Generación del 27 Vicente Aleixandre recibió el Premio Nobel de Literatura en 1977.",
-    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
+    "imagen": "images/ccse/t4-linea-tiempo-cultura.svg"
   },
   {
     "id": 4022,
     "tarea": 4,
-    "pregunta": "¿Qué fiesta se celebra en Pamplona el 7 de julio?",
+    "pregunta": "¿Qué conocida celebración popular tiene su día grande en Pamplona el 7 de julio?",
     "opciones": [
       "Los sanfermines.",
       "Las Fallas.",
@@ -2592,76 +2592,76 @@
   {
     "id": 4023,
     "tarea": 4,
-    "pregunta": "Teresa Perales y Daniel Molina son...",
+    "pregunta": "¿En qué ámbito deportivo han brillado internacionalmente Teresa Perales y Daniel Molina?",
     "opciones": [
-      "campeones paraolímpicos.",
-      "músicos famosos.",
-      "artistas de cine."
+      "Como pilotos de Fórmula 1.",
+      "Como campeones paralímpicos.",
+      "Como entrenadores de baloncesto."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Teresa Perales (natación) y Daniel Molina (triatlón) son destacados campeones paralímpicos españoles.",
-    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
+    "imagen": null
   },
   {
     "id": 4024,
     "tarea": 4,
-    "pregunta": "¿Qué toman los españoles la noche del 31 de diciembre para celebrar el cambio de año?",
+    "pregunta": "¿Qué fruta es tradición comer con las doce campanadas la noche del 31 de diciembre?",
     "opciones": [
-      "Lentejas.",
-      "Uvas.",
-      "Aceitunas."
+      "Naranjas.",
+      "Aceitunas.",
+      "Uvas."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Es tradición tomar 12 uvas al ritmo de las doce campanadas de medianoche en Nochevieja (31 de diciembre).",
     "imagen": "images/ccse/ai-t4-fiestas-gastronomia.jpg"
   },
   {
     "id": 4025,
     "tarea": 4,
-    "pregunta": "¿Qué mujer es autora del cuadro La verbena?",
+    "pregunta": "¿Qué pintora vinculada a la Generación del 27 es autora del cuadro «La verbena»?",
     "opciones": [
+      "Remedios Varo.",
       "Maruja Mallo.",
-      "Carmen Maura.",
-      "Clara Lago."
+      "Frida Kahlo."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La pintora surrealista Maruja Mallo (Generación del 27) pintó la célebre obra 'La verbena' en 1927.",
-    "imagen": null
+    "imagen": "images/ccse/t4-linea-tiempo-cultura.svg"
   },
   {
     "id": 4026,
     "tarea": 4,
-    "pregunta": "¿En qué museo español puedes ver el cuadro Guernica de Picasso?",
+    "pregunta": "¿Qué museo madrileño alberga de forma permanente el célebre cuadro «Guernica» de Picasso?",
     "opciones": [
-      "Museo del Prado.",
-      "Museo Reina Sofía.",
-      "Museo Thyssen-Bornemisza."
+      "El Museo Sorolla.",
+      "El Museo Guggenheim.",
+      "El Museo Reina Sofía."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El 'Guernica' de Pablo Picasso (1937) se expone en el Museo Nacional Centro de Arte Reina Sofía, en Madrid.",
     "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4027,
     "tarea": 4,
-    "pregunta": "¿Qué escritora española escribe en otra lengua oficial de España?",
+    "pregunta": "¿Qué destacada novelista escribió su obra literaria en lengua catalana?",
     "opciones": [
       "Mercè Rodoreda.",
-      "Almudena Grandes.",
-      "Ana María Matute."
+      "Ana María Matute.",
+      "Carmen Laforet."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Mercè Rodoreda (autora de 'La plaza del Diamante') es una de las grandes novelistas en lengua catalana.",
-    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
+    "imagen": null
   },
   {
     "id": 4028,
     "tarea": 4,
-    "pregunta": "¿Qué tres culturas convivieron en la España medieval?",
+    "pregunta": "¿Qué tres grandes culturas coexistieron históricamente en la Península Ibérica durante la Edad Media?",
     "opciones": [
-      "La cristiana, la judía y la musulmana.",
-      "La fenicia, la judía y la musulmana.",
-      "La griega, la cristiana y la judía."
+      "Cristiana, judía y musulmana.",
+      "Griega, celta y nórdica.",
+      "Romana, vikinga y bizantina."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Durante la Edad Media convivieron en la Península Ibérica las culturas cristiana, judía y musulmana.",
@@ -2670,102 +2670,102 @@
   {
     "id": 4029,
     "tarea": 4,
-    "pregunta": "El 6 de diciembre se celebra en España…",
+    "pregunta": "¿Qué conmemoración nacional se celebra cada año el 6 de diciembre?",
     "opciones": [
-      "el Día de la Constitución.",
-      "la llegada de Colón a América.",
-      "el Día del Libro."
+      "La Fiesta Nacional de España.",
+      "El Día de la Constitución.",
+      "El Día del Trabajo."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El 6 de diciembre es festivo nacional por el Día de la Constitución (aprobada en referéndum el 6/12/1978).",
-    "imagen": "images/ccse/t4-linea-tiempo-cultura.svg"
+    "imagen": "images/ccse/ai-t4-fiestas-gastronomia.jpg"
   },
   {
     "id": 4030,
     "tarea": 4,
-    "pregunta": "¿Qué ciudad fue un centro científico en Al-Ándalus, donde se estudiaba medicina y astronomía?",
+    "pregunta": "¿Qué ciudad fue capital cultural y foco científico de medicina y astronomía en Al-Ándalus?",
     "opciones": [
-      "Barcelona.",
-      "Madrid.",
+      "Burgos.",
+      "Santander.",
       "Córdoba."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "Córdoba fue capital del Califato omeya y uno de los mayores centros científicos y culturales de Al-Ándalus.",
-    "imagen": null
+    "imagen": "images/ccse/t4-linea-tiempo-cultura.svg"
   },
   {
     "id": 4031,
     "tarea": 4,
-    "pregunta": "¿En qué ciudad española está el Museo Guggenheim?",
+    "pregunta": "¿En qué ciudad del norte de España se encuentra el icónico Museo Guggenheim?",
     "opciones": [
-      "Bilbao.",
-      "Madrid.",
-      "Valencia."
+      "En Pamplona.",
+      "En Bilbao.",
+      "En Oviedo."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El Museo Guggenheim de arte contemporáneo, diseñado por Frank Gehry, es icono de Bilbao (País Vasco).",
     "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4032,
     "tarea": 4,
-    "pregunta": "El Premio Cervantes se da a…",
+    "pregunta": "¿A qué perfil profesional se concede cada año el prestigioso Premio Cervantes?",
     "opciones": [
-      "actores.",
-      "escritores.",
-      "pintores."
+      "A deportistas olímpicos.",
+      "A arquitectos europeos.",
+      "A escritores en lengua española."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Premio Miguel de Cervantes es el máximo galardón literario en lengua española, entregado cada 23 de abril.",
     "imagen": "images/ccse/t4-linea-tiempo-cultura.svg"
   },
   {
     "id": 4033,
     "tarea": 4,
-    "pregunta": "¿Qué premio reconoce a los mejores actores y películas?",
+    "pregunta": "¿Qué galardón premia anualmente las mejores películas e interpretaciones del cine español?",
     "opciones": [
-      "Premio Goya.",
-      "Premio Nobel.",
-      "Premio Cervantes."
+      "Los Premios Goya.",
+      "Los Premios Max de danza.",
+      "El Premio Planeta."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Los Premios Goya son otorgados anualmente por la Academia de Cine a las mejores películas y profesionales del cine español.",
-    "imagen": "images/ccse/t4-linea-tiempo-cultura.svg"
+    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4034,
     "tarea": 4,
-    "pregunta": "¿Qué premios promueven en España valores científicos, culturales y humanísticos?",
+    "pregunta": "¿Qué premios entregados en Oviedo distinguen logros científicos, culturales y humanísticos?",
     "opciones": [
-      "Los Premios Cervantes.",
       "Los Premios Princesa de Asturias.",
-      "Los Premios Goya."
+      "Los Premios Ondas.",
+      "Los Premios Nacionales de Gastronomía."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Los Premios Princesa de Asturias distinguen anualmente labores científicas, culturales, sociales y humanísticas en Oviedo.",
-    "imagen": "images/ccse/t4-linea-tiempo-cultura.svg"
+    "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4035,
     "tarea": 4,
-    "pregunta": "¿Cuál de estos deportes es muy popular en España?",
+    "pregunta": "¿Qué deporte cuenta con mayor popularidad y seguimiento masivo en España?",
     "opciones": [
+      "El críquet.",
       "El fútbol.",
-      "El esquí",
-      "El golf."
+      "El hockey sobre hielo."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El fútbol es el deporte con mayor seguimiento, aficionados y licencias federativas en España.",
     "imagen": "images/ccse/ai-t4-patrimonio-cultura.jpg"
   },
   {
     "id": 4036,
     "tarea": 4,
-    "pregunta": "¿Cuál de estos deportistas juega al tenis?",
+    "pregunta": "¿En qué disciplina deportiva compite el campeón español Carlos Alcaraz?",
     "opciones": [
-      "Pau Gasol.",
-      "Carlos Sainz.",
-      "Carlos Alcaraz."
+      "En natación.",
+      "En motociclismo.",
+      "En tenis."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "El tenista murciano Carlos Alcaraz ha ganado varios títulos de Grand Slam y alcanzado el número 1 mundial.",
@@ -2774,36 +2774,36 @@
   {
     "id": 5001,
     "tarea": 5,
-    "pregunta": "¿Qué documento deben solicitar los extranjeros para residir legalmente en España?",
+    "pregunta": "¿Qué tarjeta acredita oficialmente la residencia legal en España de ciudadanos extracomunitarios?",
     "opciones": [
       "El Documento Nacional de Identidad (DNI).",
-      "La Tarjeta de Identidad de Extranjero (TIE).",
-      "El certificado de empadronamiento."
+      "El permiso internacional de conducir.",
+      "La Tarjeta de Identidad de Extranjero (TIE)."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La Tarjeta de Identidad de Extranjero (TIE) acredita la residencia legal en España de ciudadanos extracomunitarios.",
     "imagen": "images/ccse/t5-servicios-sociedad.svg"
   },
   {
     "id": 5002,
     "tarea": 5,
-    "pregunta": "¿Cuál es el documento que certifica el lugar de residencia del titular?",
+    "pregunta": "¿Qué documento municipal certifica el domicilio habitual donde reside una persona?",
     "opciones": [
+      "El informe de vida laboral.",
       "El certificado de empadronamiento.",
-      "La partida de nacimiento.",
-      "El carné de conducir."
+      "La tarjeta sanitaria europea."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El certificado de empadronamiento, expedido por el Ayuntamiento, acredita oficialmente el domicilio habitual.",
     "imagen": "images/ccse/t5-servicios-sociedad.svg"
   },
   {
     "id": 5003,
     "tarea": 5,
-    "pregunta": "¿A qué sustituye el registro electrónico individual?",
+    "pregunta": "¿A qué antiguo documento en papel ha reemplazado el nuevo registro electrónico individual del Registro Civil?",
     "opciones": [
-      "Al DNI.",
-      "Al permiso de conducir.",
+      "Al pasaporte.",
+      "Al DNI electrónico.",
       "Al libro de familia."
     ],
     "respuesta_correcta": 2,
@@ -2813,24 +2813,24 @@
   {
     "id": 5004,
     "tarea": 5,
-    "pregunta": "¿Cuál es la edad mínima para conducir un coche en España?",
+    "pregunta": "¿A partir de qué edad se puede obtener el permiso para conducir un turismo en España?",
     "opciones": [
-      "16 años.",
-      "18 años.",
-      "20 años."
+      "A partir de los 18 años.",
+      "A partir de los 21 años.",
+      "A partir de los 16 años."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Para obtener el permiso B (conducir turismos) en España es necesario haber cumplido 18 años.",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5005,
     "tarea": 5,
-    "pregunta": "El carné de conducir se hace en…",
+    "pregunta": "¿Qué organismo estatal gestiona las pruebas y la expedición del carné de conducir?",
     "opciones": [
-      "la Dirección General de Tráfico (DGT).",
-      "la Policía Nacional.",
-      "el Registro Civil."
+      "La Dirección General de Tráfico (DGT).",
+      "El Registro Civil.",
+      "La Agencia Tributaria."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "La Dirección General de Tráfico (DGT) gestiona los exámenes, expedición y puntos del permiso de conducir.",
@@ -2839,63 +2839,63 @@
   {
     "id": 5006,
     "tarea": 5,
-    "pregunta": "Para sacar el carné de conducir hay que aprobar…",
+    "pregunta": "¿Qué exámenes deben superarse para conseguir el permiso de conducir automóviles tipo B?",
     "opciones": [
-      "un examen teórico.",
-      "un examen práctico.",
-      "un examen teórico y otro práctico."
+      "Únicamente una entrevista presencial.",
+      "Una prueba teórica y otra prueba práctica.",
+      "Solo un examen teórico en línea."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Para obtener el carné de conducir tipo B se deben superar una prueba teórica y una prueba práctica de circulación.",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5007,
     "tarea": 5,
-    "pregunta": "¿Dónde se tramita el libro de familia?",
+    "pregunta": "¿En qué organismo público se inscribía y tramitaba el libro de familia y los hechos civiles?",
     "opciones": [
-      "En el Registro Civil.",
-      "En la Seguridad Social.",
-      "En las comisarías de policía."
+      "En el centro de salud.",
+      "En la Agencia Tributaria.",
+      "En el Registro Civil."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Registro Civil inscribe nacimientos, matrimonios y defunciones (y tramitaba tradicionalmente el libro de familia).",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5008,
     "tarea": 5,
-    "pregunta": "¿Cuál de estos canales de televisión es autonómico?",
+    "pregunta": "¿Cuál de estas cadenas de televisión tiene ámbito público autonómico?",
     "opciones": [
-      "Telecinco.",
-      "Nova.",
-      "Canal Sur."
+      "Canal 24 horas.",
+      "Canal Sur.",
+      "La 1 de TVE."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Canal Sur es la cadena de televisión pública autonómica de Andalucía.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5009,
     "tarea": 5,
-    "pregunta": "¿Cuánto dura el permiso de maternidad o paternidad?",
+    "pregunta": "¿Cuál es la duración establecida actualmente para el permiso de nacimiento (maternidad o paternidad)?",
     "opciones": [
-      "12 semanas.",
-      "19 semanas.",
-      "22 semanas."
+      "6 semanas.",
+      "8 semanas.",
+      "19 semanas."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El permiso por nacimiento y cuidado de menor en España se ha ampliado a 19 semanas (igual para ambos progenitores).",
-    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
+    "imagen": null
   },
   {
     "id": 5010,
     "tarea": 5,
-    "pregunta": "¿Cuál es la tasa máxima de alcohol en sangre permitida a los conductores, en gramos por litro (g/l)?",
+    "pregunta": "¿Cuál es el límite general máximo de alcohol en sangre autorizado para conductores en España (g/l)?",
     "opciones": [
-      "0,5.",
-      "0,7.",
-      "0,9."
+      "0,5 g/l.",
+      "0,9 g/l.",
+      "1,2 g/l."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "La tasa general máxima de alcohol en sangre es 0,5 g/l (y 0,3 g/l para conductores noveles y profesionales).",
@@ -2904,50 +2904,50 @@
   {
     "id": 5011,
     "tarea": 5,
-    "pregunta": "¿Cuál es el tipo de residencia más habitual en España?",
+    "pregunta": "¿Qué tipología de vivienda resulta más frecuente en las ciudades españolas?",
     "opciones": [
-      "Casa rural.",
-      "Piso en un edificio de viviendas.",
-      "Chalé independiente."
+      "Piso en un edificio residencial plurifamiliar.",
+      "Casa flotante.",
+      "Vivienda prefabricada rural."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "España destaca en Europa por el alto porcentaje de población que reside en pisos dentro de edificios plurifamiliares.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5012,
     "tarea": 5,
-    "pregunta": "¿Qué comunidad autónoma es conocida por la calidad de su aceite de oliva?",
+    "pregunta": "¿Qué comunidad autónoma destaca mundialmente por su producción y calidad de aceite de oliva?",
     "opciones": [
       "Cantabria.",
       "Andalucía.",
-      "La Rioja."
+      "Asturias."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Andalucía (especialmente Jaén y Córdoba) lidera la producción mundial de aceite de oliva virgen extra.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5013,
     "tarea": 5,
-    "pregunta": "¿Cómo se llama la revisión que deben pasar obligatoriamente los coches?",
+    "pregunta": "¿Cómo se conoce la inspección técnica periódica obligatoria que deben pasar los vehículos?",
     "opciones": [
-      "IBI (Impuesto sobre Bienes Inmuebles).",
-      "ITV (Inspección Técnica de Vehículos).",
-      "ITE (Inspección Técnica de Edificios)."
+      "NIE.",
+      "PAU.",
+      "ITV (Inspección Técnica de Vehículos)."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La ITV (Inspección Técnica de Vehículos) verifica periódicamente la seguridad y emisiones de los vehículos.",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5014,
     "tarea": 5,
-    "pregunta": "El aperitivo que acompaña a la bebida en bares y restaurantes se llama...",
+    "pregunta": "¿Qué nombre popular recibe la pequeña porción de comida que se sirve con la bebida en los bares?",
     "opciones": [
-      "bocadillo.",
-      "tapa.",
-      "primer plato."
+      "Entremés oficial.",
+      "Tapa.",
+      "Sobremesa."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La tapa es una pequeña porción de comida que suele acompañar a la bebida en bares de toda España.",
@@ -2956,115 +2956,115 @@
   {
     "id": 5015,
     "tarea": 5,
-    "pregunta": "¿Dónde se tramita la tarjeta sanitaria?",
+    "pregunta": "¿En qué establecimiento sanitario suele tramitarse la tarjeta sanitaria individual?",
     "opciones": [
-      "En la comisaría de policía.",
-      "En el centro de salud.",
-      "En el Ministerio de Sanidad."
+      "En una comisaría de tráfico.",
+      "En una oficina de Correos.",
+      "En el centro de salud."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La tarjeta sanitaria individual se tramita habitualmente en el centro de salud correspondiente al domicilio.",
     "imagen": "images/ccse/t5-servicios-sociedad.svg"
   },
   {
     "id": 5016,
     "tarea": 5,
-    "pregunta": "¿Con cuántos hijos una familia es numerosa?",
+    "pregunta": "Como regla general, ¿a partir de cuántos hijos se reconoce a una unidad familiar como familia numerosa?",
     "opciones": [
-      "Con 1 hijo.",
-      "Con 2 hijos.",
-      "Con 3 hijos."
+      "A partir de 3 hijos.",
+      "A partir de 5 hijos.",
+      "A partir de 2 hijos."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Con carácter general, una familia obtiene el título de familia numerosa a partir de 3 hijos.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5017,
     "tarea": 5,
-    "pregunta": "En España está permitido el matrimonio…",
+    "pregunta": "Según el Código Civil español, ¿entre quiénes está legalmente reconocido el matrimonio?",
     "opciones": [
-      "solo entre personas del mismo sexo.",
-      "entre personas del mismo y diferente sexo.",
-      "solo entre personas de diferente sexo."
+      "Entre personas del mismo o de diferente sexo.",
+      "Únicamente entre personas de diferente sexo.",
+      "Solo mediante ceremonia religiosa."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Desde 2005 la ley española reconoce el matrimonio con plenos efectos entre personas del mismo o diferente sexo.",
     "imagen": null
   },
   {
     "id": 5018,
     "tarea": 5,
-    "pregunta": "Los propietarios de perros deben registrarlos en…",
+    "pregunta": "¿En qué institución municipal deben censar a sus perros los propietarios?",
     "opciones": [
-      "el Ministerio de Justicia.",
-      "la comisaría de policía.",
-      "el Ayuntamiento."
+      "En la Dirección General de Tráfico.",
+      "En el Ayuntamiento.",
+      "En el Ministerio de Educación."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Las mascotas (perros) deben censarse en el registro municipal del Ayuntamiento, además de llevar microchip y vacunas.",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5019,
     "tarea": 5,
-    "pregunta": "Los principales ingredientes de la tortilla española son huevos y…",
+    "pregunta": "Además de los huevos, ¿qué ingrediente resulta esencial en la receta tradicional de la tortilla española?",
     "opciones": [
-      "pimientos.",
-      "patatas.",
-      "tomates."
+      "Arroz.",
+      "Garbanzos.",
+      "Patatas."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La tortilla española o de patatas se prepara tradicionalmente con huevos, patatas, aceite de oliva y sal (con o sin cebolla).",
     "imagen": null
   },
   {
     "id": 5020,
     "tarea": 5,
-    "pregunta": "¿Cuál es uno de los platos más conocidos internacionalmente de la gastronomía española?",
+    "pregunta": "¿Cuál de las siguientes recetas frías es uno de los platos españoles más reconocidos en el mundo?",
     "opciones": [
-      "Gazpacho.",
-      "Pizza.",
-      "Pasta."
+      "La feijoada.",
+      "El gazpacho.",
+      "El risotto."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El gazpacho andaluz (sopa fría de tomate, pepino, pimiento, aceite y pan) es un plato emblemático de España.",
     "imagen": null
   },
   {
     "id": 5021,
     "tarea": 5,
-    "pregunta": "¿Cuál de estos canales de televisión es público?",
+    "pregunta": "¿Cuál de estos canales pertenece a la radiotelevisión pública estatal española?",
     "opciones": [
-      "Tele 5.",
-      "La 1.",
-      "Antena 3."
+      "Telecinco.",
+      "Antena 3.",
+      "La 1."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La 1 pertenece a RTVE (Radiotelevisión Española), la corporación pública estatal.",
     "imagen": null
   },
   {
     "id": 5022,
     "tarea": 5,
-    "pregunta": "En una comunidad de vecinos, una de las normas es…",
+    "pregunta": "¿Qué regla básica de convivencia suele aplicarse en cualquier comunidad de propietarios?",
     "opciones": [
-      "abrir la puerta al cartero.",
-      "no molestar con ruido.",
-      "limpiar los espacios comunes."
+      "Evitar ruidos que molesten al descanso vecinal.",
+      "Mantener abiertas las puertas del portal de noche.",
+      "Prohibir visitas familiares los fines de semana."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "En las comunidades de vecinos es norma básica de convivencia respetar el descanso y evitar ruidos molestos.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5023,
     "tarea": 5,
-    "pregunta": "¿Cuál de estos es el principal ingrediente de la paella valenciana?",
+    "pregunta": "¿Qué cereal es el componente protagonista de la tradicional paella valenciana?",
     "opciones": [
-      "Arroz.",
-      "Chorizo.",
-      "Garbanzos."
+      "El arroz.",
+      "La avena.",
+      "El maíz."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El arroz es el ingrediente base de la paella valenciana, uno de los platos más representativos de la cocina española.",
@@ -3073,89 +3073,89 @@
   {
     "id": 5024,
     "tarea": 5,
-    "pregunta": "La sidra es una bebida típica de…",
+    "pregunta": "¿De qué comunidad autónoma es bebida emblemática la sidra natural?",
     "opciones": [
-      "Asturias.",
-      "Valencia.",
-      "Canarias."
+      "De Extremadura.",
+      "De Asturias.",
+      "De Canarias."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La sidra natural (elaborada con manzana y escanciada) es la bebida tradicional por excelencia de Asturias.",
     "imagen": null
   },
   {
     "id": 5025,
     "tarea": 5,
-    "pregunta": "Los españoles tienen dos apellidos, el primero es…",
+    "pregunta": "En España toda persona lleva dos apellidos; ¿cuál puede figurar en primer lugar por acuerdo familiar?",
     "opciones": [
-      "obligatoriamente el de la madre.",
-      "obligatoriamente el del padre.",
-      "puede ser el de la madre o el del padre."
+      "Obligatoriamente siempre el del padre.",
+      "Un apellido elegido libremente fuera de la familia.",
+      "El de la madre o el del padre indistintamente."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "Los padres pueden elegir de mutuo acuerdo el orden de los dos apellidos (primero el materno o el paterno).",
-    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5026,
     "tarea": 5,
-    "pregunta": "La Fiesta Nacional de España es el…",
+    "pregunta": "¿En qué fecha del calendario se conmemora la Fiesta Nacional de España?",
     "opciones": [
-      "6 de diciembre.",
-      "15 de agosto.",
-      "12 de octubre."
+      "El 25 de julio.",
+      "El 12 de octubre.",
+      "El 1 de mayo."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El 12 de octubre se celebra la Fiesta Nacional de España en todo el territorio.",
     "imagen": null
   },
   {
     "id": 5027,
     "tarea": 5,
-    "pregunta": "¿Qué días suelen cerrar la mayoría de las tiendas o el pequeño comercio?",
+    "pregunta": "¿Qué día de la semana permanece cerrado habitualmente el pequeño comercio en España?",
     "opciones": [
-      "Los lunes.",
-      "Los domingos.",
-      "Los sábados por la tarde."
+      "Los viernes.",
+      "Los miércoles.",
+      "Los domingos."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "En España los domingos son habitualmente día de descanso comercial para el pequeño comercio.",
-    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
+    "imagen": null
   },
   {
     "id": 5028,
     "tarea": 5,
-    "pregunta": "¿Dónde se hace el pasaporte?",
+    "pregunta": "¿En qué oficina pública se expide y renueva el pasaporte español?",
     "opciones": [
-      "En el registro civil.",
-      "En una comisaría de policía.",
-      "En el Ayuntamiento."
+      "En una comisaría de la Policía Nacional.",
+      "En un estanco autorizado.",
+      "En el centro de salud."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Tanto el DNI como el pasaporte español se expiden en las comisarías de la Policía Nacional con cita previa.",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5029,
     "tarea": 5,
-    "pregunta": "El Ministerio de Igualdad es el encargado de luchar contra la violencia de género y la…",
+    "pregunta": "Además de combatir la violencia de género, ¿contra qué problema trabaja el Ministerio de Igualdad?",
     "opciones": [
-      "separación.",
-      "discriminación.",
-      "solidaridad."
+      "Contra la discriminación.",
+      "Contra el fraude aduanero.",
+      "Contra las infracciones de tráfico."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El Ministerio de Igualdad impulsa políticas contra la violencia de género y cualquier forma de discriminación.",
     "imagen": null
   },
   {
     "id": 5030,
     "tarea": 5,
-    "pregunta": "¿Qué comunidad autónoma es conocida por la calidad de sus cavas?",
+    "pregunta": "¿Qué comunidad autónoma es célebre por concentrar la gran producción de cava español?",
     "opciones": [
       "Galicia.",
       "Cataluña.",
-      "Castilla-La Mancha."
+      "Canarias."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Cataluña (especialmente la comarca del Penedès) concentra la gran mayoría de la producción de cava español.",
@@ -3164,102 +3164,102 @@
   {
     "id": 5031,
     "tarea": 5,
-    "pregunta": "¿Qué documento se necesita para recibir atención médica en la sanidad pública?",
+    "pregunta": "¿Qué documento personal se presenta para recibir asistencia ordinaria en la sanidad pública?",
     "opciones": [
-      "El pasaporte.",
-      "La tarjeta sanitaria.",
-      "El certificado de nacimiento."
+      "El carné de biblioteca.",
+      "El certificado de matrimonio.",
+      "La tarjeta sanitaria."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La tarjeta sanitaria individual acredita el derecho a la asistencia en el Sistema Nacional de Salud.",
     "imagen": "images/ccse/t5-servicios-sociedad.svg"
   },
   {
     "id": 5032,
     "tarea": 5,
-    "pregunta": "El horario de Canarias, con respecto a la Península, es de…",
+    "pregunta": "¿Qué diferencia horaria existe en las Islas Canarias respecto a la Península y Baleares?",
     "opciones": [
-      "dos horas menos.",
-      "una hora menos.",
-      "una hora más."
+      "No hay ninguna diferencia horaria.",
+      "Una hora menos.",
+      "Una hora más."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Por su huso horario atlántico, en las Islas Canarias siempre es una hora menos que en la Península y Baleares.",
-    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
+    "imagen": null
   },
   {
     "id": 5033,
     "tarea": 5,
-    "pregunta": "Para acceder a la Universidad se debe superar una prueba de evaluación llamada…",
+    "pregunta": "¿Qué evaluación oficial debe superarse tras el Bachillerato para acceder a la Universidad?",
     "opciones": [
-      "Selectividad.",
-      "Examen preuniversitario.",
-      "Prueba de Acceso a la Universidad."
+      "La prueba de acceso a la ITV.",
+      "El examen CCSE.",
+      "La Prueba de Acceso a la Universidad."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "Tras el Bachillerato, el acceso a la Universidad requiere superar la Prueba de Acceso a la Universidad (PAU/EBAU).",
-    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5034,
     "tarea": 5,
-    "pregunta": "¿Cuál de estos productos necesita importar España de otros países?",
+    "pregunta": "¿Cuál de estas materias primas energéticas importa España mayoritariamente del exterior?",
     "opciones": [
       "Petróleo.",
-      "Aceite de oliva.",
-      "Medicamentos."
+      "Cítricos.",
+      "Aceite de oliva."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "España carece de grandes yacimientos petrolíferos propios, por lo que importa prácticamente todo el petróleo que consume.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5035,
     "tarea": 5,
-    "pregunta": "¿Qué tipo de impuestos tienen que pagar los ciudadanos en España?",
+    "pregunta": "¿Qué dos grandes categorías de tributos abonan los contribuyentes en España?",
     "opciones": [
-      "Impuestos directos como el IRPF.",
-      "Impuestos indirectos como el IVA.",
-      "Impuestos directos e indirectos."
+      "Impuestos directos e impuestos indirectos.",
+      "Únicamente tasas municipales voluntarias.",
+      "Solo aranceles de exportación."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El sistema fiscal español combina impuestos directos (como el IRPF) e indirectos sobre el consumo (como el IVA).",
-    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5036,
     "tarea": 5,
-    "pregunta": "Los adultos sin Bachillerato pueden estudiar en la Universidad haciendo una prueba especial a partir de los…",
+    "pregunta": "¿Desde qué edad pueden acceder a la Universidad mediante prueba específica los adultos sin Bachillerato?",
     "opciones": [
-      "18 años.",
-      "23 años.",
-      "25 años."
+      "A partir de los 18 años.",
+      "A partir de los 25 años.",
+      "A partir de los 35 años."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Las personas mayores de 25 años sin titulación previa pueden acceder a la Universidad mediante una prueba específica.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5037,
     "tarea": 5,
-    "pregunta": "¿Dónde puede encontrarse la siguiente norma «No pisar el césped, ni arrancar flores»?",
+    "pregunta": "¿En qué clase de espacios públicos suele verse el aviso «No pisar el césped ni arrancar flores»?",
     "opciones": [
-      "En zonas de recreo.",
-      "En los teatros.",
-      "En los estadios de fútbol."
+      "En estaciones de metro.",
+      "En oficinas bancarias.",
+      "En parques y zonas de recreo."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Indicaciones como no pisar el césped ni arrancar flores son normas habituales de parques y zonas de recreo.",
     "imagen": null
   },
   {
     "id": 5038,
     "tarea": 5,
-    "pregunta": "El Bachillerato en España…",
+    "pregunta": "¿Cuántos cursos académicos dura la etapa postobligatoria del Bachillerato en España?",
     "opciones": [
-      "es obligatorio.",
-      "se compone de dos cursos académicos.",
-      "es la enseñanza a alumnos de 14 a 16 años."
+      "Un solo trimestre.",
+      "Dos cursos académicos.",
+      "Cuatro cursos académicos."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El Bachillerato es educación postobligatoria de dos cursos académicos (generalmente entre los 16 y 18 años).",
@@ -3268,24 +3268,24 @@
   {
     "id": 5039,
     "tarea": 5,
-    "pregunta": "El Impuesto sobre el Valor Añadido (IVA) forma parte de los…",
+    "pregunta": "¿Dentro de qué categoría fiscal se clasifica el Impuesto sobre el Valor Añadido (IVA)?",
     "opciones": [
-      "Impuestos indirectos.",
-      "Impuestos sobre la renta.",
-      "Impuestos sobre sociedades."
+      "En las cotizaciones sindicales.",
+      "En los impuestos sobre la renta directa.",
+      "En los impuestos indirectos."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El IVA grava el consumo de bienes y servicios y es el principal impuesto indirecto en España.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5040,
     "tarea": 5,
-    "pregunta": "¿Qué número reciben los trabajadores al comenzar su primer empleo?",
+    "pregunta": "¿Qué número identificativo se asigna al trabajador cuando se incorpora a su primer empleo?",
     "opciones": [
-      "El de la Seguridad Social.",
-      "El del pasaporte.",
-      "El número de servicio."
+      "El número de la Seguridad Social.",
+      "El número de pasaporte.",
+      "El número de colegiado médico."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Al iniciar la primera actividad laboral se asigna el Número de Afiliación a la Seguridad Social (NUSS).",
@@ -3294,50 +3294,50 @@
   {
     "id": 5041,
     "tarea": 5,
-    "pregunta": "Los colegios públicos…",
+    "pregunta": "¿Qué coste de matrícula escolar tienen los colegios públicos de enseñanza básica en España?",
     "opciones": [
-      "pueden decidir su número de plazas.",
-      "pueden contratar a los profesores que quieran.",
-      "son gratuitos."
+      "Son gratuitos.",
+      "Tienen cuota mensual obligatoria privada.",
+      "Solo son gratuitos en municipios rurales."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "La enseñanza en los colegios e institutos públicos de España es gratuita.",
-    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5042,
     "tarea": 5,
-    "pregunta": "¿Cuál de estos puertos es uno de los principales de España?",
+    "pregunta": "¿Cuál de los siguientes puertos figura entre los de mayor tráfico marítimo de España?",
     "opciones": [
-      "Tenerife.",
-      "Alicante.",
-      "Algeciras."
+      "El puerto de Burgos.",
+      "El puerto de Algeciras.",
+      "El puerto de Zaragoza."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El puerto de Algeciras (Cádiz), junto al de Valencia y Barcelona, encabeza el tráfico marítimo en España y el Mediterráneo.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5043,
     "tarea": 5,
-    "pregunta": "Un colegio concertado es un colegio privado que…",
+    "pregunta": "¿Qué rasgo define a un colegio concertado en el sistema educativo español?",
     "opciones": [
-      "recibe dinero de la Administración.",
-      "financian los padres de los alumnos.",
-      "recibe dinero de los bancos."
+      "Es un centro exclusivamente universitario.",
+      "Es un colegio estatal gestionado por el Ejército.",
+      "Es un centro privado financiado con fondos públicos."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Los centros concertados son de titularidad privada pero están sostenidos con fondos públicos mediante concierto educativo.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5044,
     "tarea": 5,
-    "pregunta": "España exporta productos principalmente a países…",
+    "pregunta": "¿A qué bloque de países dirige España la mayor parte de sus exportaciones?",
     "opciones": [
-      "de Hispanoamérica.",
-      "de la Unión Europea.",
-      "del norte de África."
+      "A países de Asia Central.",
+      "A países de la Unión Europea.",
+      "A países de Oceanía."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La Unión Europea (especialmente Francia, Alemania, Italia y Portugal) es el principal destino de las exportaciones españolas.",
@@ -3346,37 +3346,37 @@
   {
     "id": 5045,
     "tarea": 5,
-    "pregunta": "Las bibliotecas públicas son gratuitas para…",
+    "pregunta": "¿Quiénes pueden utilizar gratuitamente las bibliotecas públicas en España?",
     "opciones": [
-      "todos.",
-      "los parados.",
-      "los niños."
+      "Solo propietarios de vivienda en el municipio.",
+      "Exclusivamente estudiantes universitarios.",
+      "Todas las personas."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El acceso y préstamo en las bibliotecas públicas municipales y autonómicas es gratuito para cualquier persona.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5046,
     "tarea": 5,
-    "pregunta": "¿Cuál de estos productos exporta España más que importa?",
+    "pregunta": "¿En cuál de estos bienes de consumo mantiene España una destacada tradición exportadora?",
     "opciones": [
-      "Gas.",
-      "Ropa.",
-      "Calzado."
+      "Calzado.",
+      "Gas natural licuado.",
+      "Petróleo crudo."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "España tiene una balanza comercial positiva en sectores como calzado, alimentación, automoción y productos químicos.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5047,
     "tarea": 5,
-    "pregunta": "Una persona mayor de 18 años puede obtener el título de Graduado en Educación Secundaria Obligatoria en…",
+    "pregunta": "¿Dónde puede cursar y obtener el título de ESO una persona mayor de 18 años?",
     "opciones": [
-      "un Centro de Educación de Personas Adultas.",
-      "un centro de enseñanza primaria.",
-      "una universidad."
+      "En un Centro de Educación de Personas Adultas.",
+      "En una escuela infantil.",
+      "En la Dirección General de Tráfico."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Los Centros de Educación de Personas Adultas (CEPA) permiten obtener el graduado en ESO a mayores de 18 años.",
@@ -3385,11 +3385,11 @@
   {
     "id": 5048,
     "tarea": 5,
-    "pregunta": "La formación profesional…",
+    "pregunta": "¿En qué dos grados principales se estructura la Formación Profesional (FP) tras la etapa básica?",
     "opciones": [
-      "es para mayores de 25 años.",
-      "puede ser de grado medio o superior.",
-      "es obligatoria."
+      "En grado primario y doctorado.",
+      "En grado medio y grado superior.",
+      "En grado municipal y estatal."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La Formación Profesional (FP) incluye FP Básica, Grado Medio (título de Técnico) y Grado Superior (Técnico Superior).",
@@ -3398,24 +3398,24 @@
   {
     "id": 5049,
     "tarea": 5,
-    "pregunta": "¿Adónde vamos para ver al médico de familia o al pediatra?",
+    "pregunta": "¿A qué servicio sanitario se acude en primer lugar para consultar al médico de familia o pediatra?",
     "opciones": [
-      "Al hospital.",
-      "Al centro de salud.",
-      "A la farmacia."
+      "A la farmacia de guardia.",
+      "Al registro civil.",
+      "Al centro de salud."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El centro de salud (atención primaria) atiende las consultas ordinarias de medicina de familia y pediatría.",
-    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5050,
     "tarea": 5,
-    "pregunta": "¿Para cuántos años vale la tarjeta sanitaria europea?",
+    "pregunta": "¿Cuál suele ser el periodo general de validez de la Tarjeta Sanitaria Europea?",
     "opciones": [
-      "Para un año.",
-      "Para dos años.",
-      "Para 10 años."
+      "Tres meses.",
+      "Dos años.",
+      "Diez años."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La Tarjeta Sanitaria Europea (TSE) tiene por lo general una validez de dos años para estancias temporales en Europa.",
@@ -3424,154 +3424,154 @@
   {
     "id": 5051,
     "tarea": 5,
-    "pregunta": "¿A qué hora se cena normalmente en España?",
+    "pregunta": "¿En qué franja horaria es más habitual cenar en España?",
     "opciones": [
-      "A las 18 h.",
-      "A las 23 h.",
-      "A las 21 o 22 h."
+      "Después de la 01:00 h.",
+      "Sobre las 17:30 h.",
+      "Entre las 21:00 y las 22:00 h."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "En España las comidas suelen ser más tardías que en el resto de Europa: se almuerza sobre las 14–15 h y se cena a las 21–22 h.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5052,
     "tarea": 5,
-    "pregunta": "¿Cuál es el número de teléfono único para cualquier emergencia?",
+    "pregunta": "¿Qué número gratuito unificado atiende cualquier emergencia en toda España y la UE?",
     "opciones": [
-      "060.",
       "112.",
-      "911."
+      "010.",
+      "060."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El 112 es el teléfono gratuito y único de emergencias en toda España y la Unión Europea (24 horas).",
     "imagen": "images/ccse/t5-servicios-sociedad.svg"
   },
   {
     "id": 5053,
     "tarea": 5,
-    "pregunta": "¿Cuál de estos periódicos se publica a nivel nacional?",
+    "pregunta": "¿Cuál de estos periódicos españoles tiene difusión impresa y digital de ámbito nacional?",
     "opciones": [
-      "El Diario Vasco.",
       "El País.",
-      "La Voz de Galicia."
+      "El Diario Oficial de Baleares.",
+      "La Gaceta Municipal Local."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El País es uno de los principales diarios de información general con difusión en toda España.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5054,
     "tarea": 5,
-    "pregunta": "¿Dónde se venden sellos y tabaco?",
+    "pregunta": "¿En qué establecimiento autorizado se venden oficialmente sellos postales y tabaco?",
     "opciones": [
-      "En el quiosco.",
       "En la farmacia.",
-      "En el estanco."
+      "En el estanco.",
+      "En el supermercado."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Los estancos tienen la autorización oficial para la venta de tabaco y efectos timbrados como sellos postales.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5055,
     "tarea": 5,
-    "pregunta": "¿Cuándo se puede llamar al número de teléfono para atención a víctimas de violencia de género?",
+    "pregunta": "¿Durante qué horario funciona la línea telefónica de atención a víctimas de violencia de género?",
     "opciones": [
-      "Las 24 horas del día.",
-      "En horario de mañana.",
-      "De lunes a viernes."
+      "Solo en horario de oficina de 9:00 a 14:00 h.",
+      "Únicamente fines de semana.",
+      "Las 24 horas del día, todos los días."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El teléfono 016 atiende a víctimas de violencia de género las 24 horas del día, los 365 días del año.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5056,
     "tarea": 5,
-    "pregunta": "La organización que trabaja para conseguir la integración de las personas con discapacidad visual es…",
+    "pregunta": "¿Qué entidad española impulsa la integración social y laboral de personas con discapacidad visual?",
     "opciones": [
-      "la ONCE.",
-      "Unicef.",
-      "Cáritas."
+      "La RAE.",
+      "La ONCE.",
+      "La DGT."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "La ONCE (Organización Nacional de Ciegos Españoles) impulsa la inclusión social y laboral de personas con discapacidad visual.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5057,
     "tarea": 5,
-    "pregunta": "El Camino de Santiago es…",
+    "pregunta": "¿Qué reconocimiento cultural internacional posee el Camino de Santiago?",
     "opciones": [
-      "Patrimonio de la Humanidad.",
-      "una vía de ferrocarril.",
-      "una ruta para excursionistas."
+      "Es una autopista estatal.",
+      "Es un parque natural privado.",
+      "Es Patrimonio de la Humanidad."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El Camino de Santiago está declarado Patrimonio de la Humanidad por la UNESCO y Primer Itinerario Cultural Europeo.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5058,
     "tarea": 5,
-    "pregunta": "¿Cuál es el canal de televisión estatal que transmite noticias de actualidad nacional e internacional continuamente?",
+    "pregunta": "¿Qué canal público estatal emite información continua de noticias las 24 horas?",
     "opciones": [
+      "Canal 24 horas.",
       "Teledeporte.",
-      "La 1.",
-      "Canal 24 horas."
+      "Clan TV."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El Canal 24 horas de RTVE emite información continua estatal e internacional durante todo el día.",
     "imagen": null
   },
   {
     "id": 5059,
     "tarea": 5,
-    "pregunta": "El teléfono gratuito para las víctimas de violencia de género es el…",
+    "pregunta": "¿Cuál es el teléfono gratuito y confidencial de ayuda a víctimas de violencia de género en España?",
     "opciones": [
-      "091.",
-      "112.",
-      "016."
+      "016.",
+      "060.",
+      "092."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El 016 es gratuito, confidencial, funciona las 24 horas y no deja rastro en la factura telefónica.",
     "imagen": "images/ccse/t5-servicios-sociedad.svg"
   },
   {
     "id": 5060,
     "tarea": 5,
-    "pregunta": "En España, la red de trenes puede ser de larga distancia, de media distancia y…",
+    "pregunta": "Además de Larga Distancia y Media Distancia, ¿qué servicio ferroviario conecta áreas metropolitanas?",
     "opciones": [
-      "de cercanías.",
-      "rural.",
-      "transnacional."
+      "Trenes transoceánicos.",
+      "Trenes de Cercanías.",
+      "Trenes exclusivamente turísticos."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Renfe opera servicios ferroviarios de Larga Distancia (AVE/Alvia), Media Distancia y Cercanías en áreas metropolitanas.",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5061,
     "tarea": 5,
-    "pregunta": "¿Qué está prohibido en la puerta de un colegio?",
+    "pregunta": "¿Qué conducta está prohibida por ley en los accesos inmediatos a colegios y parques infantiles?",
     "opciones": [
-      "Fumar un cigarrillo.",
-      "Conducir un coche.",
-      "Vender refrescos."
+      "Caminar con mochila.",
+      "Estacionar bicicletas en zonas habilitadas.",
+      "Fumar cigarrillos."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La ley antitabaco prohíbe fumar en centros docentes, parques infantiles y accesos inmediatos a colegios y hospitales.",
-    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5062,
     "tarea": 5,
-    "pregunta": "¿Qué título se obtiene al finalizar un ciclo de grado medio de Formación Profesional?",
+    "pregunta": "¿Qué titulación oficial obtiene quien culmina un ciclo de Formación Profesional de Grado Medio?",
     "opciones": [
-      "Bachiller.",
-      "Técnico.",
-      "Graduado en ESO."
+      "Título de Licenciado.",
+      "Título de Técnico.",
+      "Título de Doctor."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Quien completa un ciclo formativo de Grado Medio de FP recibe la titulación oficial de Técnico.",
@@ -3580,37 +3580,37 @@
   {
     "id": 5063,
     "tarea": 5,
-    "pregunta": "¿Qué título se obtiene tras realizar una tesis doctoral en España?",
+    "pregunta": "¿Qué grado académico universitario máximo se alcanza tras defender una tesis doctoral?",
     "opciones": [
-      "Máster.",
-      "Graduado.",
+      "Técnico auxiliar.",
+      "Bachiller.",
       "Doctor."
     ],
     "respuesta_correcta": 2,
     "explicacion_corta": "El título de Doctor representa el nivel académico superior universitario y se obtiene tras defender una tesis doctoral.",
-    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
+    "imagen": null
   },
   {
     "id": 5064,
     "tarea": 5,
-    "pregunta": "¿Dónde se compran las medicinas con receta?",
+    "pregunta": "¿En qué establecimiento deben adquirirse los medicamentos que requieren receta médica?",
     "opciones": [
-      "En el hospital",
-      "En el centro de salud.",
-      "En la farmacia."
+      "En la farmacia.",
+      "En el estanco.",
+      "En un herbolario."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Los medicamentos con receta médica solo pueden dispensarse en oficinas de farmacia autorizadas.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5065,
     "tarea": 5,
-    "pregunta": "¿Cuál de estas tres recomendaciones podemos encontrar en un parque?",
+    "pregunta": "¿Cuál de estas pautas cívicas es habitual encontrar señalizada en un parque público?",
     "opciones": [
       "No pisar el césped.",
-      "Se recomienda pagar el billete con el dinero justo.",
-      "Respetar las normas sobre equipaje."
+      "Circular a 50 km/h.",
+      "Hablar únicamente en silencio absoluto."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "En parques y jardines públicos es habitual la indicación de no pisar el césped para proteger las zonas verdes.",
@@ -3619,11 +3619,11 @@
   {
     "id": 5066,
     "tarea": 5,
-    "pregunta": "¿Cuál de las siguientes cosas es obligatoria para el propietario de un coche en España?",
+    "pregunta": "¿Qué requisito legal resulta obligatorio contratar para poder circular con un automóvil en España?",
     "opciones": [
-      "El garaje",
-      "El seguro.",
-      "La alarma."
+      "Un televisor integrado.",
+      "Un seguro obligatorio del vehículo.",
+      "Un permiso del Ayuntamiento para cada viaje."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "Todo vehículo a motor que circule en España debe disponer obligatoriamente de un seguro de responsabilidad civil.",
@@ -3632,50 +3632,50 @@
   {
     "id": 5067,
     "tarea": 5,
-    "pregunta": "El aeropuerto Adolfo Suárez está en…",
+    "pregunta": "¿En qué ciudad se encuentra el aeropuerto internacional Adolfo Suárez?",
     "opciones": [
-      "Barcelona.",
-      "Madrid",
-      "Bilbao."
+      "En Barcelona.",
+      "En Valencia.",
+      "En Madrid."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El aeropuerto internacional Adolfo Suárez Madrid-Barajas es el principal aeropuerto de España.",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5068,
     "tarea": 5,
-    "pregunta": "En un coche es obligatorio el uso del cinturón de seguridad...",
+    "pregunta": "¿En qué plazas de un turismo resulta obligatorio abrocharse el cinturón de seguridad?",
     "opciones": [
-      "solo en el asiento del conductor.",
-      "en los asientos delanteros.",
-      "en todos los asientos."
+      "Solo cuando se circula de noche.",
+      "En todos los asientos, delanteros y traseros.",
+      "Únicamente en el asiento del conductor."
     ],
-    "respuesta_correcta": 2,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El cinturón de seguridad es obligatorio para conductor y pasajeros en todos los asientos (delanteros y traseros).",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5069,
     "tarea": 5,
-    "pregunta": "¿Cuál es el límite de velocidad en autopista?",
+    "pregunta": "¿Cuál es el límite genérico máximo de velocidad para turismos en autopistas y autovías?",
     "opciones": [
+      "150 km/h.",
       "90 km/h.",
-      "120 km/h.",
-      "150 km/h."
+      "120 km/h."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "En autopistas y autovías españolas el límite genérico de velocidad para turismos es de 120 km/h.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5070,
     "tarea": 5,
-    "pregunta": "Ceder el asiento a las personas con movilidad reducida es una norma que encontramos indicada en…",
+    "pregunta": "¿En qué servicio es norma ceder los asientos reservados a personas con movilidad reducida?",
     "opciones": [
-      "el transporte público.",
-      "las bibliotecas.",
-      "los museos."
+      "En el transporte público.",
+      "En los cines privados.",
+      "En las bibliotecas universitarias."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "En autobuses, metro y trenes existen asientos reservados prioritarios para personas mayores, embarazadas o con movilidad reducida.",
@@ -3684,24 +3684,24 @@
   {
     "id": 5071,
     "tarea": 5,
-    "pregunta": "¿Cuál es el medio de transporte público que tiene una luz verde encendida si está libre?",
+    "pregunta": "¿Qué vehículo de transporte público muestra una luz verde encendida cuando está disponible?",
     "opciones": [
-      "El autobús.",
       "El taxi.",
+      "El tren de cercanías.",
       "El tranvía."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "Los taxis libres en España se identifican circulando con el piloto luminoso verde encendido en el techo.",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5072,
     "tarea": 5,
-    "pregunta": "¿Qué debes hacer si tienes un perro?",
+    "pregunta": "¿Qué obligaciones sanitarias y de identificación tiene quien posee un perro en España?",
     "opciones": [
-      "Pasearlo sin correa.",
-      "Ponerle un microchip y vacunarlo",
-      "No recoger sus excrementos."
+      "Inscribirlo en el Registro Civil.",
+      "Identificarlo con microchip y mantener sus vacunas.",
+      "Sacarle pasaporte comunitario aunque no viaje."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "La normativa obliga a identificar a los perros con microchip, mantener sus vacunas al día y censarlos.",
@@ -3710,102 +3710,102 @@
   {
     "id": 5073,
     "tarea": 5,
-    "pregunta": "Los españoles necesitan el pasaporte para viajar a…",
+    "pregunta": "¿Para viajar a cuál de estos destinos necesitan pasaporte en vigor los ciudadanos españoles?",
     "opciones": [
-      "Italia.",
-      "China.",
-      "Alemania."
+      "A Francia.",
+      "A Portugal.",
+      "A China."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Para viajar fuera del espacio Schengen y la UE (como a China) los ciudadanos españoles necesitan pasaporte en vigor.",
     "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   },
   {
     "id": 5074,
     "tarea": 5,
-    "pregunta": "¿Cuál es la edad mínima para trabajar en España?",
+    "pregunta": "¿Cuál es la edad mínima legal establecida para trabajar en España?",
     "opciones": [
+      "20 años.",
       "16 años.",
-      "18 años.",
-      "21 años."
+      "14 años."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "El Estatuto de los Trabajadores fija en 16 años la edad mínima legal para acceder al empleo en España.",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5075,
     "tarea": 5,
-    "pregunta": "¿Cuál es el sector de mayor peso en la economía española?",
+    "pregunta": "¿Qué sector económico aporta el mayor porcentaje al PIB y empleo de España?",
     "opciones": [
-      "Agricultura.",
-      "Servicios.",
-      "Construcción."
+      "La silvicultura.",
+      "La minería.",
+      "El sector servicios."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "El sector terciario o de servicios (turismo, comercio, transporte, finanzas) representa más del 70 % del PIB español.",
-    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
+    "imagen": null
   },
   {
     "id": 5076,
     "tarea": 5,
-    "pregunta": "España es innovadora en el sector de…",
+    "pregunta": "¿En qué ámbito energético destaca España por su capacidad innovadora y producción?",
     "opciones": [
-      "la ingeniería aeroespacial.",
-      "las energías renovables.",
-      "la energía nuclear."
+      "En las energías renovables.",
+      "En la minería de diamantes.",
+      "En la extracción de petróleo."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "España es referente europeo y mundial en producción e ingeniería de energías renovables (eólica y solar).",
-    "imagen": null
+    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5077,
     "tarea": 5,
-    "pregunta": "¿Cómo se llama la ley laboral más importante de España?",
+    "pregunta": "¿Qué nombre recibe la ley básica que regula los derechos y obligaciones laborales en España?",
     "opciones": [
-      "La Constitución.",
       "El Estatuto de los Trabajadores.",
-      "El Servicio Público de Empleo Estatal."
+      "El Código de Comercio Marítimo.",
+      "La Ley de Seguridad Vial."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 0,
     "explicacion_corta": "El Estatuto de los Trabajadores es la norma básica que regula los derechos y deberes laborales en España.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5078,
     "tarea": 5,
-    "pregunta": "¿Cuál de estos establecimientos está abierto 24 horas si es necesario?",
+    "pregunta": "¿Qué tipo de establecimiento sanitario ofrece turnos de guardia abiertos las 24 horas?",
     "opciones": [
-      "Farmacia.",
-      "Pescadería.",
-      "Librería."
+      "La librería.",
+      "La farmacia.",
+      "El estanco."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "Existen farmacias de guardia que permanecen abiertas las 24 horas para cubrir urgencias médicas.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5079,
     "tarea": 5,
-    "pregunta": "La educación infantil en España…",
+    "pregunta": "¿En cuántos ciclos se organiza la Educación Infantil (de 0 a 6 años) en España?",
     "opciones": [
-      "es obligatoria.",
-      "tiene dos ciclos.",
-      "empieza a los 4 años."
+      "En cuatro ciclos obligatorios.",
+      "En un único semestre.",
+      "En dos ciclos (0-3 y 3-6 años)."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "La Educación Infantil (0 a 6 años, voluntaria) se divide en dos ciclos: de 0 a 3 años y de 3 a 6 años.",
-    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
+    "imagen": null
   },
   {
     "id": 5080,
     "tarea": 5,
-    "pregunta": "¿Cuándo empieza el calendario escolar?",
+    "pregunta": "¿En qué mes del año da comienzo habitualmente el curso escolar en España?",
     "opciones": [
-      "En agosto.",
+      "En enero.",
       "En septiembre.",
-      "En octubre."
+      "En julio."
     ],
     "respuesta_correcta": 1,
     "explicacion_corta": "El curso escolar en España comienza habitualmente en septiembre y finaliza en junio.",
@@ -3814,37 +3814,37 @@
   {
     "id": 5081,
     "tarea": 5,
-    "pregunta": "Las Escuelas Oficiales de Idiomas…",
+    "pregunta": "¿A partir de qué edad están dirigidas las enseñanzas de las Escuelas Oficiales de Idiomas (EOI)?",
     "opciones": [
-      "son centros de enseñanza privada.",
-      "son para mayores de 16 años.",
-      "dependen del Instituto Cervantes."
+      "Solo para mayores de 40 años.",
+      "Exclusivamente para niños menores de 10 años.",
+      "Para mayores de 16 años."
     ],
-    "respuesta_correcta": 1,
+    "respuesta_correcta": 2,
     "explicacion_corta": "Las Escuelas Oficiales de Idiomas (EOI) son centros públicos para el aprendizaje de lenguas dirigidos a mayores de 16 años.",
     "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
   },
   {
     "id": 5082,
     "tarea": 5,
-    "pregunta": "¿Cuál es el documento que recoge los años de cotización a la Seguridad Social?",
+    "pregunta": "¿Cómo se llama el documento oficial de la Seguridad Social que detalla los periodos cotizados?",
     "opciones": [
       "Informe de vida laboral.",
-      "Recibo de finiquito.",
-      "Certificado de profesionalidad."
+      "Permiso de residencia.",
+      "Certificado de empadronamiento."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "El Informe de Vida Laboral (expedido por la Tesorería de la Seguridad Social) detalla todos los periodos cotizados.",
-    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
+    "imagen": "images/ccse/t5-servicios-sociedad.svg"
   },
   {
     "id": 5083,
     "tarea": 5,
-    "pregunta": "Los convenios colectivos de una empresa son los que se firman con los representantes de los trabajadores sobre…",
+    "pregunta": "¿Sobre qué materia versan los convenios colectivos acordados entre empresas y representantes laborales?",
     "opciones": [
-      "las condiciones laborales.",
-      "el futuro de la empresa.",
-      "la relación con los clientes."
+      "Sobre las condiciones laborales y salariales.",
+      "Sobre los horarios de apertura de museos.",
+      "Sobre la normativa de tráfico urbano."
     ],
     "respuesta_correcta": 0,
     "explicacion_corta": "Los convenios colectivos regulan salarios, jornadas, vacaciones y demás condiciones laborales entre empresas y sindicatos.",
@@ -3853,14 +3853,14 @@
   {
     "id": 5084,
     "tarea": 5,
-    "pregunta": "¿En cuál de estos sectores destaca España?",
+    "pregunta": "¿En cuál de las siguientes actividades económicas sobresale España a escala internacional?",
     "opciones": [
+      "En la producción de caucho natural.",
       "En el turismo.",
-      "En la industria automovilística.",
-      "En tecnología digital."
+      "En la exportación de gas polar."
     ],
-    "respuesta_correcta": 0,
+    "respuesta_correcta": 1,
     "explicacion_corta": "España figura entre los destinos turísticos más visitados del mundo y el turismo es motor clave de su economía.",
-    "imagen": "images/ccse/ai-t5-sanidad-educacion.jpg"
+    "imagen": "images/ccse/ai-t5-tramites-movilidad.jpg"
   }
 ]

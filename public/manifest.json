@@ -3,7 +3,7 @@
   "short_name": "CCSE Studio",
   "description": "PWA educativa offline-first para preparar las 5 tareas oficiales del examen CCSE del Instituto Cervantes.",
   "lang": "es-ES",
-  "start_url": "/",
+  "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -35,14 +35,14 @@
       "name": "Lección de 3 minutos",
       "short_name": "Lección rápida",
       "description": "Inicia una micro-sesión diaria de 10 preguntas",
-      "url": "/?launch=quick",
+      "url": "/app?launch=quick",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Simulacro Real (25 preguntas)",
       "short_name": "Simulacro",
-      "description": "Practica el examen oficial con 45 minutos",
-      "url": "/?launch=simulacro",
+      "description": "Practica el examen con 45 minutos",
+      "url": "/app?launch=simulacro",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]

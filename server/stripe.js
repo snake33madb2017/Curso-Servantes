@@ -24,8 +24,8 @@ async function createStripeCheckoutSession({ user, origin }) {
     '300 preguntas oficiales explicadas, simulacros ilimitados, recursos visuales originales, modo audio, mapa interactivo y soporte técnico por incidencias.'
   );
   params.set('line_items[0][quantity]', '1');
-  params.set('success_url', `${baseUrl}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`);
-  params.set('cancel_url', `${baseUrl}/?checkout=cancel`);
+  params.set('success_url', `${baseUrl}/app?checkout=success&session_id={CHECKOUT_SESSION_ID}`);
+  params.set('cancel_url', `${baseUrl}/app?checkout=cancel`);
 
   if (user) {
     params.set('client_reference_id', String(user.id));

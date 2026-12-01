@@ -1,11 +1,14 @@
-const APP_CACHE = 'ccse-studio-shell-v7';
+const APP_CACHE = 'ccse-studio-shell-v8';
 const IMAGES_CACHE = 'ccse-studio-images-v3';
 const API_CACHE = 'ccse-studio-api-v1';
 
 const APP_SHELL_ASSETS = [
   '/',
+  '/app',
+  '/landing.html',
   '/index.html',
   '/manifest.json',
+  '/css/landing.css',
   '/css/styles.css',
   '/js/icons.js',
   '/js/offline-db.js',
@@ -14,7 +17,8 @@ const APP_SHELL_ASSETS = [
   '/js/app.js',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/icons/icon.svg'
+  '/icons/icon.svg',
+  '/icons/og-share.png'
 ];
 
 async function cacheAllCcseImages() {
@@ -160,7 +164,7 @@ self.addEventListener('push', (event) => {
     body: 'Dedica 3 minutos hoy para mantener tu racha de preparación.',
     icon: '/icons/icon-192.png',
     badge: '/icons/icon-192.png',
-    data: { url: '/?launch=quick' }
+    data: { url: '/app?launch=quick' }
   };
 
   if (event.data) {
@@ -179,14 +183,14 @@ self.addEventListener('push', (event) => {
       tag: payload.tag || 'ccse-studio-reminder',
       renotify: true,
       vibrate: [120, 60, 120],
-      data: payload.data || { url: '/?launch=quick' }
+      data: payload.data || { url: '/app?launch=quick' }
     })
   );
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/';
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/app';
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {

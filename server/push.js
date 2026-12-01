@@ -148,7 +148,7 @@ async function checkAndSendDailyReminders(db, now = new Date()) {
       badge: '/icons/icon-192.png',
       tag: `ccse-daily-${profile.id}-${today}`,
       data: {
-        url: '/?launch=quick',
+        url: '/app?launch=quick',
         profileId: profile.id
       }
     });

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" shape-rendering="geometricPrecision">
+  <rect width="1200" height="630" fill="#1B365D"/>
+  <rect x="36" y="36" width="1128" height="558" rx="22" fill="none" stroke="#C5A059" stroke-opacity="0.45" stroke-width="3"/>
+  <rect x="76" y="84" width="440" height="42" rx="21" fill="#FFFFFF" fill-opacity="0.12"/>
+  <text x="296" y="111" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#E6C27A">TEMARIO 2026 · APP EDUCATIVA INDEPENDIENTE</text>
+  <text x="76" y="218" font-family="system-ui, Segoe UI, sans-serif" font-size="64" font-weight="900" fill="#FFFFFF">CCSE Studio</text>
+  <text x="76" y="278" font-family="system-ui, Segoe UI, sans-serif" font-size="30" font-weight="600" fill="#CBD5E1">Prepara el examen de nacionalidad española</text>
+  <text x="76" y="320" font-family="system-ui, Segoe UI, sans-serif" font-size="30" font-weight="600" fill="#CBD5E1">en 5 minutos al día, 100 % offline.</text>
+  <rect x="76" y="374" width="318" height="82" rx="14" fill="#1E6B52"/>
+  <text x="235" y="410" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="23" font-weight="800" fill="#FFFFFF">5 preguntas gratis</text>
+  <text x="235" y="438" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#D1FAE5">Sin tarjeta · Pack Completo 14,99 €</text>
+  <rect x="424" y="374" width="700" height="166" rx="16" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <text x="458" y="416" font-family="system-ui, Segoe UI, sans-serif" font-size="20" font-weight="800" fill="#E6C27A">INCLUYE TODO PARA APROBAR</text>
+  <text x="458" y="452" font-family="system-ui, Segoe UI, sans-serif" font-size="19" fill="#F8FAFC">• 300 preguntas originales explicadas (5 tareas 2026)</text>
+  <text x="458" y="484" font-family="system-ui, Segoe UI, sans-serif" font-size="19" fill="#F8FAFC">• Simulacros (25 preg. / 45 min) + Predictor APTO</text>
+  <text x="458" y="516" font-family="system-ui, Segoe UI, sans-serif" font-size="19" fill="#F8FAFC">• Modo Audio manos libres + Mapa Interactivo + Offline</text>
+  <text x="76" y="566" font-family="system-ui, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#94A3B8">Herramienta educativa independiente · No afiliada al Instituto Cervantes</text>
+</svg>
