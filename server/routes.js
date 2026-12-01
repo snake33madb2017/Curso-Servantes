@@ -428,18 +428,52 @@ function createApiRouter(db) {
     });
   });
 
-  // ================= PROFILES =================
-  router.get('/profiles', (_req, res) => {
-    const rows = db.prepare('SELECT * FROM profiles ORDER BY id ASC').all();
+  // ================= PROFILES (AISLADOS POR VISITANTE / CUENTA) =================
+  router.get('/profiles', (req, res) => {
+    const ownerKey = String(req.query.ownerKey || '').trim().slice(0, 80) || null;
+    const userId = req.query.userId ? Number(req.query.userId) : null;
+
+    let rows = [];
+    if (userId && ownerKey) {
+      rows = db
+        .prepare('SELECT * FROM profiles WHERE user_id = ? OR owner_key = ? ORDER BY id ASC')
+        .all(userId, ownerKey);
+    } else if (userId) {
+      rows = db.prepare('SELECT * FROM profiles WHERE user_id = ? ORDER BY id ASC').all(userId);
+    } else if (ownerKey) {
+      rows = db.prepare('SELECT * FROM profiles WHERE owner_key = ? ORDER BY id ASC').all(ownerKey);
+    } else {
+      rows = db.prepare('SELECT * FROM profiles ORDER BY id ASC').all();
+    }
+
+    // Si es un visitante o cuenta nueva sin perfil todavía, crearle 1 perfil limpio propio (sin usuarios demo)
+    if (rows.length === 0 && (ownerKey || userId)) {
+      let defaultName = 'Invitado';
+      if (userId) {
+        const u = db.prepare('SELECT nombre FROM users WHERE id = ?').get(userId);
+        if (u && u.nombre) defaultName = u.nombre;
+      }
+      const info = db
+        .prepare(`
+          INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time, owner_key, user_id)
+          VALUES (?, 'user', '#1B365D', 10, '17:30', ?, ?)
+        `)
+        .run(defaultName, ownerKey, userId);
+      const created = db.prepare('SELECT * FROM profiles WHERE id = ?').get(info.lastInsertRowid);
+      rows = [created];
+    }
+
     res.json({ profiles: rows.map((r) => getProfileSummary(db, r)) });
   });
 
   router.post('/profiles', (req, res) => {
     const name = String(req.body.name || '').trim();
-    const avatar = String(req.body.avatar || '🌟').trim().slice(0, 8);
-    const color = String(req.body.color || '#D95D39').trim();
+    const avatar = String(req.body.avatar || 'user').trim().slice(0, 16);
+    const color = String(req.body.color || '#1B365D').trim();
     const dailyGoal = Number(req.body.daily_goal_questions || 10);
     const notificationTime = String(req.body.notification_time || '17:30').trim();
+    const ownerKey = req.body.owner_key ? String(req.body.owner_key).trim().slice(0, 80) : null;
+    const userId = req.body.user_id ? Number(req.body.user_id) : null;
 
     if (name.length < 1 || name.length > 32) {
       return res.status(400).json({ error: 'El nombre debe tener entre 1 y 32 caracteres.' });
@@ -447,10 +481,10 @@ function createApiRouter(db) {
 
     const result = db
       .prepare(`
-        INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time, owner_key, user_id)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
       `)
-      .run(name, avatar, color, [10, 20, 30].includes(dailyGoal) ? dailyGoal : 10, notificationTime);
+      .run(name, avatar, color, [10, 20, 30].includes(dailyGoal) ? dailyGoal : 10, notificationTime, ownerKey, userId);
 
     const created = db.prepare('SELECT * FROM profiles WHERE id = ?').get(result.lastInsertRowid);
     res.status(201).json({ profile: getProfileSummary(db, created) });
@@ -499,12 +533,22 @@ function createApiRouter(db) {
 
   router.delete('/profiles/:id', (req, res) => {
     const id = Number(req.params.id);
-    const count = db.prepare('SELECT COUNT(*) as c FROM profiles').get().c;
-    if (count <= 1) {
-      return res.status(400).json({ error: 'Debe quedar al menos un perfil activo en el dispositivo.' });
+    const target = db.prepare('SELECT id, owner_key, user_id FROM profiles WHERE id = ?').get(id);
+    if (!target) return res.status(404).json({ error: 'Perfil no encontrado.' });
+
+    let siblingCount = 1;
+    if (target.user_id || target.owner_key) {
+      siblingCount = db
+        .prepare('SELECT COUNT(*) as c FROM profiles WHERE (user_id IS NOT NULL AND user_id = ?) OR (owner_key IS NOT NULL AND owner_key = ?)')
+        .get(target.user_id || -1, target.owner_key || '__none__').c;
+    } else {
+      siblingCount = db.prepare('SELECT COUNT(*) as c FROM profiles').get().c;
     }
-    const info = db.prepare('DELETE FROM profiles WHERE id = ?').run(id);
-    if (info.changes === 0) return res.status(404).json({ error: 'Perfil no encontrado.' });
+
+    if (siblingCount <= 1) {
+      return res.status(400).json({ error: 'Debe quedar al menos un perfil activo en tu dispositivo.' });
+    }
+    db.prepare('DELETE FROM profiles WHERE id = ?').run(id);
     res.json({ deleted: true, id });
   });
 
@@ -969,6 +1013,8 @@ function createApiRouter(db) {
     const rawProvider = String(req.body.auth_provider || 'email').trim().toLowerCase();
     const authProvider = ['google', 'apple', 'email'].includes(rawProvider) ? rawProvider : 'email';
     const guestUsed = Math.max(0, Math.min(FREE_QUESTION_LIMIT, Number(req.body.preguntas_gratis_usadas || 0)));
+    const ownerKey = req.body.ownerKey ? String(req.body.ownerKey).trim().slice(0, 80) : null;
+    const activeProfileId = req.body.activeProfileId ? Number(req.body.activeProfileId) : null;
 
     if (nombre.length < 2 || nombre.length > 60) {
       return res.status(400).json({ error: 'Introduce un nombre válido (mínimo 2 caracteres).' });
@@ -983,6 +1029,29 @@ function createApiRouter(db) {
       return res.status(400).json({ error: 'Introduce un número de teléfono válido (al menos 6 dígitos).' });
     }
 
+    function linkProfileToUser(userRow) {
+      // Si el visitante tenía un perfil activo anónimo ("Invitado"), renombrarlo con su nombre real y vincularlo
+      if (activeProfileId) {
+        const p = db.prepare('SELECT * FROM profiles WHERE id = ?').get(activeProfileId);
+        if (p && (!p.user_id || p.user_id === userRow.id)) {
+          const nextName = p.name === 'Invitado' ? userRow.nombre.slice(0, 32) : p.name;
+          db.prepare('UPDATE profiles SET name = ?, user_id = ?, owner_key = COALESCE(owner_key, ?) WHERE id = ?')
+            .run(nextName, userRow.id, ownerKey, p.id);
+          return p.id;
+        }
+      }
+      const existingProf = db.prepare('SELECT id FROM profiles WHERE user_id = ? ORDER BY id ASC').get(userRow.id);
+      if (existingProf) return existingProf.id;
+
+      const info = db
+        .prepare(`
+          INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time, owner_key, user_id)
+          VALUES (?, 'user', '#1B365D', 10, '17:30', ?, ?)
+        `)
+        .run(userRow.nombre.slice(0, 32), ownerKey, userRow.id);
+      return info.lastInsertRowid;
+    }
+
     const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
     if (existing) {
       const mergedUsed = Math.max(existing.preguntas_gratis_usadas || 0, guestUsed);
@@ -992,8 +1061,9 @@ function createApiRouter(db) {
         WHERE id = ?
       `).run(nombre, apellidos, telefono, authProvider, mergedUsed, existing.id);
       const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(existing.id);
+      const linkedProfileId = linkProfileToUser(updated);
       syncUserToCloud(updated);
-      return res.json({ user: formatUser(updated), existing: true });
+      return res.json({ user: formatUser(updated), profileId: linkedProfileId, existing: true });
     }
 
     const info = db
@@ -1004,12 +1074,14 @@ function createApiRouter(db) {
       .run(nombre, apellidos, email, telefono, authProvider, guestUsed);
 
     const created = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
+    const linkedProfileId = linkProfileToUser(created);
     syncUserToCloud(created);
-    res.status(201).json({ user: formatUser(created), existing: false });
+    res.status(201).json({ user: formatUser(created), profileId: linkedProfileId, existing: false });
   });
 
   router.post('/auth/login', (req, res) => {
     const email = String(req.body.email || '').trim().toLowerCase();
+    const ownerKey = req.body.ownerKey ? String(req.body.ownerKey).trim().slice(0, 80) : null;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
     }
@@ -1017,7 +1089,21 @@ function createApiRouter(db) {
     if (!row) {
       return res.status(404).json({ error: 'No existe una cuenta registrada con ese correo. Completa el registro rápido.' });
     }
-    res.json({ user: formatUser(row) });
+
+    let prof = db.prepare('SELECT id FROM profiles WHERE user_id = ? ORDER BY id ASC').get(row.id);
+    if (!prof) {
+      const created = db
+        .prepare(`
+          INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time, owner_key, user_id)
+          VALUES (?, 'user', '#1B365D', 10, '17:30', ?, ?)
+        `)
+        .run(row.nombre.slice(0, 32), ownerKey, row.id);
+      prof = { id: created.lastInsertRowid };
+    } else if (ownerKey) {
+      db.prepare('UPDATE profiles SET owner_key = COALESCE(owner_key, ?) WHERE id = ?').run(ownerKey, prof.id);
+    }
+
+    res.json({ user: formatUser(row), profileId: prof.id });
   });
 
   // Endpoint preparado para OAuth real (Google / Apple) cuando se configuren credenciales en producción

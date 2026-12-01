@@ -697,8 +697,8 @@
   // ================= 4. MODO DUELO 1 VS 1 LOCAL =================
   function renderDuelStudio(stage, ctx, isPremium) {
     const profiles = ctx.getProfiles() || [];
-    const p1Default = profiles[0]?.name || 'Natalia';
-    const p2Default = profiles[1]?.name || 'Marco';
+    const p1Default = profiles[0]?.name && profiles[0].name !== 'Invitado' ? profiles[0].name : 'Jugador 1';
+    const p2Default = profiles[1]?.name || 'Jugador 2';
 
     if (!toolsState.duel) {
       stage.innerHTML = `

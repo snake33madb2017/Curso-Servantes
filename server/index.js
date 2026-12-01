@@ -14,21 +14,11 @@ const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const BUNDLED_QUESTIONS_JSON = path.join(__dirname, '..', 'data', 'preguntas_ccse.json');
 
-function ensureDefaultProfile(db) {
-  const count = db.prepare('SELECT COUNT(*) as c FROM profiles').get().c;
-  if (count === 0) {
-    const insert = db.prepare(`
-      INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time)
-      VALUES (?, ?, ?, ?, ?)
-    `);
-    insert.run('Natalia', 'award', '#1B365D', 10, '17:30');
-    insert.run('Marco', 'compass', '#8B2635', 20, '17:45');
-  } else {
-    db.prepare("UPDATE profiles SET name = 'Natalia' WHERE name = 'Sofía'").run();
-    db.prepare("UPDATE profiles SET name = 'Marco' WHERE name = 'Mateo'").run();
-    db.prepare("UPDATE profiles SET avatar = 'award', color = '#1B365D' WHERE avatar = '🌟'").run();
-    db.prepare("UPDATE profiles SET avatar = 'compass', color = '#8B2635' WHERE avatar = '🧭'").run();
-  }
+function cleanupLegacyDemoProfiles(db) {
+  // Elimina antiguos perfiles demo sin propietario para que ningún cliente real vea datos de terceros
+  db.prepare(
+    "DELETE FROM profiles WHERE owner_key IS NULL AND user_id IS NULL AND name IN ('Natalia', 'Marco', 'Sofía', 'Mateo')"
+  ).run();
 }
 
 function ensureQuestionsLoaded(db) {
@@ -83,7 +73,7 @@ function ensureQuestionsLoaded(db) {
 function createApp() {
   const db = initDb();
   ensureQuestionsLoaded(db);
-  ensureDefaultProfile(db);
+  cleanupLegacyDemoProfiles(db);
   restoreUsersFromCloud(db).catch(() => {});
 
   const app = express();

@@ -295,17 +295,7 @@ function main() {
     }
   })(SAMPLE_QUESTIONS);
 
-  // Create starter profiles if none exist
-  const profileCount = db.prepare('SELECT COUNT(*) as c FROM profiles').get().c;
-  if (profileCount === 0) {
-    const insertProfile = db.prepare(`
-      INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time)
-      VALUES (?, ?, ?, ?, ?)
-    `);
-    insertProfile.run('Natalia', 'award', '#1B365D', 10, '17:30');
-    insertProfile.run('Marco', 'compass', '#8B2635', 20, '17:45');
-    console.log('👥 Perfiles locales iniciales creados: Natalia (Relajado · 10/día) y Marco (Normal · 20/día)');
-  }
+  // Sin perfiles demo precargados: cada visitante obtiene su propio perfil limpio al entrar o registrarse.
 
   // Generate JSON & CSV artifacts if they don't exist yet or --force was passed
   const jsonPath = path.join(DATA_DIR, 'preguntas_ccse.json');

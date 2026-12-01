@@ -138,11 +138,19 @@ function initDb(customPath) {
     CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
   `);
 
-  // Migración segura para añadir `exam_date` en bases de datos existentes
+  // Migraciones seguras en bases de datos existentes
   const profileCols = db.prepare('PRAGMA table_info(profiles)').all().map((c) => c.name);
   if (!profileCols.includes('exam_date')) {
     db.exec('ALTER TABLE profiles ADD COLUMN exam_date TEXT DEFAULT NULL');
   }
+  if (!profileCols.includes('owner_key')) {
+    db.exec('ALTER TABLE profiles ADD COLUMN owner_key TEXT DEFAULT NULL');
+  }
+  if (!profileCols.includes('user_id')) {
+    db.exec('ALTER TABLE profiles ADD COLUMN user_id INTEGER DEFAULT NULL');
+  }
+  db.exec('CREATE INDEX IF NOT EXISTS idx_profiles_owner ON profiles(owner_key)');
+  db.exec('CREATE INDEX IF NOT EXISTS idx_profiles_user ON profiles(user_id)');
 
   if (!customPath) {
     dbInstance = db;

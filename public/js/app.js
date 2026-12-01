@@ -29,6 +29,24 @@
     session: null
   };
 
+  function getDeviceOwnerKey() {
+    let key = localStorage.getItem('ccse_device_owner_key');
+    if (!key) {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        key = window.crypto.randomUUID();
+      } else {
+        key = `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+      }
+      localStorage.setItem('ccse_device_owner_key', key);
+    }
+    return key;
+  }
+
+  function formatDays(n) {
+    const num = Number(n) || 0;
+    return `${num} ${num === 1 ? 'día' : 'días'}`;
+  }
+
   function isPremiumUser() {
     if (state.user && state.user.is_premium) return true;
     if (!state.user && localStorage.getItem('ccse_local_premium') === '1') return true;
@@ -294,12 +312,16 @@
   }
 
   async function loadInitialData() {
+    await loadSavedUser();
     const savedProfileId = Number(localStorage.getItem('ccse_active_profile_id') || 0);
+    const ownerKey = getDeviceOwnerKey();
+    const profQuery = new URLSearchParams({ ownerKey });
+    if (state.user && state.user.id) profQuery.set('userId', String(state.user.id));
 
     try {
       const [cfg, profRes] = await Promise.all([
         apiFetch('/api/config'),
-        apiFetch('/api/profiles')
+        apiFetch(`/api/profiles?${profQuery.toString()}`)
       ]);
       state.config = cfg;
       state.profiles = profRes.profiles || [];
@@ -323,7 +345,6 @@
     const pending = await OfflineDB.getPendingSyncItems();
     state.pendingSyncCount = pending.length;
 
-    await loadSavedUser();
     await loadDashboard();
     updateStatusBanner();
 
@@ -1050,7 +1071,7 @@
                       ${p.id === state.activeProfileId ? '<span class="badge badge-primary">Activo</span>' : ''}
                     </div>
                     <div class="muted" style="font-size:0.79rem;">
-                      Racha ${p.streak_current} días · ${p.xp} XP · Meta ${p.daily_goal_questions}/día
+                      Racha ${formatDays(p.streak_current)} · ${p.xp} XP · Meta ${p.daily_goal_questions}/día
                     </div>
                   </div>
                 </div>
@@ -1100,11 +1121,13 @@
     if (settingsUpgradeBtn) settingsUpgradeBtn.addEventListener('click', () => openPaywallModal('upgrade'));
     const settingsLogoutBtn = document.getElementById('btn-settings-logout');
     if (settingsLogoutBtn) {
-      settingsLogoutBtn.addEventListener('click', () => {
+      settingsLogoutBtn.addEventListener('click', async () => {
         saveUserCache(null);
         localStorage.removeItem('ccse_local_premium');
+        localStorage.removeItem('ccse_active_profile_id');
+        localStorage.removeItem('ccse_device_owner_key');
         showToast('Sesión cerrada en este dispositivo.', 'info');
-        renderCurrentView();
+        await loadInitialData();
       });
     }
 
@@ -1282,10 +1305,20 @@
       if (!creating) {
         content.innerHTML = `
           <div class="section-header">
-            <h2 class="section-title" id="profile-modal-title">${ico('users', 18)} Cambiar perfil local</h2>
+            <h2 class="section-title" id="profile-modal-title">${ico('users', 18)} Mi cuenta y perfiles</h2>
             <button class="btn btn-ghost btn-sm" id="close-profile-modal" aria-label="Cerrar">${ico('x', 16)}</button>
           </div>
-          <div class="profile-list" style="margin-bottom:16px;">
+          ${
+            !state.user
+              ? `<div class="auth-inline-msg is-info" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                   <span>Aún estudias como invitado en este dispositivo.</span>
+                   <button type="button" class="btn btn-primary btn-sm" id="btn-prof-open-auth">Registrar mi cuenta</button>
+                 </div>`
+              : `<div class="auth-inline-msg is-info">
+                   Cuenta vinculada: <strong>${escapeHtml(state.user.nombre)} ${escapeHtml(state.user.apellidos)}</strong> (${escapeHtml(state.user.email)})
+                 </div>`
+          }
+          <div class="profile-list" style="margin-bottom:14px;">
             ${state.profiles
               .map(
                 (p) => `
@@ -1294,7 +1327,7 @@
                     <span class="profile-avatar" style="width:38px; height:38px; background:${p.color}">${CCSEIcons.avatarIcon(p.avatar, 19)}</span>
                     <div>
                       <strong>${escapeHtml(p.name)}</strong>
-                      <div class="muted" style="font-size:0.79rem;">Racha ${p.streak_current} días · ${p.xp} XP</div>
+                      <div class="muted" style="font-size:0.79rem;">Racha ${formatDays(p.streak_current)} · ${p.xp} XP</div>
                     </div>
                   </div>
                   <span style="font-size:0.82rem; font-weight:700; color:var(--primary); display:inline-flex; align-items:center; gap:4px;">
@@ -1305,10 +1338,17 @@
               )
               .join('')}
           </div>
-          <button class="btn btn-primary btn-lg" id="btn-modal-go-create">${ico('plus', 16)} Crear nuevo perfil</button>
+          <button class="btn btn-secondary btn-lg" id="btn-modal-go-create">${ico('plus', 16)} Añadir otro perfil en este dispositivo</button>
         `;
 
         document.getElementById('close-profile-modal').addEventListener('click', closeProfileModal);
+        const profAuthBtn = document.getElementById('btn-prof-open-auth');
+        if (profAuthBtn) {
+          profAuthBtn.addEventListener('click', () => {
+            closeProfileModal();
+            openAuthModal('register');
+          });
+        }
         document.getElementById('btn-modal-go-create').addEventListener('click', () => renderModal(true));
         content.querySelectorAll('[data-select-pid]').forEach((btn) => {
           btn.addEventListener('click', () => switchProfile(Number(btn.dataset.selectPid)));
@@ -1322,7 +1362,7 @@
           <form id="create-profile-form">
             <div class="form-row">
               <label for="new-profile-name" style="font-weight:700; font-size:0.85rem;">Nombre</label>
-              <input id="new-profile-name" class="form-input" type="text" placeholder="Ej. Natalia, Marco..." maxlength="32" required />
+              <input id="new-profile-name" class="form-input" type="text" placeholder="Ej. Nombre del estudiante..." maxlength="32" required />
             </div>
             <div class="form-row">
               <label style="font-weight:700; font-size:0.85rem;">Icono de perfil</label>
@@ -1385,7 +1425,9 @@
                 name,
                 avatar: selectedAvatar,
                 color: selectedColor,
-                daily_goal_questions: dailyGoal
+                daily_goal_questions: dailyGoal,
+                owner_key: getDeviceOwnerKey(),
+                user_id: state.user?.id || null
               })
             });
             state.profiles.push(res.profile);
@@ -1523,11 +1565,15 @@
           try {
             const res = await apiFetch('/api/auth/login', {
               method: 'POST',
-              body: JSON.stringify({ email })
+              body: JSON.stringify({ email, ownerKey: getDeviceOwnerKey() })
             });
             saveUserCache(res.user);
+            if (res.profileId) {
+              state.activeProfileId = res.profileId;
+              localStorage.setItem('ccse_active_profile_id', String(res.profileId));
+            }
             closeAuthModal();
-            renderCurrentView();
+            await loadInitialData();
             showToast(`Sesión iniciada como ${res.user.nombre} ${res.user.apellidos}.`, 'success');
             if (typeof onSuccess === 'function') onSuccess(res.user);
           } catch (err) {
@@ -1653,7 +1699,9 @@
           email: draft.email.trim(),
           telefono: draft.telefono.trim(),
           auth_provider: provider,
-          preguntas_gratis_usadas: getFreeQuestionsUsed()
+          preguntas_gratis_usadas: getFreeQuestionsUsed(),
+          ownerKey: getDeviceOwnerKey(),
+          activeProfileId: state.activeProfileId
         };
 
         if (payload.nombre.length < 2) {
@@ -1687,8 +1735,12 @@
             body: JSON.stringify(payload)
           });
           saveUserCache(res.user);
+          if (res.profileId) {
+            state.activeProfileId = res.profileId;
+            localStorage.setItem('ccse_active_profile_id', String(res.profileId));
+          }
           closeAuthModal();
-          renderCurrentView();
+          await loadInitialData();
           showToast(`Cuenta registrada correctamente para ${res.user.nombre} ${res.user.apellidos}.`, 'success');
           if (typeof onSuccess === 'function') onSuccess(res.user);
         } catch (err) {
