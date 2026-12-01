@@ -2141,3 +2141,318 @@ kbd {
     left: auto;
   }
 }
+
+/* ================= BOOT SKELETON & HOME ENGAGEMENT ================= */
+@keyframes ccsePulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.boot-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skel-pill,
+.skel-title,
+.skel-line,
+.skel-btn {
+  background: var(--border);
+  border-radius: 8px;
+  animation: ccsePulse 1.3s ease-in-out infinite;
+}
+
+.skel-pill { width: 170px; height: 22px; border-radius: 999px; }
+.skel-title { width: 78%; height: 28px; }
+.skel-line { width: 100%; height: 14px; }
+.skel-line.short { width: 64%; }
+.skel-btn-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 6px; }
+.skel-btn { height: 46px; border-radius: 10px; background: #cbd5e1; }
+.skel-btn.secondary { background: var(--border); }
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.hero-highlights span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hero-highlights svg {
+  color: var(--success);
+}
+
+/* Reto rápido interactivo en portada */
+.teaser-card {
+  border-top: 3px solid var(--primary);
+}
+
+.teaser-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.teaser-counter {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.teaser-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.teaser-thumb-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.teaser-thumb-btn img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.teaser-thumb-tag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.76);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.teaser-question {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.teaser-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teaser-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+
+.teaser-opt:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.teaser-opt-key {
+  flex: 0 0 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.teaser-opt.is-correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success-dark);
+}
+
+.teaser-opt.is-correct .teaser-opt-key {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.teaser-opt.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger-dark);
+}
+
+.teaser-opt.is-wrong .teaser-opt-key {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.teaser-opt.is-dim {
+  opacity: 0.56;
+}
+
+.teaser-hint {
+  margin: 10px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.teaser-feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.teaser-feedback.ok {
+  background: var(--success-soft);
+  border-color: #b7dfd0;
+}
+
+.teaser-feedback.fail {
+  background: #fdf2f4;
+  border-color: #e9c2c9;
+}
+
+.teaser-feedback-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.teaser-feedback.ok .teaser-feedback-title { color: var(--success-dark); }
+.teaser-feedback.fail .teaser-feedback-title { color: var(--danger-dark); }
+
+.teaser-feedback p {
+  margin: 0 0 10px;
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+  line-height: 1.48;
+}
+
+.teaser-feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Accesos rápidos Estudio+ en portada */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.showcase-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+
+.showcase-tile:hover {
+  border-color: var(--primary);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+.showcase-ico {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.showcase-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.showcase-text strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.showcase-text span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+@media (min-width: 680px) {
+  .skel-btn-row {
+    grid-template-columns: 1.35fr 1fr;
+  }
+
+  .teaser-layout {
+    grid-template-columns: 220px 1fr;
+    gap: 18px;
+  }
+
+  .showcase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

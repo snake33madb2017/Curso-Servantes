@@ -11,6 +11,105 @@
 
   const FREE_QUESTION_LIMIT = 5;
 
+  // Almacenamiento seguro con fallback en memoria para modo Incógnito o WebViews con cookies bloqueadas
+  const memStorage = new Map();
+  const safeStorage = {
+    getItem(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch {
+        return memStorage.has(key) ? memStorage.get(key) : null;
+      }
+    },
+    setItem(key, val) {
+      const str = String(val);
+      memStorage.set(key, str);
+      try {
+        window.localStorage.setItem(key, str);
+      } catch {
+        /* Fallback en memoria ya guardado */
+      }
+    },
+    removeItem(key) {
+      memStorage.delete(key);
+      try {
+        window.localStorage.removeItem(key);
+      } catch {
+        /* Ignorar si storage está bloqueado */
+      }
+    }
+  };
+
+  // Preguntas express 100% originales para el reto interactivo en vivo de la portada
+  const HOME_TEASER_QUESTIONS = [
+    {
+      tarea: 'Tarea 1 · Gobierno y Leyes',
+      color: '#1B365D',
+      colorSoft: '#EDF2F8',
+      image: '/images/ccse/ai-t1-congreso-instituciones.jpg',
+      imageAlt: 'Ilustración editorial del Congreso de los Diputados y las instituciones constitucionales de España',
+      pregunta: '¿Qué forma política establece la Constitución de 1978 para el Estado español?',
+      opciones: ['República parlamentaria', 'Monarquía parlamentaria', 'Monarquía federal'],
+      correcta: 1,
+      explicacion: 'El artículo 1.3 de la Constitución española define la forma política del Estado como una Monarquía parlamentaria.'
+    },
+    {
+      tarea: 'Tarea 3 · Territorio y Geografía',
+      color: '#1E6B52',
+      colorSoft: '#EBF5F0',
+      image: '/images/ccse/ai-t3-geografia-paisajes.jpg',
+      imageAlt: 'Ilustración editorial de la geografía y relieves emblemáticos de España',
+      pregunta: '¿Cuántas comunidades autónomas y ciudades autónomas componen la organización territorial de España?',
+      opciones: ['17 comunidades autónomas y 2 ciudades autónomas', '15 comunidades autónomas y 3 ciudades autónomas', '19 comunidades autónomas y 1 ciudad autónoma'],
+      correcta: 0,
+      explicacion: 'España está organizada en 17 comunidades autónomas y 2 ciudades autónomas (Ceuta y Melilla), además de 50 provincias.'
+    },
+    {
+      tarea: 'Tarea 5 · Sociedad y Trámites',
+      color: '#334155',
+      colorSoft: '#F1F5F9',
+      image: '/images/ccse/ai-t5-tramites-movilidad.jpg',
+      imageAlt: 'Ilustración editorial sobre trámites ciudadanos y servicios públicos en España',
+      pregunta: '¿Cuál es el número de teléfono gratuito y sin rastro en la factura para atención a víctimas de violencia de género?',
+      opciones: ['060', '016', '091'],
+      correcta: 1,
+      explicacion: 'El 016 funciona las 24 horas en todo el país, es gratuito y no deja rastro en la factura telefónica (aunque conviene borrarlo del registro de llamadas).'
+    },
+    {
+      tarea: 'Tarea 4 · Cultura e Historia',
+      color: '#8B2635',
+      colorSoft: '#F9ECEE',
+      image: '/images/ccse/ai-t4-patrimonio-cultura.jpg',
+      imageAlt: 'Ilustración editorial del patrimonio artístico y cultural español',
+      pregunta: '¿En qué museo de Madrid se expone el cuadro «Guernica» de Pablo Picasso?',
+      opciones: ['Museo del Prado', 'Museo Nacional Centro de Arte Reina Sofía', 'Museo Thyssen-Bornemisza'],
+      correcta: 1,
+      explicacion: 'El «Guernica» (1937), obra universal de Pablo Picasso, forma parte de la colección permanente del Museo Reina Sofía en Madrid.'
+    },
+    {
+      tarea: 'Tarea 2 · Derechos y Deberes',
+      color: '#A67C2E',
+      colorSoft: '#FBF5EA',
+      image: '/images/ccse/ai-t2-derechos-igualdad.jpg',
+      imageAlt: 'Ilustración editorial sobre derechos fundamentales y convivencia ciudadana',
+      pregunta: '¿Qué edades comprende la enseñanza básica obligatoria y gratuita en España?',
+      opciones: ['De los 3 a los 14 años', 'De los 6 a los 16 años', 'De los 6 a los 18 años'],
+      correcta: 1,
+      explicacion: 'La educación básica obligatoria y gratuita abarca de los 6 a los 16 años: Educación Primaria (6–12) y Educación Secundaria Obligatoria, ESO (12–16).'
+    },
+    {
+      tarea: 'Tarea 1 · Europa e Instituciones',
+      color: '#1B365D',
+      colorSoft: '#EDF2F8',
+      image: '/images/ccse/ai-t1-europa-civica.jpg',
+      imageAlt: 'Ilustración editorial de la integración de España en la Unión Europea',
+      pregunta: '¿En qué año ingresó oficialmente España en la Comunidad Económica Europea (actual Unión Europea)?',
+      opciones: ['1978', '1986', '1992'],
+      correcta: 1,
+      explicacion: 'España se incorporó formalmente a la CEE el 1 de enero de 1986, tras la firma del Tratado de Adhesión en junio de 1985.'
+    }
+  ];
+
   const state = {
     online: navigator.onLine,
     config: null,
@@ -26,18 +125,20 @@
     swRegistration: null,
     lightboxZoomLevel: 0, // 0 = fit, 1 = 150%, 2 = 220%
     pendingPaywallResume: null,
+    homeTeaserIdx: 0,
+    homeTeaserSelected: null,
     session: null
   };
 
   function getDeviceOwnerKey() {
-    let key = localStorage.getItem('ccse_device_owner_key');
+    let key = safeStorage.getItem('ccse_device_owner_key');
     if (!key) {
       if (window.crypto && typeof window.crypto.randomUUID === 'function') {
         key = window.crypto.randomUUID();
       } else {
         key = `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
       }
-      localStorage.setItem('ccse_device_owner_key', key);
+      safeStorage.setItem('ccse_device_owner_key', key);
     }
     return key;
   }
@@ -49,31 +150,31 @@
 
   function isPremiumUser() {
     if (state.user && state.user.is_premium) return true;
-    if (!state.user && localStorage.getItem('ccse_local_premium') === '1') return true;
+    if (!state.user && safeStorage.getItem('ccse_local_premium') === '1') return true;
     return false;
   }
 
   function getFreeQuestionsUsed() {
     if (state.user) return Number(state.user.preguntas_gratis_usadas || 0);
-    return Number(localStorage.getItem('ccse_guest_free_used') || 0);
+    return Number(safeStorage.getItem('ccse_guest_free_used') || 0);
   }
 
   function saveUserCache(user) {
     state.user = user || null;
     if (user) {
-      localStorage.setItem('ccse_user_id', String(user.id));
-      localStorage.setItem('ccse_user_cache', JSON.stringify(user));
-      localStorage.setItem('ccse_guest_free_used', String(user.preguntas_gratis_usadas || 0));
-      if (user.is_premium) localStorage.setItem('ccse_local_premium', '1');
+      safeStorage.setItem('ccse_user_id', String(user.id));
+      safeStorage.setItem('ccse_user_cache', JSON.stringify(user));
+      safeStorage.setItem('ccse_guest_free_used', String(user.preguntas_gratis_usadas || 0));
+      if (user.is_premium) safeStorage.setItem('ccse_local_premium', '1');
     } else {
-      localStorage.removeItem('ccse_user_id');
-      localStorage.removeItem('ccse_user_cache');
+      safeStorage.removeItem('ccse_user_id');
+      safeStorage.removeItem('ccse_user_cache');
     }
   }
 
   async function loadSavedUser() {
-    const savedId = Number(localStorage.getItem('ccse_user_id') || 0);
-    const cachedRaw = localStorage.getItem('ccse_user_cache');
+    const savedId = Number(safeStorage.getItem('ccse_user_id') || 0);
+    const cachedRaw = safeStorage.getItem('ccse_user_cache');
     if (cachedRaw) {
       try {
         state.user = JSON.parse(cachedRaw);
@@ -93,7 +194,7 @@
   async function consumeFreeQuestion() {
     if (isPremiumUser()) return;
     const nextLocal = getFreeQuestionsUsed() + 1;
-    localStorage.setItem('ccse_guest_free_used', String(nextLocal));
+    safeStorage.setItem('ccse_guest_free_used', String(nextLocal));
 
     if (state.user && state.user.id) {
       state.user.preguntas_gratis_usadas = nextLocal;
@@ -311,13 +412,36 @@
     }
   }
 
+  function renderBootFallbackCard(detail = '') {
+    const container = document.getElementById('view-home');
+    if (!container) return;
+    container.innerHTML = `
+      <div class="card hero-card">
+        <span class="badge badge-amber" style="margin-bottom:10px;">${ico('wifiOff', 13)} Conexión interrumpida</span>
+        <h1 class="hero-greeting">No pudimos cargar tu progreso</h1>
+        <p class="hero-sub">
+          Comprueba que el servidor de CCSE Studio esté disponible o recarga la aplicación para reintentar.
+          ${detail ? `<br /><span class="muted" style="font-size:0.82rem;">Detalle: ${escapeHtml(detail)}</span>` : ''}
+        </p>
+        <div class="hero-actions" style="margin-top:16px;">
+          <button class="btn btn-primary btn-lg" id="btn-boot-retry">${ico('refresh', 17)} Reintentar ahora</button>
+        </div>
+      </div>
+    `;
+    const retryBtn = document.getElementById('btn-boot-retry');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => loadInitialData());
+    }
+  }
+
   async function loadInitialData() {
     await loadSavedUser();
-    const savedProfileId = Number(localStorage.getItem('ccse_active_profile_id') || 0);
+    const savedProfileId = Number(safeStorage.getItem('ccse_active_profile_id') || 0);
     const ownerKey = getDeviceOwnerKey();
     const profQuery = new URLSearchParams({ ownerKey });
     if (state.user && state.user.id) profQuery.set('userId', String(state.user.id));
 
+    let lastBootError = '';
     try {
       const [cfg, profRes] = await Promise.all([
         apiFetch('/api/config'),
@@ -325,32 +449,36 @@
       ]);
       state.config = cfg;
       state.profiles = profRes.profiles || [];
-      await OfflineDB.setKV('config', cfg);
-      await OfflineDB.setKV('profiles', state.profiles);
       state.online = true;
-    } catch {
+      OfflineDB.setKV('config', cfg).catch(() => {});
+      OfflineDB.setKV('profiles', state.profiles).catch(() => {});
+    } catch (err) {
+      lastBootError = err?.message || '';
       state.online = false;
-      state.config = await OfflineDB.getKV('config');
-      state.profiles = (await OfflineDB.getKV('profiles')) || [];
+      state.config = await OfflineDB.getKV('config').catch(() => null);
+      state.profiles = (await OfflineDB.getKV('profiles').catch(() => [])) || [];
     }
 
     if (state.profiles.length > 0) {
       const found = state.profiles.find((p) => p.id === savedProfileId);
       state.activeProfileId = found ? found.id : state.profiles[0].id;
-      localStorage.setItem('ccse_active_profile_id', String(state.activeProfileId));
+      safeStorage.setItem('ccse_active_profile_id', String(state.activeProfileId));
     }
 
-    const cachedQs = await OfflineDB.getAllQuestions();
+    const cachedQs = await OfflineDB.getAllQuestions().catch(() => []);
     state.cachedQuestionCount = cachedQs.length;
-    const pending = await OfflineDB.getPendingSyncItems();
+    const pending = await OfflineDB.getPendingSyncItems().catch(() => []);
     state.pendingSyncCount = pending.length;
 
     await loadDashboard();
+    if (!state.dashboard) {
+      renderBootFallbackCard(lastBootError);
+    }
     updateStatusBanner();
 
     if (navigator.onLine) {
-      flushPendingSync();
-      refreshOfflineCache(true);
+      flushPendingSync().catch(() => {});
+      refreshOfflineCache(true).catch(() => {});
     }
   }
 
@@ -359,13 +487,13 @@
     try {
       const dash = await apiFetch(`/api/profiles/${state.activeProfileId}/dashboard`);
       state.dashboard = dash;
-      await OfflineDB.setKV(`dashboard_${state.activeProfileId}`, dash);
       const idx = state.profiles.findIndex((p) => p.id === dash.profile.id);
       if (idx >= 0) state.profiles[idx] = dash.profile;
       else state.profiles.push(dash.profile);
-      await OfflineDB.setKV('profiles', state.profiles);
+      OfflineDB.setKV(`dashboard_${state.activeProfileId}`, dash).catch(() => {});
+      OfflineDB.setKV('profiles', state.profiles).catch(() => {});
     } catch {
-      const cached = await OfflineDB.getKV(`dashboard_${state.activeProfileId}`);
+      const cached = await OfflineDB.getKV(`dashboard_${state.activeProfileId}`).catch(() => null);
       if (cached) state.dashboard = cached;
     }
 
@@ -437,7 +565,7 @@
   }
 
   function renderInstallBannerHtml() {
-    if (isStandalonePwa() || localStorage.getItem('ccse_install_dismissed') === '1') {
+    if (isStandalonePwa() || safeStorage.getItem('ccse_install_dismissed') === '1') {
       return '';
     }
     if (state.deferredInstallPrompt) {
@@ -577,19 +705,134 @@
     `;
   }
 
+  function renderHomeTeaserCardHtml() {
+    const q = HOME_TEASER_QUESTIONS[state.homeTeaserIdx % HOME_TEASER_QUESTIONS.length];
+    const selected = state.homeTeaserSelected;
+    const answered = selected !== null;
+    const isCorrect = answered && selected === q.correcta;
+    const letters = ['A', 'B', 'C'];
+
+    return `
+      <div class="card section-gap teaser-card" id="home-teaser-card">
+        <div class="teaser-top">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge" style="background:${q.colorSoft}; color:${q.color};">${ico('bolt', 12)} Reto rápido en vivo</span>
+            <span class="muted" style="font-size:0.78rem; font-weight:700;">${escapeHtml(q.tarea)}</span>
+          </div>
+          <span class="teaser-counter">${(state.homeTeaserIdx % HOME_TEASER_QUESTIONS.length) + 1}/${HOME_TEASER_QUESTIONS.length}</span>
+        </div>
+
+        <div class="teaser-layout">
+          <button type="button" class="teaser-thumb-btn" id="btn-teaser-img" data-src="${escapeHtml(q.image)}" data-alt="${escapeHtml(q.imageAlt)}" title="Ampliar recurso visual">
+            <img src="${escapeHtml(q.image)}" alt="${escapeHtml(q.imageAlt)}" loading="lazy" />
+            <span class="teaser-thumb-tag">${ico('zoomIn', 12)} Ampliar</span>
+          </button>
+
+          <div class="teaser-body">
+            <h2 class="teaser-question">${escapeHtml(q.pregunta)}</h2>
+            <div class="teaser-options">
+              ${q.opciones
+                .map((opt, idx) => {
+                  let cls = 'teaser-opt';
+                  if (answered) {
+                    if (idx === q.correcta) cls += ' is-correct';
+                    else if (idx === selected) cls += ' is-wrong';
+                    else cls += ' is-dim';
+                  }
+                  return `
+                    <button type="button" class="${cls}" data-teaser-opt="${idx}" ${answered ? 'disabled' : ''}>
+                      <span class="teaser-opt-key">${letters[idx]}</span>
+                      <span class="teaser-opt-text">${escapeHtml(opt)}</span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+
+            ${
+              answered
+                ? `
+              <div class="teaser-feedback ${isCorrect ? 'ok' : 'fail'}">
+                <div class="teaser-feedback-title">
+                  ${isCorrect ? `${ico('checkCircle', 16)} ¡Respuesta correcta!` : `${ico('info', 16)} Respuesta correcta: ${letters[q.correcta]}`}
+                </div>
+                <p>${escapeHtml(q.explicacion)}</p>
+                <div class="teaser-feedback-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-teaser-next">${ico('refresh', 14)} Otra pregunta</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-teaser-start">${ico('bolt', 14)} Empezar lección completa</button>
+                </div>
+              </div>
+            `
+                : `
+              <p class="teaser-hint">${ico('info', 13)} Toca una opción para comprobar tu nivel al instante (no consume tus 5 preguntas gratuitas).</p>
+            `
+            }
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHomeToolsShowcaseHtml() {
+    return `
+      <div class="card section-gap showcase-card">
+        <div class="section-header" style="margin-bottom:12px;">
+          <div>
+            <h2 class="section-title">${ico('layers', 18)} Herramientas exclusivas Estudio+</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.83rem;">
+              Estudia más rápido con audio manos libres, mapa interactivo de España y chuleta de cifras clave.
+            </p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-showcase-all">Ver todo ${ico('arrowRight', 13)}</button>
+        </div>
+
+        <div class="showcase-grid">
+          <button type="button" class="showcase-tile" data-open-tool="audio">
+            <span class="showcase-ico" style="background:var(--primary-soft); color:var(--primary);">${ico('headphones', 19)}</span>
+            <div class="showcase-text">
+              <strong>Modo Audio</strong>
+              <span>Escucha las 300 preguntas camino al trabajo</span>
+            </div>
+          </button>
+
+          <button type="button" class="showcase-tile" data-open-tool="map">
+            <span class="showcase-ico" style="background:var(--success-soft); color:var(--success);">${ico('mapPin', 19)}</span>
+            <div class="showcase-text">
+              <strong>Mapa de España</strong>
+              <span>17 CCAA, capitales, lenguas y reto visual</span>
+            </div>
+          </button>
+
+          <button type="button" class="showcase-tile" data-open-tool="chuleta">
+            <span class="showcase-ico" style="background:var(--amber-soft); color:var(--amber);">${ico('book', 19)}</span>
+            <div class="showcase-text">
+              <strong>Chuleta Express</strong>
+              <span>Fechas, edades y teléfonos (112 · 016 · 060)</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
   // ================= VIEW 1: HOME & SKILL TREE =================
   function renderHomeView() {
     const container = document.getElementById('view-home');
     const { profile, tareas, weakestTarea, summary } = state.dashboard;
     const today = profile.today || { questions_answered: 0, progress_pct: 0, goal_completed: false };
     const remaining = Math.max(0, profile.daily_goal_questions - today.questions_answered);
+    const isFreshVisitor = Number(summary?.seen_questions || 0) === 0 && Number(today.questions_answered || 0) === 0;
 
     const greetingMsg = today.goal_completed
       ? `Objetivo diario completado, ${escapeHtml(profile.name)}`
+      : isFreshVisitor && profile.name === 'Invitado'
+      ? 'Tu camino al APTO en el CCSE 2026'
       : `Bienvenido, ${escapeHtml(profile.name)}`;
 
     const subMsg = today.goal_completed
       ? `Racha activa de ${profile.streak_current} ${profile.streak_current === 1 ? 'día' : 'días'}. Puedes reforzar tareas o realizar un simulacro oficial.`
+      : isFreshVisitor
+      ? 'Prepárate con el temario CCSE 2026 (300 preguntas comentadas, simulacros cronometrados y 13 gráficos visuales). Empieza ahora tu primera lección de 3 minutos.'
       : `Te faltan ${remaining} ${remaining === 1 ? 'pregunta' : 'preguntas'} para completar tu objetivo de hoy y mantener la racha.`;
 
     container.innerHTML = `
@@ -598,6 +841,11 @@
       <div class="card hero-card">
         <div class="hero-top">
           <div style="min-width:0;">
+            ${
+              isFreshVisitor
+                ? `<span class="badge badge-cobalt" style="margin-bottom:8px;">${ico('shield', 12)} Temario CCSE 2026 · 300 preguntas + 13 gráficos</span>`
+                : ''
+            }
             <h1 class="hero-greeting">${greetingMsg}</h1>
             <p class="hero-sub">${subMsg}</p>
           </div>
@@ -610,19 +858,31 @@
           )}
         </div>
 
-        <div class="daily-bar-wrap">
-          <div class="daily-bar-labels">
-            <span>Meta diaria (${profile.daily_goal_questions} preguntas)</span>
-            <span>${today.progress_pct}%</span>
+        ${
+          isFreshVisitor
+            ? `
+          <div class="hero-highlights">
+            <span>${ico('check', 13)} 5 preguntas gratis sin tarjeta</span>
+            <span>${ico('check', 13)} Funciona 100% sin conexión</span>
+            <span>${ico('check', 13)} Explicación en cada respuesta</span>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill ${today.goal_completed ? 'done' : ''}" style="width:${today.progress_pct}%"></div>
+        `
+            : `
+          <div class="daily-bar-wrap">
+            <div class="daily-bar-labels">
+              <span>Meta diaria (${profile.daily_goal_questions} preguntas)</span>
+              <span>${today.progress_pct}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${today.goal_completed ? 'done' : ''}" style="width:${today.progress_pct}%"></div>
+            </div>
           </div>
-        </div>
+        `
+        }
 
         <div class="hero-actions">
           <button class="btn btn-primary btn-lg" id="btn-launch-quick">
-            ${ico('bolt', 18)} Lección de 3 minutos (10 preguntas)
+            ${ico('bolt', 18)} ${isFreshVisitor ? 'Empezar mi primera lección (3 min)' : 'Lección de 3 minutos (10 preguntas)'}
           </button>
           <button class="btn btn-secondary btn-lg" id="btn-launch-sim-home">
             ${ico('clock', 18)} Simulacro Oficial (25 preg.)
@@ -630,6 +890,8 @@
         </div>
       </div>
 
+      ${renderHomeTeaserCardHtml()}
+      ${renderHomeToolsShowcaseHtml()}
       ${renderPredictorCardHtml(state.dashboard.predictor)}
 
       <div class="quick-cards-row">
@@ -753,10 +1015,48 @@
     const bannerDismissBtn = document.getElementById('btn-banner-dismiss');
     if (bannerDismissBtn) {
       bannerDismissBtn.addEventListener('click', () => {
-        localStorage.setItem('ccse_install_dismissed', '1');
+        safeStorage.setItem('ccse_install_dismissed', '1');
         renderHomeView();
       });
     }
+
+    // Eventos del Reto Rápido Interactivo en portada
+    const teaserImgBtn = document.getElementById('btn-teaser-img');
+    if (teaserImgBtn) {
+      teaserImgBtn.addEventListener('click', () => openLightbox(teaserImgBtn.dataset.src, teaserImgBtn.dataset.alt));
+    }
+    container.querySelectorAll('[data-teaser-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.homeTeaserSelected = Number(btn.dataset.teaserOpt);
+        renderHomeView();
+      });
+    });
+    const teaserNextBtn = document.getElementById('btn-teaser-next');
+    if (teaserNextBtn) {
+      teaserNextBtn.addEventListener('click', () => {
+        state.homeTeaserIdx = (state.homeTeaserIdx + 1) % HOME_TEASER_QUESTIONS.length;
+        state.homeTeaserSelected = null;
+        renderHomeView();
+      });
+    }
+    const teaserStartBtn = document.getElementById('btn-teaser-start');
+    if (teaserStartBtn) {
+      teaserStartBtn.addEventListener('click', () => startSession('quick'));
+    }
+
+    // Eventos de accesos directos a Estudio+
+    const showcaseAllBtn = document.getElementById('btn-showcase-all');
+    if (showcaseAllBtn) {
+      showcaseAllBtn.addEventListener('click', () => switchView('tools'));
+    }
+    container.querySelectorAll('[data-open-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window.CCSEExtras && typeof CCSEExtras.setActiveTool === 'function') {
+          CCSEExtras.setActiveTool(btn.dataset.openTool);
+        }
+        switchView('tools');
+      });
+    });
 
     const weakBtn = document.getElementById('btn-practice-weak');
     if (weakBtn) {
@@ -1123,9 +1423,9 @@
     if (settingsLogoutBtn) {
       settingsLogoutBtn.addEventListener('click', async () => {
         saveUserCache(null);
-        localStorage.removeItem('ccse_local_premium');
-        localStorage.removeItem('ccse_active_profile_id');
-        localStorage.removeItem('ccse_device_owner_key');
+        safeStorage.removeItem('ccse_local_premium');
+        safeStorage.removeItem('ccse_active_profile_id');
+        safeStorage.removeItem('ccse_device_owner_key');
         showToast('Sesión cerrada en este dispositivo.', 'info');
         await loadInitialData();
       });
@@ -1273,7 +1573,7 @@
   // ================= PROFILE MODAL & ACTIONS =================
   async function switchProfile(profileId) {
     state.activeProfileId = profileId;
-    localStorage.setItem('ccse_active_profile_id', String(profileId));
+    safeStorage.setItem('ccse_active_profile_id', String(profileId));
     closeProfileModal();
     await loadDashboard();
     showToast(`Perfil activo: ${state.dashboard?.profile?.name || ''}.`, 'success');
@@ -1286,7 +1586,7 @@
       state.profiles = state.profiles.filter((p) => p.id !== profileId);
       if (state.activeProfileId === profileId && state.profiles.length > 0) {
         state.activeProfileId = state.profiles[0].id;
-        localStorage.setItem('ccse_active_profile_id', String(state.activeProfileId));
+        safeStorage.setItem('ccse_active_profile_id', String(state.activeProfileId));
       }
       await loadDashboard();
       showToast('Perfil eliminado.', 'info');
@@ -1570,7 +1870,7 @@
             saveUserCache(res.user);
             if (res.profileId) {
               state.activeProfileId = res.profileId;
-              localStorage.setItem('ccse_active_profile_id', String(res.profileId));
+              safeStorage.setItem('ccse_active_profile_id', String(res.profileId));
             }
             closeAuthModal();
             await loadInitialData();
@@ -1737,7 +2037,7 @@
           saveUserCache(res.user);
           if (res.profileId) {
             state.activeProfileId = res.profileId;
-            localStorage.setItem('ccse_active_profile_id', String(res.profileId));
+            safeStorage.setItem('ccse_active_profile_id', String(res.profileId));
           }
           closeAuthModal();
           await loadInitialData();
@@ -1846,7 +2146,7 @@
         if (res.user) {
           saveUserCache(res.user);
         } else {
-          localStorage.setItem('ccse_local_premium', '1');
+          safeStorage.setItem('ccse_local_premium', '1');
         }
         closePaywallModal();
         launchConfetti();
@@ -2712,26 +3012,31 @@
 
   // ================= INIT =================
   document.addEventListener('DOMContentLoaded', async () => {
-    bindGlobalEvents();
-    registerServiceWorker();
-    await loadInitialData();
+    try {
+      bindGlobalEvents();
+      registerServiceWorker();
+      await loadInitialData();
 
-    const params = new URLSearchParams(window.location.search);
-    const checkoutState = params.get('checkout');
-    if (checkoutState === 'success') {
-      window.history.replaceState({}, '', '/app');
-      await loadSavedUser();
-      renderCurrentView();
-      showToast('Pago completado. Verificando activación del Pack Completo...', 'success');
-    } else if (checkoutState === 'cancel') {
-      window.history.replaceState({}, '', '/app');
-      showToast('Pago cancelado. Puedes desbloquear el Pack Completo cuando quieras.', 'info');
-    }
+      const params = new URLSearchParams(window.location.search);
+      const checkoutState = params.get('checkout');
+      if (checkoutState === 'success') {
+        window.history.replaceState({}, '', '/app');
+        await loadSavedUser();
+        renderCurrentView();
+        showToast('Pago completado. Verificando activación del Pack Completo...', 'success');
+      } else if (checkoutState === 'cancel') {
+        window.history.replaceState({}, '', '/app');
+        showToast('Pago cancelado. Puedes desbloquear el Pack Completo cuando quieras.', 'info');
+      }
 
-    const launch = params.get('launch');
-    if (launch === 'quick' || launch === 'simulacro' || launch === 'review') {
-      window.history.replaceState({}, '', '/app');
-      startSession(launch);
+      const launch = params.get('launch');
+      if (launch === 'quick' || launch === 'simulacro' || launch === 'review') {
+        window.history.replaceState({}, '', '/app');
+        startSession(launch);
+      }
+    } catch (err) {
+      console.error('Error iniciando CCSE Studio:', err);
+      renderBootFallbackCard(err?.message || 'Error inesperado al iniciar');
     }
   });
 })();

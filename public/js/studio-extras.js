@@ -996,8 +996,15 @@
     return 'failed';
   }
 
+  function setActiveTool(toolId) {
+    if (['audio', 'map', 'chuleta', 'duel'].includes(toolId)) {
+      toolsState.activeTool = toolId;
+    }
+  }
+
   global.CCSEExtras = {
     renderToolsView,
+    setActiveTool,
     stopAudioPlayback,
     shareOrDownloadDiploma
   };
