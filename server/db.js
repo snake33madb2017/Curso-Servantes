@@ -132,10 +132,64 @@ function initDb(customPath) {
       auth_provider TEXT NOT NULL DEFAULT 'email',
       is_premium INTEGER NOT NULL DEFAULT 0,
       preguntas_gratis_usadas INTEGER NOT NULL DEFAULT 0,
+      password_hash TEXT DEFAULT NULL,
+      role TEXT NOT NULL DEFAULT 'student',
+      last_login_at TEXT DEFAULT NULL,
+      notes TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
     CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+
+    CREATE TABLE IF NOT EXISTS password_resets (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      code_hash TEXT NOT NULL,
+      expires_at TEXT NOT NULL,
+      used_at TEXT DEFAULT NULL,
+      created_by TEXT NOT NULL DEFAULT 'self',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_password_resets_user ON password_resets(user_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS promo_codes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      code TEXT NOT NULL UNIQUE,
+      description TEXT NOT NULL DEFAULT '',
+      max_uses INTEGER NOT NULL DEFAULT 1,
+      current_uses INTEGER NOT NULL DEFAULT 0,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      expires_at TEXT DEFAULT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS support_tickets (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER DEFAULT NULL,
+      email TEXT NOT NULL,
+      nombre TEXT NOT NULL DEFAULT '',
+      subject TEXT NOT NULL,
+      message TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'open',
+      admin_notes TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_tickets_status ON support_tickets(status, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS admin_audit_log (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      admin_email TEXT NOT NULL,
+      action TEXT NOT NULL,
+      target_type TEXT NOT NULL DEFAULT '',
+      target_id TEXT DEFAULT NULL,
+      details TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 
   // Migraciones seguras en bases de datos existentes
@@ -151,6 +205,20 @@ function initDb(customPath) {
   }
   db.exec('CREATE INDEX IF NOT EXISTS idx_profiles_owner ON profiles(owner_key)');
   db.exec('CREATE INDEX IF NOT EXISTS idx_profiles_user ON profiles(user_id)');
+
+  const userCols = db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
+  if (!userCols.includes('password_hash')) {
+    db.exec('ALTER TABLE users ADD COLUMN password_hash TEXT DEFAULT NULL');
+  }
+  if (!userCols.includes('role')) {
+    db.exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'student'");
+  }
+  if (!userCols.includes('last_login_at')) {
+    db.exec('ALTER TABLE users ADD COLUMN last_login_at TEXT DEFAULT NULL');
+  }
+  if (!userCols.includes('notes')) {
+    db.exec("ALTER TABLE users ADD COLUMN notes TEXT NOT NULL DEFAULT ''");
+  }
 
   if (!customPath) {
     dbInstance = db;

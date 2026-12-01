@@ -1,4 +1,4 @@
-const APP_CACHE = 'ccse-studio-shell-v11';
+const APP_CACHE = 'ccse-studio-shell-v12';
 const IMAGES_CACHE = 'ccse-studio-images-v3';
 const API_CACHE = 'ccse-studio-api-v1';
 
@@ -82,6 +82,11 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Nunca cachear el panel CMS de administración ni sus endpoints
+  if (url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/admin')) {
+    return;
+  }
 
   // 1. Recursos visuales educativos en public/images/ccse/ e iconos -> Cache-First (100% offline)
   if (url.pathname.startsWith('/images/ccse/') || url.pathname.startsWith('/icons/')) {

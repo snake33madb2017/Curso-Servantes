@@ -5,6 +5,8 @@ const path = require('path');
 const express = require('express');
 const { initDb } = require('./db');
 const { createApiRouter } = require('./routes');
+const { createAdminRouter } = require('./admin-routes');
+const { getAdminConfig } = require('./security');
 const { startPushScheduler } = require('./push');
 const { verifyStripeSignature } = require('./stripe');
 const { restoreUsersFromCloud, syncUserToCloud } = require('./cloud-sync');
@@ -129,8 +131,16 @@ function createApp() {
     res.sendFile(path.join(PUBLIC_DIR, 'manifest.json'));
   });
 
-  // API REST local
+  // API REST de administración exclusiva (/api/admin) y pública (/api)
+  app.use('/api/admin', createAdminRouter(db));
   app.use('/api', createApiRouter(db));
+
+  // Panel CMS / Mesa de Ayuda exclusivo para administrador en `/admin` (no indexable)
+  app.get(['/admin', '/admin/*'], (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
+  });
 
   // Landing de conversión para redes sociales en `/`
   app.get('/', (req, res) => {
@@ -185,7 +195,15 @@ if (require.main === module) {
     if (questionCount === 0) {
       console.log('  ⚠️  Base de datos vacía. Ejecuta: npm run seed');
     }
-    console.log('  📶 Modo offline:     Service Worker + IndexedDB activos\n');
+    const adminCfg = getAdminConfig();
+    console.log(`  📶 Modo offline:     Service Worker + IndexedDB activos`);
+    console.log(`  🔐 Panel CMS Admin:  http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}/admin`);
+    if (!adminCfg.isProductionConfigured) {
+      console.log(`     ↳ Credenciales locales (data/admin-local.json): ${adminCfg.email} / ${adminCfg.password}`);
+      console.log('     ↳ En Render define ADMIN_EMAIL y ADMIN_PASSWORD en Environment Variables.\n');
+    } else {
+      console.log(`     ↳ Admin configurado vía variables de entorno (${adminCfg.email}).\n`);
+    }
   });
 }
 

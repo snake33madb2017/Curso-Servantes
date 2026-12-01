@@ -13,6 +13,8 @@ const { TAREAS, DAILY_GOALS, SIMULACRO_CONFIG, XP_RULES } = require('./constants
 const { ensureVapidKeys, sendNotificationToProfile } = require('./push');
 const { isStripeConfigured, createStripeCheckoutSession } = require('./stripe');
 const { isCloudSyncEnabled, syncUserToCloud } = require('./cloud-sync');
+const { hashPassword, verifyPassword, generateResetCode, hashResetCode } = require('./security');
+const { sendPasswordResetEmail, getMailerStatus } = require('./mailer');
 
 const IMAGES_DIR = path.join(__dirname, '..', 'public', 'images', 'ccse');
 const SUPPORTED_IMG_EXTS = new Set(['.svg', '.webp', '.png', '.jpg', '.jpeg']);
@@ -226,7 +228,6 @@ function recordAnswerInDb(db, profileId, { questionId, selectedIndex, isCorrect,
 
 const FREE_QUESTION_LIMIT = 5;
 const PACK_PRICE_EUR = 14.99;
-const VALID_TEST_CODES = new Set(['CCSE2026', 'DEMO1499', 'PRUEBA', 'TESTPREMIUM']);
 
 function formatUser(row) {
   if (!row) return null;
@@ -1010,6 +1011,7 @@ function createApiRouter(db) {
     const apellidos = String(req.body.apellidos || '').trim();
     const email = String(req.body.email || '').trim().toLowerCase();
     const telefono = String(req.body.telefono || '').trim();
+    const password = String(req.body.password || '');
     const rawProvider = String(req.body.auth_provider || 'email').trim().toLowerCase();
     const authProvider = ['google', 'apple', 'email'].includes(rawProvider) ? rawProvider : 'email';
     const guestUsed = Math.max(0, Math.min(FREE_QUESTION_LIMIT, Number(req.body.preguntas_gratis_usadas || 0)));
@@ -1027,6 +1029,9 @@ function createApiRouter(db) {
     }
     if (telefono.replace(/\D/g, '').length < 6 || telefono.length > 26) {
       return res.status(400).json({ error: 'Introduce un número de teléfono válido (al menos 6 dígitos).' });
+    }
+    if (password.length < 6 || password.length > 100) {
+      return res.status(400).json({ error: 'Crea una contraseña de al menos 6 caracteres para proteger tu cuenta.' });
     }
 
     function linkProfileToUser(userRow) {
@@ -1052,14 +1057,23 @@ function createApiRouter(db) {
       return info.lastInsertRowid;
     }
 
+    const passwordHash = hashPassword(password);
     const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
     if (existing) {
+      // Si la cuenta ya tiene contraseña, protegerla frente a suplantaciones
+      if (existing.password_hash) {
+        return res.status(409).json({
+          error: 'Ya existe una cuenta con ese correo. Inicia sesión con tu contraseña o pulsa «¿Olvidaste tu contraseña?».',
+          alreadyExists: true
+        });
+      }
+      // Migración limpia de cuenta antigua sin contraseña
       const mergedUsed = Math.max(existing.preguntas_gratis_usadas || 0, guestUsed);
       db.prepare(`
         UPDATE users
-        SET nombre = ?, apellidos = ?, telefono = ?, auth_provider = ?, preguntas_gratis_usadas = ?
+        SET nombre = ?, apellidos = ?, telefono = ?, auth_provider = ?, preguntas_gratis_usadas = ?, password_hash = ?, last_login_at = datetime('now')
         WHERE id = ?
-      `).run(nombre, apellidos, telefono, authProvider, mergedUsed, existing.id);
+      `).run(nombre, apellidos, telefono, authProvider, mergedUsed, passwordHash, existing.id);
       const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(existing.id);
       const linkedProfileId = linkProfileToUser(updated);
       syncUserToCloud(updated);
@@ -1068,10 +1082,10 @@ function createApiRouter(db) {
 
     const info = db
       .prepare(`
-        INSERT INTO users (nombre, apellidos, email, telefono, auth_provider, is_premium, preguntas_gratis_usadas)
-        VALUES (?, ?, ?, ?, ?, 0, ?)
+        INSERT INTO users (nombre, apellidos, email, telefono, auth_provider, is_premium, preguntas_gratis_usadas, password_hash, last_login_at)
+        VALUES (?, ?, ?, ?, ?, 0, ?, ?, datetime('now'))
       `)
-      .run(nombre, apellidos, email, telefono, authProvider, guestUsed);
+      .run(nombre, apellidos, email, telefono, authProvider, guestUsed, passwordHash);
 
     const created = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
     const linkedProfileId = linkProfileToUser(created);
@@ -1081,14 +1095,29 @@ function createApiRouter(db) {
 
   router.post('/auth/login', (req, res) => {
     const email = String(req.body.email || '').trim().toLowerCase();
+    const password = String(req.body.password || '');
     const ownerKey = req.body.ownerKey ? String(req.body.ownerKey).trim().slice(0, 80) : null;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
     }
+    if (!password) {
+      return res.status(400).json({ error: 'Introduce tu contraseña.' });
+    }
     const row = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
     if (!row) {
-      return res.status(404).json({ error: 'No existe una cuenta registrada con ese correo. Completa el registro rápido.' });
+      return res.status(401).json({ error: 'Correo o contraseña incorrectos.' });
     }
+    if (!row.password_hash) {
+      return res.status(409).json({
+        error: 'Tu cuenta aún no tiene contraseña asignada. Usa «¿Olvidaste tu contraseña?» para crear una ahora.',
+        needsPasswordReset: true
+      });
+    }
+    if (!verifyPassword(password, row.password_hash)) {
+      return res.status(401).json({ error: 'Correo o contraseña incorrectos.' });
+    }
+
+    db.prepare("UPDATE users SET last_login_at = datetime('now') WHERE id = ?").run(row.id);
 
     let prof = db.prepare('SELECT id FROM profiles WHERE user_id = ? ORDER BY id ASC').get(row.id);
     if (!prof) {
@@ -1104,6 +1133,101 @@ function createApiRouter(db) {
     }
 
     res.json({ user: formatUser(row), profileId: prof.id });
+  });
+
+  // Recuperación automática de contraseña por correo (código temporal de 6 dígitos)
+  router.post('/auth/forgot-password', async (req, res) => {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
+    }
+
+    const mailerStatus = getMailerStatus();
+    const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+
+    if (user) {
+      const code = generateResetCode();
+      const codeHash = hashResetCode(code);
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+
+      // Invalidar códigos previos sin usar del mismo usuario
+      db.prepare("UPDATE password_resets SET used_at = datetime('now') WHERE user_id = ? AND used_at IS NULL").run(user.id);
+      db.prepare(`
+        INSERT INTO password_resets (user_id, code_hash, expires_at, created_by)
+        VALUES (?, ?, ?, 'self')
+      `).run(user.id, codeHash, expiresAt);
+
+      const origin = `${req.protocol}://${req.get('host')}`;
+      const resetUrl = `${origin}/app?resetEmail=${encodeURIComponent(email)}&resetCode=${encodeURIComponent(code)}`;
+      await sendPasswordResetEmail({
+        to: email,
+        nombre: user.nombre,
+        code,
+        resetUrl,
+        expiresLabel: '15 minutos'
+      });
+    }
+
+    res.json({
+      ok: true,
+      emailConfigured: mailerStatus.configured,
+      message: mailerStatus.configured
+        ? 'Si el correo está registrado, hemos enviado un código temporal de 6 dígitos a tu bandeja de entrada (revisa también Spam).'
+        : 'Solicitud registrada. Si no recibes el correo automático, solicita un código de recuperación a soporte técnico.'
+    });
+  });
+
+  router.post('/auth/reset-password', (req, res) => {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const code = String(req.body.code || '').replace(/\s+/g, '');
+    const newPassword = String(req.body.newPassword || '');
+    const ownerKey = req.body.ownerKey ? String(req.body.ownerKey).trim().slice(0, 80) : null;
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
+    }
+    if (!/^\d{6}$/.test(code)) {
+      return res.status(400).json({ error: 'Introduce el código temporal de 6 dígitos.' });
+    }
+    if (newPassword.length < 6 || newPassword.length > 100) {
+      return res.status(400).json({ error: 'La nueva contraseña debe tener al menos 6 caracteres.' });
+    }
+
+    const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+    if (!user) {
+      return res.status(400).json({ error: 'Código inválido o caducado.' });
+    }
+
+    const codeHash = hashResetCode(code);
+    const resetRow = db
+      .prepare(`
+        SELECT * FROM password_resets
+        WHERE user_id = ? AND code_hash = ? AND used_at IS NULL
+        ORDER BY id DESC LIMIT 1
+      `)
+      .get(user.id, codeHash);
+
+    if (!resetRow || new Date(resetRow.expires_at).getTime() < Date.now()) {
+      return res.status(400).json({ error: 'El código es incorrecto o ha caducado. Solicita uno nuevo.' });
+    }
+
+    const newHash = hashPassword(newPassword);
+    db.prepare("UPDATE users SET password_hash = ?, last_login_at = datetime('now') WHERE id = ?").run(newHash, user.id);
+    db.prepare("UPDATE password_resets SET used_at = datetime('now') WHERE id = ?").run(resetRow.id);
+
+    let prof = db.prepare('SELECT id FROM profiles WHERE user_id = ? ORDER BY id ASC').get(user.id);
+    if (!prof) {
+      const created = db
+        .prepare(`
+          INSERT INTO profiles (name, avatar, color, daily_goal_questions, notification_time, owner_key, user_id)
+          VALUES (?, 'user', '#1B365D', 10, '17:30', ?, ?)
+        `)
+        .run(user.nombre.slice(0, 32), ownerKey, user.id);
+      prof = { id: created.lastInsertRowid };
+    }
+
+    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(user.id);
+    res.json({ ok: true, user: formatUser(updated), profileId: prof.id });
   });
 
   // Endpoint preparado para OAuth real (Google / Apple) cuando se configuren credenciales en producción
@@ -1189,38 +1313,93 @@ function createApiRouter(db) {
       cloudPersistence: isCloudSyncEnabled(),
       priceEur: PACK_PRICE_EUR,
       product: 'CCSE Studio — Pack Completo (Pago único, sin mensualidades)',
-      message: 'Pasarela Stripe lista para conectar (añade STRIPE_SECRET_KEY o STRIPE_PAYMENT_LINK en Render, o usa el modo prueba local abajo).'
+      message: 'Pasarela Stripe pendiente de activar en el servidor. Configura STRIPE_SECRET_KEY o STRIPE_PAYMENT_LINK en Render.'
     });
   });
 
-  // Desbloqueo local de pruebas (is_premium = 1) mediante código o botón de prueba
-  router.post('/billing/unlock-test', (req, res) => {
+  // Bloqueado permanentemente en producción (eliminado el antiguo atajo de prueba)
+  router.post('/billing/unlock-test', (_req, res) => {
+    return res.status(403).json({
+      error: 'El desbloqueo de pruebas está desactivado. Completa el pago o introduce un código promocional autorizado.'
+    });
+  });
+
+  // Canje seguro de códigos promocionales creados por el administrador en /admin
+  router.post('/billing/redeem-coupon', (req, res) => {
     const userId = Number(req.body.userId || 0);
     const code = String(req.body.code || '').trim().toUpperCase();
-    const directTest = Boolean(req.body.testMode);
-
-    if (!directTest && !VALID_TEST_CODES.has(code)) {
-      return res.status(400).json({
-        error: 'Código de prueba no válido. Usa CCSE2026 o DEMO1499 (o el botón de desbloqueo de prueba).'
-      });
-    }
 
     if (!userId) {
-      return res.json({ unlocked: true, localOnly: true, is_premium: true });
+      return res.status(401).json({ error: 'Inicia sesión o regístrate antes de aplicar un código promocional.' });
+    }
+    if (code.length < 4 || code.length > 32) {
+      return res.status(400).json({ error: 'Introduce un código promocional válido.' });
     }
 
-    const row = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
-    if (!row) {
-      return res.status(404).json({ error: 'Usuario no encontrado.' });
+    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+    if (!user) {
+      return res.status(404).json({ error: 'Cuenta de usuario no encontrada.' });
+    }
+    if (user.is_premium === 1) {
+      return res.json({ unlocked: true, user: formatUser(user), message: 'Tu cuenta ya dispone del Pack Completo.' });
     }
 
-    db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(userId);
-    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+    const coupon = db.prepare('SELECT * FROM promo_codes WHERE code = ?').get(code);
+    if (!coupon || coupon.is_active !== 1) {
+      return res.status(400).json({ error: 'Código promocional inválido o desactivado.' });
+    }
+    if (coupon.expires_at && new Date(coupon.expires_at).getTime() < Date.now()) {
+      return res.status(400).json({ error: 'Este código promocional ha caducado.' });
+    }
+    if (coupon.current_uses >= coupon.max_uses) {
+      return res.status(400).json({ error: 'Este código promocional ha alcanzado su límite de usos.' });
+    }
+
+    const redeemTx = db.transaction(() => {
+      db.prepare('UPDATE promo_codes SET current_uses = current_uses + 1 WHERE id = ?').run(coupon.id);
+      db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(user.id);
+    });
+    redeemTx();
+
+    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(user.id);
     syncUserToCloud(updated);
 
     res.json({
       unlocked: true,
+      couponCode: coupon.code,
       user: formatUser(updated)
+    });
+  });
+
+  // Buzón de incidencias técnicas enviado por estudiantes hacia la Mesa de Ayuda (/admin)
+  router.post('/support/tickets', (req, res) => {
+    const userId = req.body.userId ? Number(req.body.userId) : null;
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const nombre = String(req.body.nombre || '').trim().slice(0, 80);
+    const subject = String(req.body.subject || '').trim().slice(0, 120);
+    const message = String(req.body.message || '').trim().slice(0, 2000);
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Introduce un correo de contacto válido para responderte.' });
+    }
+    if (subject.length < 3) {
+      return res.status(400).json({ error: 'Indica un asunto breve (mínimo 3 caracteres).' });
+    }
+    if (message.length < 10) {
+      return res.status(400).json({ error: 'Describe brevemente la incidencia técnica (mínimo 10 caracteres).' });
+    }
+
+    const info = db
+      .prepare(`
+        INSERT INTO support_tickets (user_id, email, nombre, subject, message, status)
+        VALUES (?, ?, ?, ?, ?, 'open')
+      `)
+      .run(userId, email, nombre || 'Estudiante', subject, message);
+
+    res.status(201).json({
+      ok: true,
+      ticketId: info.lastInsertRowid,
+      message: `Incidencia #${info.lastInsertRowid} registrada correctamente. Nuestro soporte técnico la revisará en breve.`
     });
   });
 

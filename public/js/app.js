@@ -1413,7 +1413,69 @@
           }
         </div>
       </div>
+
+      <!-- Soporte técnico / Mesa de Ayuda -->
+      <div class="card section-gap">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">${ico('mail', 18)} Soporte técnico (Mesa de Ayuda)</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.82rem;">
+              ¿Tienes alguna incidencia técnica, problema con tu acceso o con un pago? Escríbenos y lo revisaremos.
+            </p>
+          </div>
+        </div>
+        <form id="settings-support-form" novalidate>
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="sup-email" style="font-weight:700; font-size:0.82rem;">Tu correo de contacto</label>
+              <input id="sup-email" type="email" class="form-input" placeholder="tu@correo.com" value="${escapeHtml(state.user?.email || '')}" required />
+            </div>
+            <div class="form-row">
+              <label for="sup-subject" style="font-weight:700; font-size:0.82rem;">Asunto</label>
+              <input id="sup-subject" type="text" class="form-input" placeholder="Ej. Problema al iniciar sesión" maxlength="120" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="sup-msg" style="font-weight:700; font-size:0.82rem;">Describe la incidencia técnica</label>
+            <textarea id="sup-msg" rows="3" class="form-input" placeholder="Indica brevemente qué ocurrió y desde qué dispositivo accedes..." maxlength="1500" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary" id="btn-sup-submit">${ico('send', 15)} Enviar incidencia a Soporte</button>
+        </form>
+      </div>
     `;
+
+    const supportForm = document.getElementById('settings-support-form');
+    if (supportForm) {
+      supportForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('sup-email').value.trim();
+        const subject = document.getElementById('sup-subject').value.trim();
+        const message = document.getElementById('sup-msg').value.trim();
+        const btn = document.getElementById('btn-sup-submit');
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+        try {
+          const res = await apiFetch('/api/support/tickets', {
+            method: 'POST',
+            body: JSON.stringify({
+              userId: state.user?.id || null,
+              nombre: state.user ? `${state.user.nombre} ${state.user.apellidos}` : profile.name,
+              email,
+              subject,
+              message
+            })
+          });
+          showToast(res.message || 'Incidencia enviada correctamente.', 'success');
+          document.getElementById('sup-subject').value = '';
+          document.getElementById('sup-msg').value = '';
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `${ico('send', 15)} Enviar incidencia a Soporte`;
+        }
+      });
+    }
 
     const settingsAuthBtn = document.getElementById('btn-settings-auth');
     if (settingsAuthBtn) settingsAuthBtn.addEventListener('click', () => openAuthModal('register'));
@@ -1779,28 +1841,34 @@
     document.getElementById('lightbox-modal').classList.add('hidden');
   }
 
-  // ================= QUICK AUTH, PAYWALL (14,99 €) & LEGAL MODALS =================
-  function openAuthModal(initialTab = 'register', onSuccess = null) {
+  // ================= QUICK AUTH, PASSWORD RECOVERY, PAYWALL (14,99 €) & LEGAL MODALS =================
+  function openAuthModal(initialTab = 'register', onSuccess = null, prefill = {}) {
     const modal = document.getElementById('auth-modal');
     const content = document.getElementById('auth-modal-content');
-    let mode = initialTab === 'login' ? 'login' : 'register';
+    let mode = ['login', 'forgot', 'reset'].includes(initialTab) ? initialTab : 'register';
     let provider = state.user?.auth_provider || 'email';
     const draft = {
       nombre: state.user?.nombre || '',
       apellidos: state.user?.apellidos || '',
-      email: state.user?.email || '',
-      telefono: state.user?.telefono || ''
+      email: prefill.email || state.user?.email || '',
+      telefono: state.user?.telefono || '',
+      password: '',
+      resetCode: prefill.code || ''
     };
 
     function syncDraftFromDom() {
       const n = document.getElementById('reg-nombre');
       const a = document.getElementById('reg-apellidos');
-      const e = document.getElementById('reg-email');
+      const e = document.getElementById('reg-email') || document.getElementById('login-email') || document.getElementById('forgot-email') || document.getElementById('reset-email');
       const t = document.getElementById('reg-telefono');
+      const p = document.getElementById('reg-password') || document.getElementById('login-password');
+      const c = document.getElementById('reset-code');
       if (n) draft.nombre = n.value;
       if (a) draft.apellidos = a.value;
       if (e) draft.email = e.value;
       if (t) draft.telefono = t.value;
+      if (p) draft.password = p.value;
+      if (c) draft.resetCode = c.value;
     }
 
     function setInlineMessage(msg, type = 'error') {
@@ -1816,12 +1884,161 @@
     }
 
     function providerLabelText(p) {
-      if (p === 'google') return 'Google / Gmail (OAuth listo · completa tus 4 datos y guarda)';
-      if (p === 'apple') return 'Apple / iPhone (OAuth listo · completa tus 4 datos y guarda)';
-      return 'Correo electrónico · completa tus 4 datos y pulsa Guardar';
+      if (p === 'google') return 'Google / Gmail · completa tus datos y crea tu contraseña';
+      if (p === 'apple') return 'Apple / iPhone · completa tus datos y crea tu contraseña';
+      return 'Correo electrónico · completa tus datos y crea tu contraseña';
     }
 
     function render() {
+      if (mode === 'forgot') {
+        content.innerHTML = `
+          <div class="section-header">
+            <h2 class="section-title" id="auth-modal-title">${ico('lock', 18)} Recuperar contraseña</h2>
+            <button class="btn btn-ghost btn-sm" id="close-auth-modal" aria-label="Cerrar">${ico('x', 16)}</button>
+          </div>
+          <p class="muted" style="margin:0 0 14px; font-size:0.84rem;">
+            Introduce tu correo electrónico y te enviaremos un código temporal de 6 dígitos para crear una nueva contraseña.
+          </p>
+          <form id="auth-forgot-form" novalidate>
+            <div class="form-row">
+              <label for="forgot-email" style="font-weight:700; font-size:0.84rem;">Correo electrónico</label>
+              <input id="forgot-email" class="form-input" type="email" required placeholder="tu@correo.com" value="${escapeHtml(draft.email)}" />
+            </div>
+            <div id="auth-inline-msg" class="hidden" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-forgot-submit" style="margin-top:8px;">
+              ${ico('mail', 16)} Enviar código de recuperación
+            </button>
+          </form>
+          <div style="display:flex; justify-content:space-between; margin-top:14px; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="footer-link-btn" id="btn-goto-reset-code">Ya tengo mi código de 6 dígitos</button>
+            <button type="button" class="footer-link-btn" id="btn-back-login">Volver a iniciar sesión</button>
+          </div>
+        `;
+
+        document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
+        document.getElementById('btn-back-login').addEventListener('click', () => {
+          syncDraftFromDom();
+          mode = 'login';
+          render();
+        });
+        document.getElementById('btn-goto-reset-code').addEventListener('click', () => {
+          syncDraftFromDom();
+          mode = 'reset';
+          render();
+        });
+        document.getElementById('auth-forgot-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          syncDraftFromDom();
+          setInlineMessage('');
+          const email = draft.email.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setInlineMessage('Introduce un correo electrónico válido.');
+            return;
+          }
+          const btn = document.getElementById('btn-forgot-submit');
+          btn.disabled = true;
+          btn.textContent = 'Enviando código...';
+          try {
+            const res = await apiFetch('/api/auth/forgot-password', {
+              method: 'POST',
+              body: JSON.stringify({ email })
+            });
+            mode = 'reset';
+            render();
+            setInlineMessage(res.message || 'Código enviado. Introdúcelo abajo junto con tu nueva contraseña.', 'info');
+          } catch (err) {
+            setInlineMessage(err.message);
+            btn.disabled = false;
+            btn.innerHTML = `${ico('mail', 16)} Enviar código de recuperación`;
+          }
+        });
+        return;
+      }
+
+      if (mode === 'reset') {
+        content.innerHTML = `
+          <div class="section-header">
+            <h2 class="section-title" id="auth-modal-title">${ico('lock', 18)} Nueva contraseña</h2>
+            <button class="btn btn-ghost btn-sm" id="close-auth-modal" aria-label="Cerrar">${ico('x', 16)}</button>
+          </div>
+          <p class="muted" style="margin:0 0 14px; font-size:0.84rem;">
+            Introduce el código temporal de 6 dígitos enviado a tu correo (o facilitado por soporte) y elige una nueva contraseña.
+          </p>
+          <form id="auth-reset-form" novalidate>
+            <div class="form-row">
+              <label for="reset-email" style="font-weight:700; font-size:0.84rem;">Correo electrónico</label>
+              <input id="reset-email" class="form-input" type="email" required placeholder="tu@correo.com" value="${escapeHtml(draft.email)}" />
+            </div>
+            <div class="form-row">
+              <label for="reset-code" style="font-weight:700; font-size:0.84rem;">Código temporal (6 dígitos)</label>
+              <input id="reset-code" class="form-input" type="text" inputmode="numeric" maxlength="6" placeholder="Ej. 482915" value="${escapeHtml(draft.resetCode)}" required />
+            </div>
+            <div class="form-row">
+              <label for="reset-new-pass" style="font-weight:700; font-size:0.84rem;">Nueva contraseña (mín. 6 caracteres)</label>
+              <input id="reset-new-pass" class="form-input" type="password" minlength="6" autocomplete="new-password" placeholder="••••••••" required />
+            </div>
+            <div id="auth-inline-msg" class="hidden" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-reset-submit" style="margin-top:8px;">
+              Guardar nueva contraseña y acceder
+            </button>
+          </form>
+          <div style="display:flex; justify-content:space-between; margin-top:14px; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="footer-link-btn" id="btn-resend-code">Solicitar otro código</button>
+            <button type="button" class="footer-link-btn" id="btn-back-login">Volver a iniciar sesión</button>
+          </div>
+        `;
+
+        document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
+        document.getElementById('btn-resend-code').addEventListener('click', () => {
+          syncDraftFromDom();
+          mode = 'forgot';
+          render();
+        });
+        document.getElementById('btn-back-login').addEventListener('click', () => {
+          syncDraftFromDom();
+          mode = 'login';
+          render();
+        });
+        document.getElementById('auth-reset-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          setInlineMessage('');
+          const email = document.getElementById('reset-email').value.trim();
+          const code = document.getElementById('reset-code').value.replace(/\s+/g, '');
+          const newPassword = document.getElementById('reset-new-pass').value;
+          if (!/^\d{6}$/.test(code)) {
+            setInlineMessage('Introduce el código de 6 dígitos.');
+            return;
+          }
+          if (newPassword.length < 6) {
+            setInlineMessage('La contraseña debe tener al menos 6 caracteres.');
+            return;
+          }
+          const btn = document.getElementById('btn-reset-submit');
+          btn.disabled = true;
+          btn.textContent = 'Actualizando contraseña...';
+          try {
+            const res = await apiFetch('/api/auth/reset-password', {
+              method: 'POST',
+              body: JSON.stringify({ email, code, newPassword, ownerKey: getDeviceOwnerKey() })
+            });
+            saveUserCache(res.user);
+            if (res.profileId) {
+              state.activeProfileId = res.profileId;
+              safeStorage.setItem('ccse_active_profile_id', String(res.profileId));
+            }
+            closeAuthModal();
+            await loadInitialData();
+            showToast('Contraseña actualizada correctamente. ¡Bienvenido de nuevo!', 'success');
+            if (typeof onSuccess === 'function') onSuccess(res.user);
+          } catch (err) {
+            setInlineMessage(err.message);
+            btn.disabled = false;
+            btn.textContent = 'Guardar nueva contraseña y acceder';
+          }
+        });
+        return;
+      }
+
       if (mode === 'login') {
         content.innerHTML = `
           <div class="section-header">
@@ -1829,25 +2046,36 @@
             <button class="btn btn-ghost btn-sm" id="close-auth-modal" aria-label="Cerrar">${ico('x', 16)}</button>
           </div>
           <p class="muted" style="margin:0 0 14px; font-size:0.84rem;">
-            Introduce el correo con el que te registraste para recuperar tu acceso.
+            Introduce tu correo y contraseña para recuperar tu progreso y acceso en este dispositivo.
           </p>
           <form id="auth-login-form" novalidate>
             <div class="form-row">
               <label for="login-email" style="font-weight:700; font-size:0.84rem;">Correo electrónico</label>
-              <input id="login-email" class="form-input" type="email" required placeholder="tu@correo.com" value="${escapeHtml(draft.email || state.user?.email || '')}" />
+              <input id="login-email" class="form-input" type="email" required autocomplete="email" placeholder="tu@correo.com" value="${escapeHtml(draft.email || state.user?.email || '')}" />
+            </div>
+            <div class="form-row">
+              <label for="login-password" style="font-weight:700; font-size:0.84rem;">Contraseña</label>
+              <input id="login-password" class="form-input" type="password" required autocomplete="current-password" placeholder="••••••••" />
+            </div>
+            <div style="text-align:right; margin:-4px 0 10px;">
+              <button type="button" class="footer-link-btn" id="btn-auth-forgot" style="font-size:0.8rem;">¿Olvidaste tu contraseña?</button>
             </div>
             <div id="auth-inline-msg" class="hidden" role="alert"></div>
-            <button type="submit" class="btn btn-primary btn-lg" id="btn-login-submit" style="margin-top:8px;">Acceder</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-login-submit" style="margin-top:4px;">Acceder</button>
           </form>
           <div style="text-align:center; margin-top:14px;">
-            <button type="button" class="footer-link-btn" id="btn-auth-switch-register">¿No tienes cuenta? Registro rápido</button>
+            <button type="button" class="footer-link-btn" id="btn-auth-switch-register">¿No tienes cuenta? Crear cuenta ahora</button>
           </div>
         `;
 
         document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
+        document.getElementById('btn-auth-forgot').addEventListener('click', () => {
+          syncDraftFromDom();
+          mode = 'forgot';
+          render();
+        });
         document.getElementById('btn-auth-switch-register').addEventListener('click', () => {
-          const emailEl = document.getElementById('login-email');
-          if (emailEl && emailEl.value.trim()) draft.email = emailEl.value.trim();
+          syncDraftFromDom();
           mode = 'register';
           render();
         });
@@ -1855,8 +2083,13 @@
           e.preventDefault();
           setInlineMessage('');
           const email = document.getElementById('login-email').value.trim();
+          const password = document.getElementById('login-password').value;
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             setInlineMessage('Introduce un correo electrónico válido (ej. nombre@correo.com).');
+            return;
+          }
+          if (!password) {
+            setInlineMessage('Introduce tu contraseña.');
             return;
           }
           const submitBtn = document.getElementById('btn-login-submit');
@@ -1865,7 +2098,7 @@
           try {
             const res = await apiFetch('/api/auth/login', {
               method: 'POST',
-              body: JSON.stringify({ email, ownerKey: getDeviceOwnerKey() })
+              body: JSON.stringify({ email, password, ownerKey: getDeviceOwnerKey() })
             });
             saveUserCache(res.user);
             if (res.profileId) {
@@ -1888,11 +2121,11 @@
 
       content.innerHTML = `
         <div class="section-header">
-          <h2 class="section-title" id="auth-modal-title">${ico('user', 18)} Registro rápido</h2>
+          <h2 class="section-title" id="auth-modal-title">${ico('user', 18)} Crear tu cuenta</h2>
           <button class="btn btn-ghost btn-sm" id="close-auth-modal" aria-label="Cerrar">${ico('x', 16)}</button>
         </div>
         <p class="muted" style="margin:0 0 12px; font-size:0.83rem;">
-          Selecciona tu proveedor de acceso, rellena tus 4 datos y pulsa <strong>Guardar y continuar</strong>.
+          Guarda tu progreso y protege tu acceso con contraseña para entrar desde cualquier dispositivo.
         </p>
 
         <div class="oauth-stack">
@@ -1924,16 +2157,22 @@
             <label for="reg-email" style="font-weight:700; font-size:0.84rem;">Correo electrónico</label>
             <input id="reg-email" class="form-input" type="email" required autocomplete="email" placeholder="tu@correo.com" value="${escapeHtml(draft.email)}" />
           </div>
-          <div class="form-row">
-            <label for="reg-telefono" style="font-weight:700; font-size:0.84rem;">Teléfono</label>
-            <input id="reg-telefono" class="form-input" type="tel" required autocomplete="tel" placeholder="+34 600 000 000" value="${escapeHtml(draft.telefono)}" />
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="reg-telefono" style="font-weight:700; font-size:0.84rem;">Teléfono</label>
+              <input id="reg-telefono" class="form-input" type="tel" required autocomplete="tel" placeholder="+34 600 000 000" value="${escapeHtml(draft.telefono)}" />
+            </div>
+            <div class="form-row">
+              <label for="reg-password" style="font-weight:700; font-size:0.84rem;">Contraseña (mín. 6)</label>
+              <input id="reg-password" class="form-input" type="password" required minlength="6" autocomplete="new-password" placeholder="••••••••" value="${escapeHtml(draft.password)}" />
+            </div>
           </div>
           <div id="auth-inline-msg" class="hidden" role="alert"></div>
           <button type="submit" class="btn btn-primary btn-lg" id="btn-reg-submit" style="margin-top:6px;">Guardar y continuar</button>
         </form>
 
         <div style="text-align:center; margin-top:12px;">
-          <button type="button" class="footer-link-btn" id="btn-auth-switch-login">¿Ya tienes cuenta? Acceder por correo</button>
+          <button type="button" class="footer-link-btn" id="btn-auth-switch-login">¿Ya tienes cuenta? Iniciar sesión</button>
         </div>
       `;
 
@@ -1950,7 +2189,6 @@
         btn.addEventListener('click', async () => {
           syncDraftFromDom();
           provider = btn.dataset.oauth;
-          // Actualiza el botón activo sin borrar lo escrito en el formulario
           content.querySelectorAll('[data-oauth]').forEach((b) => {
             b.classList.toggle('active-provider', b.dataset.oauth === provider);
           });
@@ -1961,24 +2199,23 @@
             try {
               await apiFetch(`/api/auth/oauth/${provider}`);
             } catch {
-              /* Continuar con captura mínima local */
+              /* Continuar con captura local */
             }
           }
 
-          // Si el usuario ya rellenó los 4 campos y pulsó un botón superior, enviar directamente
-          if (draft.nombre.trim() && draft.apellidos.trim() && draft.email.trim() && draft.telefono.trim()) {
+          if (draft.nombre.trim() && draft.apellidos.trim() && draft.email.trim() && draft.telefono.trim() && draft.password.length >= 6) {
             formEl.requestSubmit();
             return;
           }
 
           setInlineMessage(
             provider === 'email'
-              ? 'Rellena tus 4 datos abajo y pulsa «Guardar y continuar».'
-              : `Proveedor ${provider === 'google' ? 'Google / Gmail' : 'Apple / iPhone'} seleccionado. Completa tus 4 datos abajo y pulsa «Guardar y continuar».`,
+              ? 'Completa tus datos y tu contraseña abajo y pulsa «Guardar y continuar».'
+              : `Proveedor ${provider === 'google' ? 'Google / Gmail' : 'Apple / iPhone'} seleccionado. Completa tus datos y contraseña abajo.`,
             'info'
           );
 
-          const firstEmpty = ['reg-nombre', 'reg-apellidos', 'reg-email', 'reg-telefono']
+          const firstEmpty = ['reg-nombre', 'reg-apellidos', 'reg-email', 'reg-telefono', 'reg-password']
             .map((id) => document.getElementById(id))
             .find((el) => el && !el.value.trim());
           if (firstEmpty) {
@@ -1998,6 +2235,7 @@
           apellidos: draft.apellidos.trim(),
           email: draft.email.trim(),
           telefono: draft.telefono.trim(),
+          password: draft.password,
           auth_provider: provider,
           preguntas_gratis_usadas: getFreeQuestionsUsed(),
           ownerKey: getDeviceOwnerKey(),
@@ -2022,6 +2260,11 @@
         if (payload.telefono.replace(/\D/g, '').length < 6) {
           setInlineMessage('Introduce un teléfono válido (al menos 6 dígitos).');
           document.getElementById('reg-telefono').focus();
+          return;
+        }
+        if (payload.password.length < 6) {
+          setInlineMessage('Crea una contraseña de al menos 6 caracteres para proteger tu cuenta.');
+          document.getElementById('reg-password').focus();
           return;
         }
 
@@ -2066,10 +2309,10 @@
 
     const subtitle =
       trigger === 'simulacro'
-        ? 'El Simulacro Oficial completo (25 preguntas · 45 minutos) forma parte del Pack Completo.'
+        ? 'El Simulacro completo (25 preguntas · 45 minutos) forma parte del Pack Completo.'
         : trigger === 'question6' || trigger === 'limit'
-        ? 'Has completado las 5 preguntas gratuitas de prueba. Desbloquea el acceso completo para continuar con la pregunta 6 y las 300 preguntas oficiales.'
-        : 'Accede a todo el contenido oficial del examen CCSE sin límites ni cuotas recurrentes.';
+        ? 'Has completado las 5 preguntas gratuitas de prueba. Desbloquea el acceso completo para continuar con el banco de 300 preguntas.'
+        : 'Accede a todo el contenido de preparación CCSE 2026 sin límites ni cuotas recurrentes.';
 
     content.innerHTML = `
       <div class="section-header" style="margin-bottom:8px;">
@@ -2091,11 +2334,11 @@
       </div>
 
       <ul class="paywall-features">
-        <li>${ico('checkCircle', 16)}<span><strong>300 preguntas oficiales</strong> explicadas de las 5 tareas del CCSE</span></li>
-        <li>${ico('checkCircle', 16)}<span><strong>Simulacros oficiales ilimitados</strong> (25 preguntas · 45 min · criterio APTO 15/25)</span></li>
+        <li>${ico('checkCircle', 16)}<span><strong>300 preguntas actualizadas al temario CCSE 2026</strong> explicadas paso a paso</span></li>
+        <li>${ico('checkCircle', 16)}<span><strong>Simulacros tipo examen ilimitados</strong> (25 preguntas · 45 min · criterio APTO 15/25)</span></li>
         <li>${ico('checkCircle', 16)}<span><strong>Recursos visuales originales</strong> (mapas conceptuales vectoriales e ilustraciones IA)</span></li>
-        <li>${ico('checkCircle', 16)}<span><strong>Modo 100% offline</strong> en móvil y escritorio + repaso inteligente de fallos</span></li>
-        <li>${ico('checkCircle', 16)}<span><strong>Notificaciones push diarias</strong> anti-spam (17:00 – 18:00)</span></li>
+        <li>${ico('checkCircle', 16)}<span><strong>Estudio+ completo:</strong> Modo Audio, Mapa de España interactivo y Chuleta Express</span></li>
+        <li>${ico('checkCircle', 16)}<span><strong>Modo 100% offline</strong> en móvil y escritorio + recordatorios diarios anti-spam</span></li>
         <li>${ico('checkCircle', 16)}<span><strong>Soporte técnico</strong> ante incidencias de la aplicación</span></li>
       </ul>
 
@@ -2106,20 +2349,23 @@
       ${
         !state.user
           ? `<button type="button" class="btn btn-secondary btn-lg" id="btn-paywall-register" style="margin-top:8px;">
-               ${ico('user', 16)} Registrar mis datos antes de pagar
+               ${ico('user', 16)} Crear cuenta / Iniciar sesión antes de pagar
              </button>`
           : `<p class="muted" style="text-align:center; font-size:0.78rem; margin:8px 0 0;">Cuenta activa: ${escapeHtml(state.user.email)}</p>`
       }
 
-      <div class="paywall-test-box">
-        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">Modo prueba local (desbloqueo inmediato para test)</div>
-        <div class="paywall-test-row">
-          <input type="text" id="paywall-test-code" class="form-input" placeholder="Código: CCSE2026 o DEMO1499" />
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-paywall-apply-code">Aplicar</button>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-paywall-direct-test" style="margin-top:8px; width:100%;">
-          ${ico('unlock', 14)} Desbloquear en modo prueba local (is_premium = 1)
+      <div style="text-align:center; margin-top:14px;">
+        <button type="button" class="footer-link-btn" id="btn-toggle-coupon-box" style="font-size:0.8rem;">
+          ¿Tienes un código promocional?
         </button>
+      </div>
+
+      <div class="paywall-test-box hidden" id="paywall-coupon-box" style="margin-top:10px;">
+        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">Canjear código promocional autorizado</div>
+        <div class="paywall-test-row">
+          <input type="text" id="paywall-coupon-code" class="form-input" placeholder="Introduce tu código" autocomplete="off" />
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-paywall-apply-code">Canjear</button>
+        </div>
       </div>
     `;
 
@@ -2133,36 +2379,13 @@
       });
     }
 
-    async function completeUnlock({ code = '', testMode = false }) {
-      try {
-        const res = await apiFetch('/api/billing/unlock-test', {
-          method: 'POST',
-          body: JSON.stringify({
-            userId: state.user?.id || null,
-            code,
-            testMode
-          })
-        });
-        if (res.user) {
-          saveUserCache(res.user);
-        } else {
-          safeStorage.setItem('ccse_local_premium', '1');
-        }
-        closePaywallModal();
-        launchConfetti();
-        showToast('Pack Completo desbloqueado. Acceso ilimitado a las 300 preguntas y simulacros.', 'success');
-        renderCurrentView();
-
-        // Reanudar sesión o simulacro donde el usuario se quedó
-        if (state.pendingPaywallResume) {
-          const action = state.pendingPaywallResume;
-          state.pendingPaywallResume = null;
-          action();
-        }
-      } catch (err) {
-        showToast(err.message, 'error');
+    document.getElementById('btn-toggle-coupon-box').addEventListener('click', () => {
+      const box = document.getElementById('paywall-coupon-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('paywall-coupon-code').focus();
       }
-    }
+    });
 
     document.getElementById('btn-paywall-checkout').addEventListener('click', async () => {
       if (!state.user) {
@@ -2178,24 +2401,43 @@
         if (res.gatewayConfigured && res.checkoutUrl) {
           window.open(res.checkoutUrl, '_blank', 'noopener');
         } else {
-          showToast(res.message || 'Pasarela lista para conectar (14,99 € pago único). Usa el desbloqueo local abajo para probar.', 'info');
+          showToast(res.message || 'Pasarela Stripe pendiente de activar en el servidor.', 'info');
         }
       } catch (err) {
         showToast(err.message, 'error');
       }
     });
 
-    document.getElementById('btn-paywall-apply-code').addEventListener('click', () => {
-      const code = document.getElementById('paywall-test-code').value.trim();
-      if (!code) {
-        showToast('Introduce un código de prueba (ej. CCSE2026).', 'error');
+    document.getElementById('btn-paywall-apply-code').addEventListener('click', async () => {
+      if (!state.user) {
+        closePaywallModal();
+        openAuthModal('register', () => openPaywallModal(trigger));
+        showToast('Crea tu cuenta o inicia sesión primero para canjear un código.', 'info');
         return;
       }
-      completeUnlock({ code, testMode: false });
-    });
-
-    document.getElementById('btn-paywall-direct-test').addEventListener('click', () => {
-      completeUnlock({ testMode: true });
+      const code = document.getElementById('paywall-coupon-code').value.trim().toUpperCase();
+      if (!code) {
+        showToast('Introduce un código promocional.', 'error');
+        return;
+      }
+      try {
+        const res = await apiFetch('/api/billing/redeem-coupon', {
+          method: 'POST',
+          body: JSON.stringify({ userId: state.user.id, code })
+        });
+        if (res.user) saveUserCache(res.user);
+        closePaywallModal();
+        launchConfetti();
+        showToast('Código promocional aplicado. ¡Pack Completo activado!', 'success');
+        renderCurrentView();
+        if (state.pendingPaywallResume) {
+          const action = state.pendingPaywallResume;
+          state.pendingPaywallResume = null;
+          action();
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
     });
 
     modal.classList.remove('hidden');
@@ -3027,6 +3269,13 @@
       } else if (checkoutState === 'cancel') {
         window.history.replaceState({}, '', '/app');
         showToast('Pago cancelado. Puedes desbloquear el Pack Completo cuando quieras.', 'info');
+      }
+
+      const resetEmail = params.get('resetEmail');
+      const resetCode = params.get('resetCode');
+      if (resetEmail && resetCode) {
+        window.history.replaceState({}, '', '/app');
+        openAuthModal('reset', null, { email: resetEmail, code: resetCode });
       }
 
       const launch = params.get('launch');

@@ -3,6 +3,7 @@ data/ccse.db
 data/ccse.db-wal
 data/ccse.db-shm
 data/vapid.json
+data/admin-*.json
 *.pdf
 .env
 .DS_Store
