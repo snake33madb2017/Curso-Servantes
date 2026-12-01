@@ -2697,3 +2697,43 @@ kbd {
 .paywall-price {
   font-weight: 700;
 }
+
+/* ================= CO-BRANDING B2B RIBBON ================= */
+.partner-ribbon {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+}
+
+.partner-ribbon-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.partner-ribbon-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.partner-ribbon-brand strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.partner-ribbon-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--primary);
+}

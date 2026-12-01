@@ -1,4 +1,4 @@
-const APP_CACHE = 'ccse-studio-shell-v14';
+const APP_CACHE = 'ccse-studio-shell-v15';
 const IMAGES_CACHE = 'ccse-studio-images-v3';
 const API_CACHE = 'ccse-studio-api-v1';
 
@@ -6,10 +6,13 @@ const APP_SHELL_ASSETS = [
   '/',
   '/app',
   '/landing.html',
+  '/partners.html',
   '/index.html',
   '/manifest.json',
   '/css/landing.css',
   '/css/styles.css',
+  '/js/landing.js',
+  '/js/partners.js',
   '/js/icons.js',
   '/js/offline-db.js',
   '/js/charts.js',

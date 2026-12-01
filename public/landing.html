@@ -238,6 +238,7 @@
         CCSE Studio es una herramienta educativa independiente de estudio y apoyo. No está afiliada, patrocinada ni avalada oficialmente por el Instituto Cervantes ni por ningún organismo público.
       </p>
       <div class="lp-footer-links">
+        <a href="/partners" class="footer-link-btn">Para Despachos y Gestorías (B2B)</a>
         <button type="button" class="footer-link-btn" data-lp-legal="terms">Términos y Condiciones</button>
         <button type="button" class="footer-link-btn" data-lp-legal="independence">Aviso de Independencia</button>
         <button type="button" class="footer-link-btn" data-lp-legal="privacy">Política de Privacidad</button>
@@ -250,69 +251,6 @@
     <div class="modal-card" id="lp-legal-content"></div>
   </div>
 
-  <script>
-    (function () {
-      // Detectar navegadores internos de Instagram / TikTok / Facebook
-      if (/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent)) {
-        document.getElementById('inapp-tip').classList.remove('hidden');
-      }
-
-      // Mini-demo interactiva en el Hero
-      var opts = document.querySelectorAll('[data-demo-idx]');
-      var fb = document.getElementById('demo-feedback');
-      opts.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var idx = Number(btn.dataset.demoIdx);
-          var ok = idx === 1;
-          opts.forEach(function (b, i) {
-            b.disabled = true;
-            if (i === 1) b.classList.add('ok');
-            else if (i === idx && !ok) b.classList.add('fail');
-          });
-          fb.className = 'demo-feedback' + (ok ? '' : ' is-fail');
-          fb.innerHTML =
-            '<strong>' + (ok ? '¡Correcto!' : 'La respuesta correcta es B) 500 000 firmas.') + '</strong> ' +
-            'El artículo 87.3 de la Constitución exige un mínimo de 500 000 firmas acreditadas para presentar una iniciativa legislativa popular.' +
-            '<div style="margin-top:10px;"><a href="/app?launch=quick" class="btn btn-primary btn-sm">Seguir con mis 5 preguntas gratis →</a></div>';
-        });
-      });
-
-      // Modales legales
-      var docs = {
-        terms: {
-          title: 'Términos y Condiciones',
-          html: '<p><strong>CCSE Studio</strong> ofrece una prueba gratuita de 5 preguntas y un <strong>Pack Completo por 14,99 € (pago único)</strong>, sin cuotas mensuales ni renovaciones automáticas.</p><p>El soporte incluido cubre exclusivamente incidencias técnicas de funcionamiento de la aplicación y no constituye asesoría jurídica ni tramitación ante organismos públicos.</p>'
-        },
-        independence: {
-          title: 'Aviso de Independencia',
-          html: '<p>CCSE Studio es una herramienta educativa independiente de estudio y apoyo. No está afiliada, patrocinada ni avalada oficialmente por el Instituto Cervantes ni por ningún organismo público.</p><p>Todos los enunciados, explicaciones, diagramas vectoriales e ilustraciones son de elaboración original propia alineados con las 5 tareas del temario 2026.</p>'
-        },
-        privacy: {
-          title: 'Política de Privacidad',
-          html: '<p>Para el registro rápido solicitamos únicamente 4 datos mínimos: <strong>Nombre, Apellidos, Correo electrónico y Teléfono</strong>, utilizados exclusivamente para gestionar tu cuenta, recordar el desbloqueo del pago único de 14,99 € y atender soporte técnico por incidencias de la app. Nunca cedemos ni vendemos datos a terceros.</p>'
-        }
-      };
-
-      var modal = document.getElementById('lp-legal-modal');
-      var box = document.getElementById('lp-legal-content');
-      function closeModal() { modal.classList.add('hidden'); }
-
-      document.querySelectorAll('[data-lp-legal]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var d = docs[btn.dataset.lpLegal] || docs.terms;
-          box.innerHTML =
-            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">' +
-            '<h2 id="lp-legal-title" style="margin:0; font-size:1.1rem;">' + d.title + '</h2>' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="lp-legal-close">Cerrar</button></div>' +
-            '<div style="font-size:0.9rem; color:#334155; line-height:1.6;">' + d.html + '</div>';
-          document.getElementById('lp-legal-close').addEventListener('click', closeModal);
-          modal.classList.remove('hidden');
-        });
-      });
-
-      modal.addEventListener('click', function (e) { if (e.target.id === 'lp-legal-modal') closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-    })();
-  </script>
+  <script src="/js/landing.js"></script>
 </body>
 </html>

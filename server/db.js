@@ -190,6 +190,41 @@ function initDb(customPath) {
       details TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    CREATE TABLE IF NOT EXISTS partners (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug TEXT NOT NULL UNIQUE,
+      firm_name TEXT NOT NULL,
+      tagline TEXT NOT NULL DEFAULT 'Extranjería y Nacionalidad',
+      contact_name TEXT NOT NULL DEFAULT '',
+      contact_email TEXT NOT NULL DEFAULT '',
+      contact_phone TEXT NOT NULL DEFAULT '',
+      plan_type TEXT NOT NULL DEFAULT 'prepaid',
+      coupon_code TEXT UNIQUE DEFAULT NULL,
+      max_seats INTEGER NOT NULL DEFAULT 5,
+      used_seats INTEGER NOT NULL DEFAULT 0,
+      commission_eur REAL NOT NULL DEFAULT 0,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      notes TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_partners_slug ON partners(slug);
+
+    CREATE TABLE IF NOT EXISTS partner_leads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      firm_name TEXT NOT NULL,
+      contact_name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL DEFAULT '',
+      city TEXT NOT NULL DEFAULT '',
+      monthly_cases TEXT NOT NULL DEFAULT '',
+      model_interest TEXT NOT NULL DEFAULT 'prepaid',
+      message TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'new',
+      admin_notes TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 
   // Migraciones seguras en bases de datos existentes
@@ -218,6 +253,15 @@ function initDb(customPath) {
   }
   if (!userCols.includes('notes')) {
     db.exec("ALTER TABLE users ADD COLUMN notes TEXT NOT NULL DEFAULT ''");
+  }
+  if (!userCols.includes('partner_id')) {
+    db.exec('ALTER TABLE users ADD COLUMN partner_id INTEGER DEFAULT NULL');
+  }
+  db.exec('CREATE INDEX IF NOT EXISTS idx_users_partner ON users(partner_id)');
+
+  const couponCols = db.prepare('PRAGMA table_info(promo_codes)').all().map((c) => c.name);
+  if (!couponCols.includes('partner_id')) {
+    db.exec('ALTER TABLE promo_codes ADD COLUMN partner_id INTEGER DEFAULT NULL');
   }
 
   if (!customPath) {

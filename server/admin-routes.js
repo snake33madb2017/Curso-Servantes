@@ -145,6 +145,8 @@ function createAdminRouter(db) {
 
     const openTickets = db.prepare("SELECT COUNT(*) as c FROM support_tickets WHERE status != 'resolved'").get().c;
     const activeCoupons = db.prepare('SELECT COUNT(*) as c FROM promo_codes WHERE is_active = 1').get().c;
+    const activePartners = db.prepare('SELECT COUNT(*) as c FROM partners WHERE is_active = 1').get().c;
+    const newPartnerLeads = db.prepare("SELECT COUNT(*) as c FROM partner_leads WHERE status = 'new'").get().c;
     const totalSimulacros = db.prepare("SELECT COUNT(*) as c FROM study_sessions WHERE mode = 'simulacro'").get().c;
     const passedSimulacros = db
       .prepare("SELECT COUNT(*) as c FROM study_sessions WHERE mode = 'simulacro' AND passed = 1")
@@ -206,6 +208,8 @@ function createAdminRouter(db) {
         regLast7,
         openTickets,
         activeCoupons,
+        activePartners,
+        newPartnerLeads,
         totalSimulacros,
         passedSimulacros,
         totalAnswers,
@@ -505,6 +509,166 @@ function createAdminRouter(db) {
     const updated = db.prepare('SELECT * FROM support_tickets WHERE id = ?').get(id);
     logAudit(db, req.admin.email, 'update_ticket', 'ticket', id, `Estado → ${nextStatus}`);
     res.json({ ticket: updated });
+  });
+
+  // ================= DESPACHOS / PARTNERS B2B =================
+  function slugifyFirm(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 42);
+  }
+
+  router.get('/partners', (_req, res) => {
+    const partners = db
+      .prepare(`
+        SELECT
+          p.*,
+          (SELECT COUNT(*) FROM users u WHERE u.partner_id = p.id) as registered_users,
+          (SELECT COUNT(*) FROM users u WHERE u.partner_id = p.id AND u.is_premium = 1) as premium_users,
+          (SELECT current_uses FROM promo_codes c WHERE c.code = p.coupon_code LIMIT 1) as coupon_uses,
+          (SELECT max_uses FROM promo_codes c WHERE c.code = p.coupon_code LIMIT 1) as coupon_max_uses
+        FROM partners p
+        ORDER BY p.id DESC
+      `)
+      .all()
+      .map((p) => ({
+        ...p,
+        estimated_commission_eur:
+          p.plan_type === 'affiliate'
+            ? Math.round((p.premium_users || 0) * (Number(p.commission_eur) || 0) * 100) / 100
+            : 0
+      }));
+
+    const leads = db
+      .prepare("SELECT * FROM partner_leads ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'pilot' THEN 1 WHEN 'client' THEN 2 ELSE 3 END, id DESC LIMIT 150")
+      .all();
+
+    res.json({ partners, leads });
+  });
+
+  router.post('/partners', (req, res) => {
+    const firmName = String(req.body.firm_name || '').trim().slice(0, 100);
+    const rawSlug = String(req.body.slug || '').trim() || firmName;
+    const slug = slugifyFirm(rawSlug);
+    const tagline = String(req.body.tagline || 'Extranjería y Nacionalidad').trim().slice(0, 100);
+    const contactName = String(req.body.contact_name || '').trim().slice(0, 90);
+    const contactEmail = String(req.body.contact_email || '').trim().toLowerCase().slice(0, 120);
+    const contactPhone = String(req.body.contact_phone || '').trim().slice(0, 30);
+    const planType = ['prepaid', 'cobranded', 'affiliate'].includes(req.body.plan_type) ? req.body.plan_type : 'prepaid';
+    const rawCode = String(req.body.coupon_code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    const couponCode = rawCode || `DESP-${slug.toUpperCase().replace(/-/g, '').slice(0, 10)}`;
+    const maxSeats = Math.max(1, Math.min(10000, Number(req.body.max_seats || 5)));
+    const commissionEur = Math.max(0, Math.min(14.99, Number(req.body.commission_eur || (planType === 'affiliate' ? 4 : 0))));
+    const notes = String(req.body.notes || '').trim().slice(0, 500);
+
+    if (firmName.length < 2) return res.status(400).json({ error: 'Introduce el nombre del despacho.' });
+    if (slug.length < 2) return res.status(400).json({ error: 'Introduce un identificador (slug) válido.' });
+    if (couponCode.length < 4 || couponCode.length > 24) {
+      return res.status(400).json({ error: 'El código del despacho debe tener entre 4 y 24 caracteres.' });
+    }
+
+    if (db.prepare('SELECT id FROM partners WHERE slug = ?').get(slug)) {
+      return res.status(409).json({ error: 'Ya existe un despacho con ese enlace (slug).' });
+    }
+    if (
+      db.prepare('SELECT id FROM partners WHERE coupon_code = ?').get(couponCode) ||
+      db.prepare('SELECT id FROM promo_codes WHERE code = ?').get(couponCode)
+    ) {
+      return res.status(409).json({ error: 'Ese código promocional ya existe. Elige otro.' });
+    }
+
+    const createTx = db.transaction(() => {
+      const pInfo = db
+        .prepare(`
+          INSERT INTO partners (slug, firm_name, tagline, contact_name, contact_email, contact_phone, plan_type, coupon_code, max_seats, commission_eur, is_active, notes)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+        `)
+        .run(slug, firmName, tagline, contactName, contactEmail, contactPhone, planType, couponCode, maxSeats, commissionEur, notes);
+
+      // Crear automáticamente su cupón vinculado (para prepago/co-branded/piloto)
+      if (planType !== 'affiliate') {
+        db.prepare(`
+          INSERT INTO promo_codes (code, description, max_uses, current_uses, is_active, partner_id)
+          VALUES (?, ?, ?, 0, 1, ?)
+        `).run(couponCode, `Despacho B2B: ${firmName}`, maxSeats, pInfo.lastInsertRowid);
+      }
+
+      return db.prepare('SELECT * FROM partners WHERE id = ?').get(pInfo.lastInsertRowid);
+    });
+
+    const created = createTx();
+    logAudit(db, req.admin.email, 'create_partner', 'partner', created.id, `${firmName} (${planType}, cupón ${couponCode}, ${maxSeats} plazas)`);
+    res.status(201).json({ partner: created });
+  });
+
+  router.patch('/partners/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const existing = db.prepare('SELECT * FROM partners WHERE id = ?').get(id);
+    if (!existing) return res.status(404).json({ error: 'Despacho no encontrado.' });
+
+    const firmName = req.body.firm_name !== undefined ? String(req.body.firm_name).trim().slice(0, 100) : existing.firm_name;
+    const tagline = req.body.tagline !== undefined ? String(req.body.tagline).trim().slice(0, 100) : existing.tagline;
+    const isActive = req.body.is_active !== undefined ? (req.body.is_active ? 1 : 0) : existing.is_active;
+    const maxSeats =
+      req.body.max_seats !== undefined ? Math.max(1, Math.min(10000, Number(req.body.max_seats))) : existing.max_seats;
+    const commissionEur =
+      req.body.commission_eur !== undefined ? Math.max(0, Math.min(14.99, Number(req.body.commission_eur))) : existing.commission_eur;
+    const notes = req.body.notes !== undefined ? String(req.body.notes).trim().slice(0, 500) : existing.notes;
+
+    const updTx = db.transaction(() => {
+      db.prepare(`
+        UPDATE partners
+        SET firm_name = ?, tagline = ?, is_active = ?, max_seats = ?, commission_eur = ?, notes = ?
+        WHERE id = ?
+      `).run(firmName, tagline, isActive, maxSeats, commissionEur, notes, id);
+
+      if (existing.coupon_code) {
+        db.prepare('UPDATE promo_codes SET is_active = ?, max_uses = ? WHERE code = ?')
+          .run(isActive, maxSeats, existing.coupon_code);
+      }
+    });
+    updTx();
+
+    const updated = db.prepare('SELECT * FROM partners WHERE id = ?').get(id);
+    logAudit(db, req.admin.email, 'update_partner', 'partner', id, `${firmName}: activo=${isActive}, plazas=${maxSeats}`);
+    res.json({ partner: updated });
+  });
+
+  router.delete('/partners/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const existing = db.prepare('SELECT * FROM partners WHERE id = ?').get(id);
+    if (!existing) return res.status(404).json({ error: 'Despacho no encontrado.' });
+
+    const delTx = db.transaction(() => {
+      if (existing.coupon_code) {
+        db.prepare('DELETE FROM promo_codes WHERE code = ?').run(existing.coupon_code);
+      }
+      db.prepare('UPDATE users SET partner_id = NULL WHERE partner_id = ?').run(id);
+      db.prepare('DELETE FROM partners WHERE id = ?').run(id);
+    });
+    delTx();
+
+    logAudit(db, req.admin.email, 'delete_partner', 'partner', id, `Eliminado: ${existing.firm_name}`);
+    res.json({ ok: true });
+  });
+
+  router.patch('/partner-leads/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const existing = db.prepare('SELECT * FROM partner_leads WHERE id = ?').get(id);
+    if (!existing) return res.status(404).json({ error: 'Solicitud no encontrada.' });
+
+    const nextStatus = ['new', 'pilot', 'client', 'archived'].includes(req.body.status) ? req.body.status : existing.status;
+    const adminNotes =
+      req.body.admin_notes !== undefined ? String(req.body.admin_notes).trim().slice(0, 1000) : existing.admin_notes;
+
+    db.prepare('UPDATE partner_leads SET status = ?, admin_notes = ? WHERE id = ?').run(nextStatus, adminNotes, id);
+    const updated = db.prepare('SELECT * FROM partner_leads WHERE id = ?').get(id);
+    logAudit(db, req.admin.email, 'update_partner_lead', 'partner_lead', id, `${existing.firm_name} → ${nextStatus}`);
+    res.json({ lead: updated });
   });
 
   return router;

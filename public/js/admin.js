@@ -8,11 +8,13 @@
 
   const state = {
     admin: null,
-    activeTab: 'overview', // overview | users | coupons | tickets | system
+    activeTab: 'overview', // overview | users | partners | coupons | tickets | system
     overview: null,
     users: [],
     userSearch: '',
     userPlanFilter: 'all',
+    partners: [],
+    partnerLeads: [],
     coupons: [],
     tickets: [],
     ticketFilter: 'all'
@@ -127,14 +129,17 @@
 
   // ================= DATA LOADING =================
   async function loadAllData() {
-    const [ov, usr, cpn, tkt] = await Promise.all([
+    const [ov, usr, prt, cpn, tkt] = await Promise.all([
       adminFetch('/api/admin/overview'),
       adminFetch(`/api/admin/users?search=${encodeURIComponent(state.userSearch)}&plan=${encodeURIComponent(state.userPlanFilter)}`),
+      adminFetch('/api/admin/partners'),
       adminFetch('/api/admin/coupons'),
       adminFetch(`/api/admin/tickets?status=${encodeURIComponent(state.ticketFilter)}`)
     ]);
     state.overview = ov;
     state.users = usr.users || [];
+    state.partners = prt.partners || [];
+    state.partnerLeads = prt.leads || [];
     state.coupons = cpn.coupons || [];
     state.tickets = tkt.tickets || [];
   }
@@ -235,6 +240,16 @@
         alert: false
       },
       {
+        id: 'partners',
+        icon: 'briefcase',
+        bg: 'var(--primary-soft)',
+        color: 'var(--primary)',
+        title: 'Despachos B2B',
+        desc: 'Partners, pilotos y co-branding',
+        stat: (kpis.newPartnerLeads || 0) > 0 ? `${kpis.newPartnerLeads} sol.` : `${kpis.activePartners || 0} act.`,
+        alert: (kpis.newPartnerLeads || 0) > 0
+      },
+      {
         id: 'coupons',
         icon: 'creditCard',
         bg: 'var(--amber-soft)',
@@ -287,7 +302,7 @@
       <section class="cms-modules-wrap" aria-label="Módulos de administración">
         <div class="cms-modules-heading">
           <span>Módulos de gestión</span>
-          <span>5 módulos</span>
+          <span>6 módulos</span>
         </div>
         <div class="cms-modules-grid">
           ${modules
@@ -343,6 +358,7 @@
     if (!container) return;
     if (state.activeTab === 'overview') renderOverviewTab(container);
     else if (state.activeTab === 'users') renderUsersTab(container);
+    else if (state.activeTab === 'partners') renderPartnersTab(container);
     else if (state.activeTab === 'coupons') renderCouponsTab(container);
     else if (state.activeTab === 'tickets') renderTicketsTab(container);
     else if (state.activeTab === 'system') renderSystemTab(container);
@@ -742,6 +758,309 @@
       } catch (err) {
         showToast(err.message, 'error');
       }
+    });
+  }
+
+  // ================= TAB: DESPACHOS B2B / PARTNERS =================
+  function renderPartnersTab(container) {
+    const planLabel = {
+      prepaid: 'Pack Prepago',
+      cobranded: 'Co-Branded (99 €/mes)',
+      affiliate: 'Afiliado'
+    };
+    const leadStatusMap = {
+      new: { cls: 'badge-danger', text: 'Nueva' },
+      pilot: { cls: 'badge-amber', text: 'En piloto' },
+      client: { cls: 'badge-success', text: 'Cliente' },
+      archived: { cls: 'badge-neutral', text: 'Archivada' }
+    };
+
+    container.innerHTML = `
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">${ico('briefcase', 17)} Alta de Despacho / Partner B2B</h2>
+            <a href="/partners" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">${ico('arrowRight', 13)} Ver dossier /partners</a>
+          </div>
+          <form id="partner-create-form">
+            <div class="form-group">
+              <label class="form-label">Nombre del despacho o gestoría *</label>
+              <input id="pt-firm" class="form-input" placeholder="Ej. Bufete García Extranjería" required />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="form-group">
+                <label class="form-label">Subtítulo co-branding</label>
+                <input id="pt-tag" class="form-input" value="Extranjería y Nacionalidad" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Modalidad</label>
+                <select id="pt-plan" class="form-select">
+                  <option value="prepaid">Pack Prepago / Piloto</option>
+                  <option value="cobranded">Plan Co-Branded (99 €/mes)</option>
+                  <option value="affiliate">Afiliado (comisión por venta)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+              <div class="form-group">
+                <label class="form-label">Código cupón (opcional)</label>
+                <input id="pt-code" class="form-input" placeholder="Auto si vacío" maxlength="24" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Licencias / Plazas</label>
+                <input id="pt-seats" type="number" min="1" max="10000" value="5" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Comisión € (Afiliado)</label>
+                <input id="pt-comm" type="number" min="0" max="14.99" step="0.5" value="4" class="form-input" />
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="form-group">
+                <label class="form-label">Contacto</label>
+                <input id="pt-contact" class="form-input" placeholder="Nombre del socio/abogado" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Correo / Teléfono</label>
+                <input id="pt-email" class="form-input" placeholder="correo@despacho.es" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notas internas</label>
+              <input id="pt-notes" class="form-input" placeholder="Ej. Piloto gratuito 5 plazas · Seguimiento el viernes" />
+            </div>
+            <button type="submit" class="btn btn-primary">${ico('plus', 15)} Crear despacho y generar enlace + cupón</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">${ico('mail', 17)} Solicitudes de Piloto desde /partners (${state.partnerLeads.length})</h2>
+          </div>
+          ${
+            state.partnerLeads.length === 0
+              ? '<p class="muted" style="font-size:0.84rem;">Aún no hay solicitudes entrantes. Comparte <code>/partners</code> con despachos de extranjería para captar pilotos gratuitos de 5 licencias.</p>'
+              : `
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Despacho</th><th>Interés</th><th>Estado</th><th>Acciones</th></tr></thead>
+                <tbody>
+                  ${state.partnerLeads
+                    .map((l) => {
+                      const st = leadStatusMap[l.status] || leadStatusMap.new;
+                      return `
+                        <tr>
+                          <td>
+                            <strong>${esc(l.firm_name)}</strong>
+                            <div class="muted" style="font-size:0.75rem;">${esc(l.contact_name)} · ${esc(l.email)}${l.city ? ` · ${esc(l.city)}` : ''}</div>
+                            ${l.phone ? `<div class="muted" style="font-size:0.74rem;">Tel: ${esc(l.phone)}</div>` : ''}
+                          </td>
+                          <td style="font-size:0.78rem;">
+                            <div>${esc(planLabel[l.model_interest] || l.model_interest)}</div>
+                            <div class="muted">${esc(l.monthly_cases || '—')}</div>
+                          </td>
+                          <td><span class="badge ${st.cls}">${st.text}</span></td>
+                          <td>
+                            <div class="actions-row">
+                              <button type="button" class="btn btn-primary btn-sm btn-lead-to-pilot" data-lead="${l.id}">Cargar piloto</button>
+                              <select class="form-select btn-lead-status" data-lead="${l.id}" style="width:auto; padding:4px 8px; font-size:0.75rem;">
+                                <option value="new" ${l.status === 'new' ? 'selected' : ''}>Nueva</option>
+                                <option value="pilot" ${l.status === 'pilot' ? 'selected' : ''}>En piloto</option>
+                                <option value="client" ${l.status === 'client' ? 'selected' : ''}>Cliente</option>
+                                <option value="archived" ${l.status === 'archived' ? 'selected' : ''}>Archivada</option>
+                              </select>
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    })
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          `
+          }
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">${ico('users', 17)} Despachos Partners Activos (${state.partners.length})</h2>
+        </div>
+        ${
+          state.partners.length === 0
+            ? '<p class="muted" style="font-size:0.85rem;">Crea arriba tu primer despacho partner para obtener su enlace co-branded y código exclusivo de licencias.</p>'
+            : `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Despacho y enlace Co-Branded</th>
+                  <th>Modalidad</th>
+                  <th>Cupón y plazas</th>
+                  <th>Alumnos / Comisión</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.partners
+                  .map((p) => {
+                    const shareUrl = `${window.location.origin}/app?partner=${p.slug}`;
+                    return `
+                      <tr>
+                        <td>
+                          <strong>${esc(p.firm_name)}</strong>
+                          <span class="badge ${p.is_active ? 'badge-success' : 'badge-neutral'}" style="margin-left:6px;">${p.is_active ? 'Activo' : 'Pausado'}</span>
+                          <div class="muted" style="font-size:0.75rem;">${esc(p.tagline)}</div>
+                          <div style="font-size:0.74rem; margin-top:4px;"><code>${esc(shareUrl)}</code></div>
+                        </td>
+                        <td><span class="badge badge-primary">${esc(planLabel[p.plan_type] || p.plan_type)}</span></td>
+                        <td style="font-size:0.8rem;">
+                          ${p.coupon_code ? `<strong>${esc(p.coupon_code)}</strong><div class="muted">${p.coupon_uses ?? p.used_seats ?? 0} / ${p.coupon_max_uses ?? p.max_seats} usos</div>` : '<span class="muted">Solo enlace</span>'}
+                        </td>
+                        <td style="font-size:0.8rem;">
+                          <div><strong>${p.registered_users || 0}</strong> reg. · <strong>${p.premium_users || 0}</strong> Pack</div>
+                          ${p.plan_type === 'affiliate' ? `<div class="muted">Comisión: ${Number(p.estimated_commission_eur || 0).toFixed(2)} €</div>` : ''}
+                        </td>
+                        <td>
+                          <div class="actions-row">
+                            <button type="button" class="btn btn-secondary btn-sm btn-copy-partner" data-url="${esc(shareUrl)}" data-code="${esc(p.coupon_code || '')}">Copiar enlace</button>
+                            <button type="button" class="btn btn-secondary btn-sm btn-add-seats" data-id="${p.id}" data-seats="${p.max_seats}">+10 plazas</button>
+                            <button type="button" class="btn btn-secondary btn-sm btn-toggle-partner" data-id="${p.id}" data-active="${p.is_active ? 1 : 0}">${p.is_active ? 'Pausar' : 'Activar'}</button>
+                            <button type="button" class="btn btn-ghost btn-sm btn-del-partner" data-id="${p.id}" style="color:var(--danger);">${ico('trash', 13)}</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `
+        }
+      </div>
+    `;
+
+    document.getElementById('partner-create-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await adminFetch('/api/admin/partners', {
+          method: 'POST',
+          body: JSON.stringify({
+            firm_name: document.getElementById('pt-firm').value.trim(),
+            tagline: document.getElementById('pt-tag').value.trim(),
+            plan_type: document.getElementById('pt-plan').value,
+            coupon_code: document.getElementById('pt-code').value.trim().toUpperCase(),
+            max_seats: Number(document.getElementById('pt-seats').value || 5),
+            commission_eur: Number(document.getElementById('pt-comm').value || 0),
+            contact_name: document.getElementById('pt-contact').value.trim(),
+            contact_email: document.getElementById('pt-email').value.trim(),
+            notes: document.getElementById('pt-notes').value.trim()
+          })
+        });
+        await loadAllData();
+        renderShell();
+        showToast('Despacho partner creado con enlace co-branded y cupón activo.', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    container.querySelectorAll('.btn-lead-to-pilot').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const l = state.partnerLeads.find((x) => x.id === Number(btn.dataset.lead));
+        if (!l) return;
+        document.getElementById('pt-firm').value = l.firm_name || '';
+        document.getElementById('pt-plan').value = l.model_interest || 'prepaid';
+        document.getElementById('pt-seats').value = '5';
+        document.getElementById('pt-contact').value = l.contact_name || '';
+        document.getElementById('pt-email').value = l.email || '';
+        document.getElementById('pt-notes').value = `Piloto desde /partners (${l.city || 'España'})`;
+        document.getElementById('pt-firm').focus();
+        showToast('Datos cargados en el formulario. Pulsa «Crear despacho» para activar sus 5 licencias.', 'info');
+      });
+    });
+
+    container.querySelectorAll('.btn-lead-status').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        const id = Number(sel.dataset.lead);
+        try {
+          await adminFetch(`/api/admin/partner-leads/${id}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status: sel.value })
+          });
+          await loadAllData();
+          renderShell();
+          showToast('Estado de solicitud actualizado.', 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    });
+
+    container.querySelectorAll('.btn-copy-partner').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.code
+          ? `${btn.dataset.url} (Código de acceso: ${btn.dataset.code})`
+          : btn.dataset.url;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Enlace y código copiados para enviar al despacho.', 'success');
+        } catch {
+          showToast(text, 'info');
+        }
+      });
+    });
+
+    container.querySelectorAll('.btn-add-seats').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = Number(btn.dataset.id);
+        const nextSeats = Number(btn.dataset.seats || 5) + 10;
+        try {
+          await adminFetch(`/api/admin/partners/${id}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ max_seats: nextSeats })
+          });
+          await loadAllData();
+          renderShell();
+          showToast(`Plazas ampliadas a ${nextSeats}.`, 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    });
+
+    container.querySelectorAll('.btn-toggle-partner').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = Number(btn.dataset.id);
+        const active = btn.dataset.active === '1';
+        try {
+          await adminFetch(`/api/admin/partners/${id}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ is_active: !active })
+          });
+          await loadAllData();
+          renderShell();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    });
+
+    container.querySelectorAll('.btn-del-partner').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = Number(btn.dataset.id);
+        if (!confirm('¿Eliminar este despacho partner y su cupón vinculado?')) return;
+        try {
+          await adminFetch(`/api/admin/partners/${id}`, { method: 'DELETE' });
+          await loadAllData();
+          renderShell();
+          showToast('Despacho eliminado.', 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
     });
   }
 

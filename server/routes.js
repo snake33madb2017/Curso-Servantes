@@ -241,10 +241,17 @@ function recordAnswerInDb(db, profileId, { questionId, selectedIndex, isCorrect,
 const FREE_QUESTION_LIMIT = 5;
 const PACK_PRICE_EUR = 14.99;
 
-function formatUser(row) {
+function formatUser(row, db = null) {
   if (!row) return null;
   const isPremium = Boolean(row.is_premium);
   const used = Number(row.preguntas_gratis_usadas || 0);
+  let partner = null;
+  if (db && row.partner_id) {
+    const p = db
+      .prepare('SELECT slug, firm_name, tagline, plan_type FROM partners WHERE id = ? AND is_active = 1')
+      .get(row.partner_id);
+    if (p) partner = p;
+  }
   return {
     id: row.id,
     nombre: row.nombre,
@@ -256,6 +263,8 @@ function formatUser(row) {
     preguntas_gratis_usadas: used,
     free_limit: FREE_QUESTION_LIMIT,
     free_remaining: isPremium ? null : Math.max(0, FREE_QUESTION_LIMIT - used),
+    partner_id: row.partner_id || null,
+    partner,
     created_at: row.created_at
   };
 }
@@ -1101,7 +1110,7 @@ function createApiRouter(db) {
     if (!user) {
       return res.status(401).json({ authenticated: false, user: null });
     }
-    res.json({ authenticated: true, user: formatUser(user) });
+    res.json({ authenticated: true, user: formatUser(user, db) });
   });
 
   router.post('/auth/logout', (req, res) => {
@@ -1176,6 +1185,12 @@ function createApiRouter(db) {
     }
 
     const passwordHash = hashPassword(password);
+    const partnerSlug = String(req.body.partnerSlug || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+    const partnerRow = partnerSlug
+      ? db.prepare('SELECT id FROM partners WHERE slug = ? AND is_active = 1').get(partnerSlug)
+      : null;
+    const partnerId = partnerRow ? partnerRow.id : null;
+
     const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
     if (existing) {
       // Si la cuenta ya tiene contraseña, protegerla frente a suplantaciones
@@ -1189,28 +1204,28 @@ function createApiRouter(db) {
       const mergedUsed = Math.max(existing.preguntas_gratis_usadas || 0, guestUsed);
       db.prepare(`
         UPDATE users
-        SET nombre = ?, apellidos = ?, telefono = ?, auth_provider = ?, preguntas_gratis_usadas = ?, password_hash = ?, last_login_at = datetime('now')
+        SET nombre = ?, apellidos = ?, telefono = ?, auth_provider = ?, preguntas_gratis_usadas = ?, password_hash = ?, partner_id = COALESCE(partner_id, ?), last_login_at = datetime('now')
         WHERE id = ?
-      `).run(nombre, apellidos, telefono, authProvider, mergedUsed, passwordHash, existing.id);
+      `).run(nombre, apellidos, telefono, authProvider, mergedUsed, passwordHash, partnerId, existing.id);
       const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(existing.id);
       const linkedProfileId = linkProfileToUser(updated);
       syncUserToCloud(updated);
       setUserSessionCookie(req, res, updated);
-      return res.json({ user: formatUser(updated), profileId: linkedProfileId, existing: true });
+      return res.json({ user: formatUser(updated, db), profileId: linkedProfileId, existing: true });
     }
 
     const info = db
       .prepare(`
-        INSERT INTO users (nombre, apellidos, email, telefono, auth_provider, is_premium, preguntas_gratis_usadas, password_hash, last_login_at)
-        VALUES (?, ?, ?, ?, ?, 0, ?, ?, datetime('now'))
+        INSERT INTO users (nombre, apellidos, email, telefono, auth_provider, is_premium, preguntas_gratis_usadas, password_hash, partner_id, last_login_at)
+        VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, datetime('now'))
       `)
-      .run(nombre, apellidos, email, telefono, authProvider, guestUsed, passwordHash);
+      .run(nombre, apellidos, email, telefono, authProvider, guestUsed, passwordHash, partnerId);
 
     const created = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
     const linkedProfileId = linkProfileToUser(created);
     syncUserToCloud(created);
     setUserSessionCookie(req, res, created);
-    res.status(201).json({ user: formatUser(created), profileId: linkedProfileId, existing: false });
+    res.status(201).json({ user: formatUser(created, db), profileId: linkedProfileId, existing: false });
   });
 
   router.post('/auth/login', loginLimiter, (req, res) => {
@@ -1253,7 +1268,7 @@ function createApiRouter(db) {
     }
 
     setUserSessionCookie(req, res, row);
-    res.json({ user: formatUser(row), profileId: prof.id });
+    res.json({ user: formatUser(row, db), profileId: prof.id });
   });
 
   // Recuperación automática de contraseña por correo (código temporal de 6 dígitos)
@@ -1351,7 +1366,7 @@ function createApiRouter(db) {
 
     const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(user.id);
     setUserSessionCookie(req, res, updated);
-    res.json({ ok: true, user: formatUser(updated), profileId: prof.id });
+    res.json({ ok: true, user: formatUser(updated, db), profileId: prof.id });
   });
 
   // Endpoint preparado para OAuth real (Google / Apple) cuando se configuren credenciales en producción
@@ -1475,7 +1490,13 @@ function createApiRouter(db) {
 
     const redeemTx = db.transaction(() => {
       db.prepare('UPDATE promo_codes SET current_uses = current_uses + 1 WHERE id = ?').run(coupon.id);
-      db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(user.id);
+      if (coupon.partner_id) {
+        db.prepare('UPDATE users SET is_premium = 1, partner_id = COALESCE(partner_id, ?) WHERE id = ?')
+          .run(coupon.partner_id, user.id);
+        db.prepare('UPDATE partners SET used_seats = used_seats + 1 WHERE id = ?').run(coupon.partner_id);
+      } else {
+        db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(user.id);
+      }
     });
     redeemTx();
 
@@ -1485,7 +1506,66 @@ function createApiRouter(db) {
     res.json({
       unlocked: true,
       couponCode: coupon.code,
-      user: formatUser(updated)
+      user: formatUser(updated, db)
+    });
+  });
+
+  // ================= CO-BRANDING B2B & SOLICITUDES DE DESPACHOS (/partners) =================
+  router.get('/partners/:slug', (req, res) => {
+    const slug = String(req.params.slug || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+    if (!slug) return res.status(400).json({ error: 'Slug inválido.' });
+    const row = db
+      .prepare('SELECT slug, firm_name, tagline, plan_type, coupon_code, is_active FROM partners WHERE slug = ? AND is_active = 1')
+      .get(slug);
+    if (!row) return res.status(404).json({ error: 'Despacho partner no encontrado o inactivo.' });
+    res.json({
+      partner: {
+        slug: row.slug,
+        firm_name: row.firm_name,
+        tagline: row.tagline,
+        plan_type: row.plan_type,
+        has_coupon: Boolean(row.coupon_code)
+      }
+    });
+  });
+
+  const partnerLeadLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 5,
+    keyPrefix: 'partner-lead',
+    message: 'Demasiadas solicitudes enviadas. Inténtalo de nuevo en unos minutos.'
+  });
+
+  router.post('/partners/apply', partnerLeadLimiter, async (req, res) => {
+    const human = await verifyHumanSubmission(req);
+    if (!human.ok) return res.status(human.status).json({ error: human.error });
+
+    const firmName = String(req.body.firm_name || '').trim().slice(0, 120);
+    const contactName = String(req.body.contact_name || '').trim().slice(0, 90);
+    const email = String(req.body.email || '').trim().toLowerCase().slice(0, 120);
+    const phone = String(req.body.phone || '').trim().slice(0, 30);
+    const city = String(req.body.city || '').trim().slice(0, 80);
+    const monthlyCases = String(req.body.monthly_cases || '').trim().slice(0, 40);
+    const modelInterest = ['prepaid', 'cobranded', 'affiliate'].includes(req.body.model_interest)
+      ? req.body.model_interest
+      : 'prepaid';
+    const message = String(req.body.message || '').trim().slice(0, 1000);
+
+    if (firmName.length < 2) return res.status(400).json({ error: 'Indica el nombre del despacho o gestoría.' });
+    if (contactName.length < 2) return res.status(400).json({ error: 'Indica el nombre de contacto.' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Introduce un correo profesional válido.' });
+
+    const info = db
+      .prepare(`
+        INSERT INTO partner_leads (firm_name, contact_name, email, phone, city, monthly_cases, model_interest, message, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'new')
+      `)
+      .run(firmName, contactName, email, phone, city, monthlyCases, modelInterest, message);
+
+    res.status(201).json({
+      ok: true,
+      leadId: info.lastInsertRowid,
+      message: 'Solicitud recibida correctamente. Te contactaremos en menos de 24 h con tus 5 licencias piloto gratuitas.'
     });
   });
 

@@ -172,6 +172,12 @@ function createApp() {
     res.sendFile(path.join(PUBLIC_DIR, 'landing.html'));
   });
 
+  // Dossier comercial B2B para Despachos de Extranjería y Gestorías en `/partners`
+  app.get(['/partners', '/despachos'], (_req, res) => {
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(path.join(PUBLIC_DIR, 'partners.html'));
+  });
+
   // PWA CCSE Studio completa en `/app`
   app.get(['/app', '/app/*'], (_req, res) => {
     res.setHeader('Cache-Control', 'no-cache');

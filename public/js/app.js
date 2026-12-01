@@ -125,6 +125,7 @@
     swRegistration: null,
     lightboxZoomLevel: 0, // 0 = fit, 1 = 150%, 2 = 220%
     pendingPaywallResume: null,
+    partner: null, // Co-branding B2B activo (despacho de extranjería)
     homeTeaserIdx: 0,
     homeTeaserSelected: null,
     session: null
@@ -480,8 +481,58 @@
     }
   }
 
+  function renderPartnerRibbon() {
+    const el = document.getElementById('partner-ribbon');
+    if (!el) return;
+    const p = state.user?.partner || state.partner;
+    if (!p || !p.firm_name) {
+      el.classList.add('hidden');
+      el.innerHTML = '';
+      return;
+    }
+    el.classList.remove('hidden');
+    el.innerHTML = `
+      <div class="partner-ribbon-inner">
+        <span class="partner-ribbon-brand">
+          ${ico('briefcase', 14)}
+          <span>Acceso cortesía de <strong>${escapeHtml(p.firm_name)}</strong>${p.tagline ? ` · ${escapeHtml(p.tagline)}` : ''}</span>
+        </span>
+        <span class="partner-ribbon-tag">Despacho colaborador</span>
+      </div>
+    `;
+  }
+
+  async function resolvePartnerContext() {
+    const params = new URLSearchParams(window.location.search);
+    const urlSlug = String(params.get('partner') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+    if (urlSlug) {
+      safeStorage.setItem('ccse_partner_slug', urlSlug);
+    }
+    if (state.user && state.user.partner) {
+      state.partner = state.user.partner;
+      if (state.partner.slug) safeStorage.setItem('ccse_partner_slug', state.partner.slug);
+      renderPartnerRibbon();
+      return;
+    }
+    const slug = urlSlug || safeStorage.getItem('ccse_partner_slug') || '';
+    if (!slug) {
+      renderPartnerRibbon();
+      return;
+    }
+    try {
+      const res = await apiFetch(`/api/partners/${encodeURIComponent(slug)}`);
+      if (res && res.partner) {
+        state.partner = res.partner;
+      }
+    } catch {
+      /* Partner inactivo o inexistente */
+    }
+    renderPartnerRibbon();
+  }
+
   async function loadInitialData() {
     await loadSavedUser();
+    await resolvePartnerContext();
     const savedProfileId = Number(safeStorage.getItem('ccse_active_profile_id') || 0);
     const ownerKey = getDeviceOwnerKey();
     const profQuery = new URLSearchParams({ ownerKey });
@@ -2311,6 +2362,7 @@
           preguntas_gratis_usadas: getFreeQuestionsUsed(),
           ownerKey: getDeviceOwnerKey(),
           activeProfileId: state.activeProfileId,
+          partnerSlug: state.partner?.slug || safeStorage.getItem('ccse_partner_slug') || '',
           website_hp: document.getElementById('reg-hp')?.value || '',
           turnstileToken: regTurnstileToken
         };
@@ -2499,6 +2551,10 @@
           body: JSON.stringify({ userId: state.user.id, code })
         });
         if (res.user) saveUserCache(res.user);
+        if (res.user && res.user.partner) {
+          state.partner = res.user.partner;
+          renderPartnerRibbon();
+        }
         closePaywallModal();
         launchConfetti();
         showToast('Código promocional aplicado. ¡Pack Completo activado!', 'success');
