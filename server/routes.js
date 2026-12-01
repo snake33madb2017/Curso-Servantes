@@ -13,7 +13,19 @@ const { TAREAS, DAILY_GOALS, SIMULACRO_CONFIG, XP_RULES } = require('./constants
 const { ensureVapidKeys, sendNotificationToProfile } = require('./push');
 const { isStripeConfigured, createStripeCheckoutSession } = require('./stripe');
 const { isCloudSyncEnabled, syncUserToCloud } = require('./cloud-sync');
-const { hashPassword, verifyPassword, generateResetCode, hashResetCode } = require('./security');
+const {
+  hashPassword,
+  verifyPassword,
+  generateResetCode,
+  hashResetCode,
+  setUserSessionCookie,
+  clearUserSessionCookie,
+  getUserFromRequest,
+  getAdminFromRequest,
+  createRateLimiter,
+  isTurnstileConfigured,
+  verifyHumanSubmission
+} = require('./security');
 const { sendPasswordResetEmail, getMailerStatus } = require('./mailer');
 
 const IMAGES_DIR = path.join(__dirname, '..', 'public', 'images', 'ccse');
@@ -251,6 +263,56 @@ function formatUser(row) {
 function createApiRouter(db) {
   const router = express.Router();
 
+  // Rate limiters estrictos por endpoint sensible (protección anti-bots y fuerza bruta)
+  const registerLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 6,
+    keyPrefix: 'auth-register',
+    message: 'Demasiados intentos de registro desde esta IP. Inténtalo de nuevo en 15 minutos.'
+  });
+  const loginLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 12,
+    keyPrefix: 'auth-login',
+    message: 'Demasiados intentos de inicio de sesión. Espera unos minutos o recupera tu contraseña.'
+  });
+  const forgotLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 4,
+    keyPrefix: 'auth-forgot',
+    message: 'Has solicitado demasiados códigos de recuperación. Espera 15 minutos.'
+  });
+  const resetLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 8,
+    keyPrefix: 'auth-reset',
+    message: 'Demasiados intentos de restablecimiento. Espera unos minutos.'
+  });
+  const couponLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 6,
+    keyPrefix: 'billing-coupon',
+    message: 'Demasiados intentos de canje de cupones. Espera 15 minutos.'
+  });
+  const ticketLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 5,
+    keyPrefix: 'support-ticket',
+    message: 'Has enviado demasiadas incidencias en poco tiempo. Espera unos minutos.'
+  });
+
+  function resolveAuthenticatedUser(req) {
+    const tokenPayload = getUserFromRequest(req);
+    if (!tokenPayload || !tokenPayload.uid) return null;
+    return db.prepare('SELECT * FROM users WHERE id = ?').get(tokenPayload.uid) || null;
+  }
+
+  function hasFullBankAccess(req) {
+    if (getAdminFromRequest(req)) return true;
+    const u = resolveAuthenticatedUser(req);
+    return Boolean(u && u.is_premium === 1);
+  }
+
   // Healthcheck
   router.get('/health', (_req, res) => {
     const questionCount = db.prepare('SELECT COUNT(*) as c FROM questions').get().c;
@@ -264,7 +326,7 @@ function createApiRouter(db) {
     });
   });
 
-  // App config + metadata + VAPID public key
+  // App config + metadata + VAPID public key + Turnstile public site key
   router.get('/config', (_req, res) => {
     const vapid = ensureVapidKeys();
     const totalQuestions = db.prepare('SELECT COUNT(*) as c FROM questions').get().c;
@@ -274,7 +336,8 @@ function createApiRouter(db) {
       simulacro: SIMULACRO_CONFIG,
       xpRules: XP_RULES,
       totalQuestions,
-      vapidPublicKey: vapid.publicKey
+      vapidPublicKey: vapid.publicKey,
+      turnstileSiteKey: isTurnstileConfigured() ? process.env.TURNSTILE_SITE_KEY : null
     });
   });
 
@@ -295,17 +358,41 @@ function createApiRouter(db) {
     }
   });
 
-  // All questions (used by UI and offline IndexedDB sync)
+  // Questions (banco completo de 300 solo para usuarios Pack Completo autenticados; muestra segura para invitados)
   router.get('/questions', (req, res) => {
     const tarea = req.query.tarea ? Number(req.query.tarea) : null;
+    const fullAccess = hasFullBankAccess(req);
     let rows;
-    if (tarea && tarea >= 1 && tarea <= 5) {
-      rows = db.prepare('SELECT * FROM questions WHERE tarea = ? ORDER BY id ASC').all(tarea);
-    } else {
-      rows = db.prepare('SELECT * FROM questions ORDER BY tarea ASC, id ASC').all();
+
+    if (fullAccess) {
+      if (tarea && tarea >= 1 && tarea <= 5) {
+        rows = db.prepare('SELECT * FROM questions WHERE tarea = ? ORDER BY id ASC').all(tarea);
+      } else {
+        rows = db.prepare('SELECT * FROM questions ORDER BY tarea ASC, id ASC').all();
+      }
+      return res.json({
+        total: rows.length,
+        fullAccess: true,
+        questions: rows.map(hydrateQuestion)
+      });
     }
+
+    // Protección anti-scraping: sin Pack Completo solo entregamos una muestra equilibrada (12 preguntas)
+    if (tarea && tarea >= 1 && tarea <= 5) {
+      rows = db.prepare('SELECT * FROM questions WHERE tarea = ? ORDER BY id ASC LIMIT 5').all(tarea);
+    } else {
+      const sample = [];
+      for (let t = 1; t <= 5; t++) {
+        const take = t === 1 || t === 5 ? 3 : 2;
+        sample.push(...db.prepare('SELECT * FROM questions WHERE tarea = ? ORDER BY id ASC LIMIT ?').all(t, take));
+      }
+      rows = sample;
+    }
+
     res.json({
       total: rows.length,
+      fullAccess: false,
+      previewOnly: true,
       questions: rows.map(hydrateQuestion)
     });
   });
@@ -315,7 +402,17 @@ function createApiRouter(db) {
     const mode = String(req.query.mode || 'quick');
     const profileId = Number(req.query.profileId || 1);
     const tarea = req.query.tarea ? Number(req.query.tarea) : null;
-    const requestedCount = Math.min(50, Math.max(1, Number(req.query.count || 10)));
+    const fullAccess = hasFullBankAccess(req);
+
+    if (mode === 'simulacro' && !fullAccess) {
+      return res.status(402).json({
+        error: 'El Simulacro Completo de 25 preguntas forma parte del Pack Completo.',
+        paywallRequired: true
+      });
+    }
+
+    const maxAllowed = fullAccess ? 50 : 10;
+    const requestedCount = Math.min(maxAllowed, Math.max(1, Number(req.query.count || 10)));
 
     const allRows = db.prepare('SELECT * FROM questions ORDER BY id ASC').all();
     if (allRows.length === 0) {
@@ -998,15 +1095,36 @@ function createApiRouter(db) {
     });
   });
 
-  // ================= REGISTRO RÁPIDO, GANCHO (5 PREG.) Y PAYWALL (14,99 €) =================
+  // ================= AUTENTICACIÓN SEGURA (COOKIE HTTP-ONLY), PAYWALL Y SOPORTE =================
+  router.get('/auth/me', (req, res) => {
+    const user = resolveAuthenticatedUser(req);
+    if (!user) {
+      return res.status(401).json({ authenticated: false, user: null });
+    }
+    res.json({ authenticated: true, user: formatUser(user) });
+  });
+
+  router.post('/auth/logout', (req, res) => {
+    clearUserSessionCookie(req, res);
+    res.json({ ok: true });
+  });
+
+  // Protegido contra enumeración IDOR: solo el propietario autenticado (o admin) puede leer su ficha
   router.get('/auth/user/:id', (req, res) => {
     const id = Number(req.params.id);
+    const admin = getAdminFromRequest(req);
+    const currentUser = resolveAuthenticatedUser(req);
+    if (!admin && (!currentUser || currentUser.id !== id)) {
+      return res.status(401).json({ error: 'Sesión requerida para consultar esta cuenta.' });
+    }
     const row = db.prepare('SELECT * FROM users WHERE id = ?').get(id);
     if (!row) return res.status(404).json({ error: 'Usuario no encontrado.' });
     res.json({ user: formatUser(row) });
   });
 
-  router.post('/auth/register', (req, res) => {
+  router.post('/auth/register', registerLimiter, async (req, res) => {
+    const human = await verifyHumanSubmission(req);
+    if (!human.ok) return res.status(human.status).json({ error: human.error });
     const nombre = String(req.body.nombre || '').trim();
     const apellidos = String(req.body.apellidos || '').trim();
     const email = String(req.body.email || '').trim().toLowerCase();
@@ -1077,6 +1195,7 @@ function createApiRouter(db) {
       const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(existing.id);
       const linkedProfileId = linkProfileToUser(updated);
       syncUserToCloud(updated);
+      setUserSessionCookie(req, res, updated);
       return res.json({ user: formatUser(updated), profileId: linkedProfileId, existing: true });
     }
 
@@ -1090,10 +1209,11 @@ function createApiRouter(db) {
     const created = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
     const linkedProfileId = linkProfileToUser(created);
     syncUserToCloud(created);
+    setUserSessionCookie(req, res, created);
     res.status(201).json({ user: formatUser(created), profileId: linkedProfileId, existing: false });
   });
 
-  router.post('/auth/login', (req, res) => {
+  router.post('/auth/login', loginLimiter, (req, res) => {
     const email = String(req.body.email || '').trim().toLowerCase();
     const password = String(req.body.password || '');
     const ownerKey = req.body.ownerKey ? String(req.body.ownerKey).trim().slice(0, 80) : null;
@@ -1132,11 +1252,14 @@ function createApiRouter(db) {
       db.prepare('UPDATE profiles SET owner_key = COALESCE(owner_key, ?) WHERE id = ?').run(ownerKey, prof.id);
     }
 
+    setUserSessionCookie(req, res, row);
     res.json({ user: formatUser(row), profileId: prof.id });
   });
 
   // Recuperación automática de contraseña por correo (código temporal de 6 dígitos)
-  router.post('/auth/forgot-password', async (req, res) => {
+  router.post('/auth/forgot-password', forgotLimiter, async (req, res) => {
+    const human = await verifyHumanSubmission(req);
+    if (!human.ok) return res.status(human.status).json({ error: human.error });
     const email = String(req.body.email || '').trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ error: 'Introduce un correo electrónico válido.' });
@@ -1177,7 +1300,7 @@ function createApiRouter(db) {
     });
   });
 
-  router.post('/auth/reset-password', (req, res) => {
+  router.post('/auth/reset-password', resetLimiter, (req, res) => {
     const email = String(req.body.email || '').trim().toLowerCase();
     const code = String(req.body.code || '').replace(/\s+/g, '');
     const newPassword = String(req.body.newPassword || '');
@@ -1227,6 +1350,7 @@ function createApiRouter(db) {
     }
 
     const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(user.id);
+    setUserSessionCookie(req, res, updated);
     res.json({ ok: true, user: formatUser(updated), profileId: prof.id });
   });
 
@@ -1249,21 +1373,17 @@ function createApiRouter(db) {
   });
 
   router.post('/auth/consume-question', (req, res) => {
-    const userId = Number(req.body.userId || 0);
-    if (!userId) {
-      return res.status(400).json({ error: 'userId requerido.' });
-    }
-    const row = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+    const row = resolveAuthenticatedUser(req);
     if (!row) {
-      return res.status(404).json({ error: 'Usuario no encontrado.' });
+      return res.status(401).json({ error: 'Sesión de usuario requerida.' });
     }
     if (row.is_premium === 1) {
       return res.json({ allowed: true, paywall_required: false, user: formatUser(row) });
     }
 
     const nextCount = (row.preguntas_gratis_usadas || 0) + 1;
-    db.prepare('UPDATE users SET preguntas_gratis_usadas = ? WHERE id = ?').run(nextCount, userId);
-    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+    db.prepare('UPDATE users SET preguntas_gratis_usadas = ? WHERE id = ?').run(nextCount, row.id);
+    const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(row.id);
 
     res.json({
       allowed: nextCount <= FREE_QUESTION_LIMIT,
@@ -1274,8 +1394,10 @@ function createApiRouter(db) {
 
   // Pasarela de pago real (Stripe Checkout API o Payment Link) + resumen del Pack Completo 14,99 €
   router.post('/billing/checkout', async (req, res) => {
-    const userId = req.body.userId ? Number(req.body.userId) : null;
-    const user = userId ? db.prepare('SELECT * FROM users WHERE id = ?').get(userId) : null;
+    const user = resolveAuthenticatedUser(req);
+    if (!user) {
+      return res.status(401).json({ error: 'Inicia sesión en tu cuenta antes de iniciar el pago.' });
+    }
 
     if (isStripeConfigured()) {
       try {
@@ -1325,21 +1447,17 @@ function createApiRouter(db) {
   });
 
   // Canje seguro de códigos promocionales creados por el administrador en /admin
-  router.post('/billing/redeem-coupon', (req, res) => {
-    const userId = Number(req.body.userId || 0);
+  router.post('/billing/redeem-coupon', couponLimiter, (req, res) => {
+    const user = resolveAuthenticatedUser(req);
     const code = String(req.body.code || '').trim().toUpperCase();
 
-    if (!userId) {
+    if (!user) {
       return res.status(401).json({ error: 'Inicia sesión o regístrate antes de aplicar un código promocional.' });
     }
     if (code.length < 4 || code.length > 32) {
       return res.status(400).json({ error: 'Introduce un código promocional válido.' });
     }
 
-    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
-    if (!user) {
-      return res.status(404).json({ error: 'Cuenta de usuario no encontrada.' });
-    }
     if (user.is_premium === 1) {
       return res.json({ unlocked: true, user: formatUser(user), message: 'Tu cuenta ya dispone del Pack Completo.' });
     }
@@ -1372,8 +1490,12 @@ function createApiRouter(db) {
   });
 
   // Buzón de incidencias técnicas enviado por estudiantes hacia la Mesa de Ayuda (/admin)
-  router.post('/support/tickets', (req, res) => {
-    const userId = req.body.userId ? Number(req.body.userId) : null;
+  router.post('/support/tickets', ticketLimiter, async (req, res) => {
+    const human = await verifyHumanSubmission(req);
+    if (!human.ok) return res.status(human.status).json({ error: human.error });
+
+    const authUser = resolveAuthenticatedUser(req);
+    const userId = authUser ? authUser.id : null;
     const email = String(req.body.email || '').trim().toLowerCase();
     const nombre = String(req.body.nombre || '').trim().slice(0, 80);
     const subject = String(req.body.subject || '').trim().slice(0, 120);

@@ -14,7 +14,9 @@ const {
   clearAdminSessionCookie,
   getAdminFromRequest,
   generateResetCode,
-  hashResetCode
+  hashResetCode,
+  getClientIp,
+  isTurnstileConfigured
 } = require('./security');
 
 const PACK_PRICE_EUR = 14.99;
@@ -57,7 +59,7 @@ function createAdminRouter(db) {
 
   // ================= LOGIN / LOGOUT / SESIÓN =================
   router.post('/login', (req, res) => {
-    const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'local').split(',')[0].trim();
+    const ip = getClientIp(req);
     const rate = checkRateLimit(ip);
     if (rate.count >= 10) {
       return res.status(429).json({
@@ -218,7 +220,8 @@ function createAdminRouter(db) {
         stripeWebhookConfigured: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
         mailerConfigured: mailerStatus.configured,
         mailerProvider: mailerStatus.provider,
-        cloudSyncConfigured: isCloudSyncEnabled()
+        cloudSyncConfigured: isCloudSyncEnabled(),
+        turnstileConfigured: isTurnstileConfigured()
       }
     });
   });

@@ -1,4 +1,4 @@
-const APP_CACHE = 'ccse-studio-shell-v13';
+const APP_CACHE = 'ccse-studio-shell-v14';
 const IMAGES_CACHE = 'ccse-studio-images-v3';
 const API_CACHE = 'ccse-studio-api-v1';
 
@@ -83,8 +83,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Nunca cachear el panel CMS de administración ni sus endpoints
-  if (url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/admin')) {
+  // Nunca cachear el panel CMS de administración, ni endpoints de auth/billing
+  if (
+    url.pathname.startsWith('/admin') ||
+    url.pathname.startsWith('/api/admin') ||
+    url.pathname.startsWith('/api/auth') ||
+    url.pathname.startsWith('/api/billing')
+  ) {
     return;
   }
 

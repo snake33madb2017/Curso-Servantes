@@ -173,7 +173,6 @@
   }
 
   async function loadSavedUser() {
-    const savedId = Number(safeStorage.getItem('ccse_user_id') || 0);
     const cachedRaw = safeStorage.getItem('ccse_user_cache');
     if (cachedRaw) {
       try {
@@ -182,12 +181,17 @@
         state.user = null;
       }
     }
-    if (!savedId) return;
     try {
-      const res = await apiFetch(`/api/auth/user/${savedId}`);
-      if (res.user) saveUserCache(res.user);
+      const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.user) saveUserCache(data.user);
+      } else if (res.status === 401) {
+        saveUserCache(null);
+        safeStorage.removeItem('ccse_local_premium');
+      }
     } catch {
-      /* Mantener caché offline si no hay red o reiniciar si DB efímera cambió */
+      /* Mantener caché offline si no hay red */
     }
   }
 
@@ -255,6 +259,7 @@
 
   async function apiFetch(url, options = {}) {
     const res = await fetch(url, {
+      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
       ...options
     });
@@ -263,6 +268,47 @@
       throw new Error(data.error || `Error HTTP ${res.status}`);
     }
     return data;
+  }
+
+  // Carga bajo demanda del widget Cloudflare Turnstile (solo si TURNSTILE_SITE_KEY está activo en Render)
+  let turnstileScriptPromise = null;
+  function mountTurnstileIfEnabled(containerId, onToken) {
+    const siteKey = state.config?.turnstileSiteKey;
+    const host = document.getElementById(containerId);
+    if (!siteKey || !host) return;
+
+    const renderWidget = () => {
+      if (!window.turnstile || !document.getElementById(containerId)) return;
+      host.innerHTML = '';
+      window.turnstile.render(host, {
+        sitekey: siteKey,
+        theme: 'light',
+        callback: (token) => onToken(token),
+        'expired-callback': () => onToken(''),
+        'error-callback': () => onToken('')
+      });
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+      return;
+    }
+    if (!turnstileScriptPromise) {
+      turnstileScriptPromise = new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.async = true;
+        s.defer = true;
+        s.onload = resolve;
+        s.onerror = resolve;
+        document.head.appendChild(s);
+      });
+    }
+    turnstileScriptPromise.then(renderWidget);
+  }
+
+  function honeypotFieldHtml(id) {
+    return `<input type="text" id="${id}" name="website_hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" />`;
   }
 
   // ================= CONFETTI CELEBRATION (INSTITUTIONAL PALETTE) =================
@@ -1439,10 +1485,17 @@
             <label for="sup-msg" style="font-weight:700; font-size:0.82rem;">Describe la incidencia técnica</label>
             <textarea id="sup-msg" rows="3" class="form-input" placeholder="Indica brevemente qué ocurrió y desde qué dispositivo accedes..." maxlength="1500" required></textarea>
           </div>
+          ${honeypotFieldHtml('sup-hp')}
+          <div id="turnstile-support" style="margin-bottom:10px;"></div>
           <button type="submit" class="btn btn-secondary" id="btn-sup-submit">${ico('send', 15)} Enviar incidencia a Soporte</button>
         </form>
       </div>
     `;
+
+    let supportTurnstileToken = '';
+    mountTurnstileIfEnabled('turnstile-support', (tok) => {
+      supportTurnstileToken = tok;
+    });
 
     const supportForm = document.getElementById('settings-support-form');
     if (supportForm) {
@@ -1451,6 +1504,7 @@
         const email = document.getElementById('sup-email').value.trim();
         const subject = document.getElementById('sup-subject').value.trim();
         const message = document.getElementById('sup-msg').value.trim();
+        const website_hp = document.getElementById('sup-hp')?.value || '';
         const btn = document.getElementById('btn-sup-submit');
         btn.disabled = true;
         btn.textContent = 'Enviando...';
@@ -1458,11 +1512,12 @@
           const res = await apiFetch('/api/support/tickets', {
             method: 'POST',
             body: JSON.stringify({
-              userId: state.user?.id || null,
               nombre: state.user ? `${state.user.nombre} ${state.user.apellidos}` : profile.name,
               email,
               subject,
-              message
+              message,
+              website_hp,
+              turnstileToken: supportTurnstileToken
             })
           });
           showToast(res.message || 'Incidencia enviada correctamente.', 'success');
@@ -1484,6 +1539,7 @@
     const settingsLogoutBtn = document.getElementById('btn-settings-logout');
     if (settingsLogoutBtn) {
       settingsLogoutBtn.addEventListener('click', async () => {
+        await apiFetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
         saveUserCache(null);
         safeStorage.removeItem('ccse_local_premium');
         safeStorage.removeItem('ccse_active_profile_id');
@@ -1904,6 +1960,8 @@
               <label for="forgot-email" style="font-weight:700; font-size:0.84rem;">Correo electrónico</label>
               <input id="forgot-email" class="form-input" type="email" required placeholder="tu@correo.com" value="${escapeHtml(draft.email)}" />
             </div>
+            ${honeypotFieldHtml('forgot-hp')}
+            <div id="turnstile-forgot" style="margin:8px 0;"></div>
             <div id="auth-inline-msg" class="hidden" role="alert"></div>
             <button type="submit" class="btn btn-primary btn-lg" id="btn-forgot-submit" style="margin-top:8px;">
               ${ico('mail', 16)} Enviar código de recuperación
@@ -1914,6 +1972,11 @@
             <button type="button" class="footer-link-btn" id="btn-back-login">Volver a iniciar sesión</button>
           </div>
         `;
+
+        let forgotTurnstileToken = '';
+        mountTurnstileIfEnabled('turnstile-forgot', (tok) => {
+          forgotTurnstileToken = tok;
+        });
 
         document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
         document.getElementById('btn-back-login').addEventListener('click', () => {
@@ -1931,6 +1994,7 @@
           syncDraftFromDom();
           setInlineMessage('');
           const email = draft.email.trim();
+          const website_hp = document.getElementById('forgot-hp')?.value || '';
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             setInlineMessage('Introduce un correo electrónico válido.');
             return;
@@ -1941,7 +2005,7 @@
           try {
             const res = await apiFetch('/api/auth/forgot-password', {
               method: 'POST',
-              body: JSON.stringify({ email })
+              body: JSON.stringify({ email, website_hp, turnstileToken: forgotTurnstileToken })
             });
             mode = 'reset';
             render();
@@ -2167,6 +2231,8 @@
               <input id="reg-password" class="form-input" type="password" required minlength="6" autocomplete="new-password" placeholder="••••••••" value="${escapeHtml(draft.password)}" />
             </div>
           </div>
+          ${honeypotFieldHtml('reg-hp')}
+          <div id="turnstile-register" style="margin:6px 0;"></div>
           <div id="auth-inline-msg" class="hidden" role="alert"></div>
           <button type="submit" class="btn btn-primary btn-lg" id="btn-reg-submit" style="margin-top:6px;">Guardar y continuar</button>
         </form>
@@ -2175,6 +2241,11 @@
           <button type="button" class="footer-link-btn" id="btn-auth-switch-login">¿Ya tienes cuenta? Iniciar sesión</button>
         </div>
       `;
+
+      let regTurnstileToken = '';
+      mountTurnstileIfEnabled('turnstile-register', (tok) => {
+        regTurnstileToken = tok;
+      });
 
       document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
       document.getElementById('btn-auth-switch-login').addEventListener('click', () => {
@@ -2239,7 +2310,9 @@
           auth_provider: provider,
           preguntas_gratis_usadas: getFreeQuestionsUsed(),
           ownerKey: getDeviceOwnerKey(),
-          activeProfileId: state.activeProfileId
+          activeProfileId: state.activeProfileId,
+          website_hp: document.getElementById('reg-hp')?.value || '',
+          turnstileToken: regTurnstileToken
         };
 
         if (payload.nombre.length < 2) {
@@ -2429,6 +2502,7 @@
         closePaywallModal();
         launchConfetti();
         showToast('Código promocional aplicado. ¡Pack Completo activado!', 'success');
+        refreshOfflineCache(true);
         renderCurrentView();
         if (state.pendingPaywallResume) {
           const action = state.pendingPaywallResume;

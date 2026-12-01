@@ -6,7 +6,12 @@ const express = require('express');
 const { initDb } = require('./db');
 const { createApiRouter } = require('./routes');
 const { createAdminRouter } = require('./admin-routes');
-const { getAdminConfig } = require('./security');
+const {
+  getAdminConfig,
+  securityHeadersMiddleware,
+  sameOriginGuard,
+  createRateLimiter
+} = require('./security');
 const { startPushScheduler } = require('./push');
 const { verifyStripeSignature } = require('./stripe');
 const { restoreUsersFromCloud, syncUserToCloud } = require('./cloud-sync');
@@ -79,12 +84,18 @@ function createApp() {
   restoreUsersFromCloud(db).catch(() => {});
 
   const app = express();
+  app.set('trust proxy', 1);
+  app.disable('x-powered-by');
+  app.use(securityHeadersMiddleware);
 
   // Webhook oficial de Stripe (debe leer el cuerpo raw antes de express.json)
   app.post('/api/billing/webhook', express.raw({ type: 'application/json' }), (req, res) => {
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    if (!webhookSecret) {
+      return res.status(503).send('Webhook Stripe no configurado en el servidor (falta STRIPE_WEBHOOK_SECRET).');
+    }
     const sig = req.headers['stripe-signature'];
-    if (webhookSecret && !verifyStripeSignature(req.body, sig, webhookSecret)) {
+    if (!verifyStripeSignature(req.body, sig, webhookSecret)) {
       return res.status(400).send('Firma Stripe inválida.');
     }
 
@@ -130,6 +141,15 @@ function createApp() {
     res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
     res.sendFile(path.join(PUBLIC_DIR, 'manifest.json'));
   });
+
+  // Rate limit global de API + protección anti-CSRF por Origin
+  const globalApiLimiter = createRateLimiter({
+    windowMs: 60 * 1000,
+    max: 180,
+    keyPrefix: 'api-global',
+    message: 'Has superado el límite de peticiones por minuto. Espera unos segundos.'
+  });
+  app.use('/api', globalApiLimiter, sameOriginGuard);
 
   // API REST de administración exclusiva (/api/admin) y pública (/api)
   app.use('/api/admin', createAdminRouter(db));

@@ -209,7 +209,8 @@
       health.adminEnvConfigured,
       health.stripeConfigured,
       health.mailerConfigured,
-      health.cloudSyncConfigured
+      health.cloudSyncConfigured,
+      health.turnstileConfigured
     ].filter(Boolean).length;
 
     const modules = [
@@ -260,7 +261,7 @@
         color: '#334155',
         title: 'Sistema y Render',
         desc: 'Stripe, correo, nube y seguridad',
-        stat: `${healthReadyCount}/4 OK`,
+        stat: `${healthReadyCount}/5 OK`,
         alert: false
       }
     ];
@@ -1021,6 +1022,13 @@
         ok: h.cloudSyncConfigured,
         okText: 'Sincronización nube activa',
         pendingText: 'SQLite local (en Render Free se reinicia al redesplegar)'
+      },
+      {
+        title: 'Protección anti-bots (Cloudflare Turnstile)',
+        vars: 'TURNSTILE_SITE_KEY + TURNSTILE_SECRET_KEY',
+        ok: h.turnstileConfigured,
+        okText: 'Turnstile activo en formularios',
+        pendingText: 'Opcional (rate-limit + honeypot ya activos)'
       }
     ];
 
