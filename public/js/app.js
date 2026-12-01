@@ -366,9 +366,13 @@
   }
 
   function switchView(viewName) {
+    if (state.currentView === 'tools' && viewName !== 'tools' && window.CCSEExtras) {
+      CCSEExtras.stopAudioPlayback();
+    }
     state.currentView = viewName;
-    ['home', 'simulacro', 'stats', 'settings'].forEach((v) => {
-      document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+    ['home', 'simulacro', 'tools', 'stats', 'settings'].forEach((v) => {
+      const el = document.getElementById(`view-${v}`);
+      if (el) el.classList.toggle('hidden', v !== viewName);
     });
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.nav === viewName);
@@ -381,8 +385,22 @@
     if (!state.dashboard) return;
     if (state.currentView === 'home') renderHomeView();
     else if (state.currentView === 'simulacro') renderSimulacroView();
+    else if (state.currentView === 'tools') renderToolsViewWrapper();
     else if (state.currentView === 'stats') renderStatsView();
     else if (state.currentView === 'settings') renderSettingsView();
+  }
+
+  function renderToolsViewWrapper() {
+    const container = document.getElementById('view-tools');
+    if (!container || !window.CCSEExtras) return;
+    CCSEExtras.renderToolsView(container, {
+      isPremium: isPremiumUser,
+      apiFetch,
+      showToast,
+      openPaywall: (trigger) => openPaywallModal(trigger),
+      startSession: (mode, tarea) => startSession(mode, tarea),
+      getProfiles: () => state.profiles
+    });
   }
 
   // ================= INSTALL BANNER HELPERS =================
@@ -477,6 +495,67 @@
     `;
   }
 
+  function renderPredictorCardHtml(pred) {
+    if (!pred) return '';
+    const statusBadgeMap = {
+      apto: { cls: 'badge-success', text: 'Proyección: APTO' },
+      cerca: { cls: 'badge-amber', text: 'Cerca del APTO' },
+      riesgo: { cls: 'badge-danger', text: 'Refuerzo necesario' },
+      inicio: { cls: 'badge-neutral', text: 'Sin diagnóstico aún' }
+    };
+    const badge = statusBadgeMap[pred.status] || statusBadgeMap.inicio;
+    const scoreColor =
+      pred.status === 'apto'
+        ? 'var(--success)'
+        : pred.status === 'cerca'
+        ? 'var(--amber)'
+        : pred.status === 'riesgo'
+        ? 'var(--danger)'
+        : 'var(--primary)';
+
+    let countdownHtml = `<span class="muted">${ico('calendar', 14)} Define tu fecha oficial de examen para calcular tu ritmo diario.</span>`;
+    if (pred.exam_date && pred.days_remaining !== null) {
+      if (pred.days_remaining > 0) {
+        countdownHtml = `
+          <span>
+            ${ico('calendar', 14)} <strong>Faltan ${pred.days_remaining} ${pred.days_remaining === 1 ? 'día' : 'días'}</strong> para tu examen
+            ${pred.recommended_daily_pace ? ` · Ritmo sugerido: <strong>${pred.recommended_daily_pace} preg./día</strong>` : ''}
+          </span>
+        `;
+      } else if (pred.days_remaining === 0) {
+        countdownHtml = `<span>${ico('calendar', 14)} <strong>¡Tu examen es hoy!</strong> Repasa la Chuleta Express en Estudio+.</span>`;
+      } else {
+        countdownHtml = `<span class="muted">${ico('calendar', 14)} Fecha de examen pasada (${pred.exam_date}). Actualízala si tienes nueva convocatoria.</span>`;
+      }
+    }
+
+    return `
+      <div class="card section-gap predictor-card status-${pred.status}">
+        <div class="predictor-top">
+          <div>
+            <span class="badge ${badge.cls}" style="margin-bottom:6px;">${ico('shield', 12)} ${badge.text}</span>
+            <h2 class="section-title" style="display:block;">Predictor de Aprobado CCSE</h2>
+            <p class="muted" style="margin:3px 0 0; font-size:0.83rem;">${escapeHtml(pred.recommendation)}</p>
+          </div>
+          <div class="predictor-metrics">
+            <div style="text-align:right;">
+              <div class="predictor-score" style="color:${scoreColor};">${pred.estimated_score}/25</div>
+              <div class="muted" style="font-size:0.74rem; font-weight:700;">Probabilidad: ${pred.pass_probability}%</div>
+            </div>
+          </div>
+        </div>
+        <div class="exam-date-row">
+          <div>${countdownHtml}</div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <label for="exam-date-input" class="sr-only">Fecha de examen</label>
+            <input type="date" id="exam-date-input" class="form-input" style="width:auto; padding:6px 10px; font-size:0.8rem;" value="${escapeHtml(pred.exam_date || '')}" />
+            <button class="btn btn-secondary btn-sm" id="btn-save-exam-date">Guardar</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   // ================= VIEW 1: HOME & SKILL TREE =================
   function renderHomeView() {
     const container = document.getElementById('view-home');
@@ -529,6 +608,8 @@
           </button>
         </div>
       </div>
+
+      ${renderPredictorCardHtml(state.dashboard.predictor)}
 
       <div class="quick-cards-row">
         <button class="action-tile" id="btn-launch-review">
@@ -621,6 +702,23 @@
     const stripUpgradeBtn = document.getElementById('btn-strip-upgrade');
     if (stripUpgradeBtn) stripUpgradeBtn.addEventListener('click', () => openPaywallModal('upgrade'));
 
+    const saveExamBtn = document.getElementById('btn-save-exam-date');
+    if (saveExamBtn) {
+      saveExamBtn.addEventListener('click', async () => {
+        const val = document.getElementById('exam-date-input').value || null;
+        try {
+          await apiFetch(`/api/profiles/${state.activeProfileId}`, {
+            method: 'PUT',
+            body: JSON.stringify({ exam_date: val })
+          });
+          showToast(val ? `Fecha de examen guardada (${val}).` : 'Fecha de examen eliminada.', 'success');
+          await loadDashboard();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    }
+
     const bannerInstallBtn = document.getElementById('btn-banner-install');
     if (bannerInstallBtn) {
       bannerInstallBtn.addEventListener('click', async () => {
@@ -712,7 +810,12 @@
                         </div>
                         <span class="muted" style="font-size:0.8rem;">${dateLabel} · Duración: ${formatDuration(s.duration_seconds || 0)}</span>
                       </div>
-                      <span class="badge badge-cobalt">+${s.xp_earned} XP</span>
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="badge badge-cobalt">+${s.xp_earned} XP</span>
+                        <button class="btn btn-secondary btn-sm btn-hist-diploma" data-sim-idx="${s.id}" title="Descargar o compartir diploma">
+                          ${ico('share', 14)} Diploma
+                        </button>
+                      </div>
                     </div>
                   `;
                 })
@@ -722,6 +825,21 @@
     `;
 
     document.getElementById('btn-start-simulacro').addEventListener('click', () => startSession('simulacro'));
+    container.querySelectorAll('.btn-hist-diploma').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const simItem = recentSimulacros.find((x) => x.id === Number(btn.dataset.simIdx));
+        if (!simItem || !window.CCSEExtras) return;
+        const result = await CCSEExtras.shareOrDownloadDiploma({
+          profileName: state.dashboard.profile.name,
+          correctAnswers: simItem.correct_answers,
+          totalQuestions: simItem.total_questions,
+          passed: simItem.passed,
+          durationSeconds: simItem.duration_seconds,
+          breakdown: simItem.breakdown
+        });
+        showToast(result === 'shared' ? 'Diploma compartido.' : 'Informe PNG descargado.', 'success');
+      });
+    });
   }
 
   // ================= VIEW 3: PROGRESO / STATS =================
@@ -2253,6 +2371,11 @@
             <button class="btn btn-secondary" id="btn-summary-repeat">
               ${ico('refresh', 16)} ${isSim ? 'Repetir simulacro' : 'Nueva lección rápida'}
             </button>
+            ${
+              isSim
+                ? `<button class="btn btn-success" id="btn-summary-diploma">${ico('share', 16)} Compartir / Descargar Diploma</button>`
+                : ''
+            }
           </div>
         </div>
 
@@ -2300,6 +2423,20 @@
     document.getElementById('btn-summary-repeat').addEventListener('click', () => {
       startSession(isSim ? 'simulacro' : 'quick');
     });
+    const diplomaBtn = document.getElementById('btn-summary-diploma');
+    if (diplomaBtn && window.CCSEExtras) {
+      diplomaBtn.addEventListener('click', async () => {
+        const result = await CCSEExtras.shareOrDownloadDiploma({
+          profileName: state.dashboard?.profile?.name || 'Estudiante CCSE',
+          correctAnswers,
+          totalQuestions,
+          passed,
+          durationSeconds,
+          breakdown
+        });
+        showToast(result === 'shared' ? 'Diploma compartido.' : 'Informe PNG descargado.', 'success');
+      });
+    }
     arena.querySelectorAll('.btn-review-img').forEach((btn) => {
       btn.addEventListener('click', () => openLightbox(btn.dataset.src, btn.dataset.alt));
     });
@@ -2424,6 +2561,17 @@
     await loadInitialData();
 
     const params = new URLSearchParams(window.location.search);
+    const checkoutState = params.get('checkout');
+    if (checkoutState === 'success') {
+      window.history.replaceState({}, '', '/');
+      await loadSavedUser();
+      renderCurrentView();
+      showToast('Pago completado. Verificando activación del Pack Completo...', 'success');
+    } else if (checkoutState === 'cancel') {
+      window.history.replaceState({}, '', '/');
+      showToast('Pago cancelado. Puedes desbloquear el Pack Completo cuando quieras.', 'info');
+    }
+
     const launch = params.get('launch');
     if (launch === 'quick' || launch === 'simulacro' || launch === 'review') {
       window.history.replaceState({}, '', '/');

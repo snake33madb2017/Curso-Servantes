@@ -138,6 +138,12 @@ function initDb(customPath) {
     CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
   `);
 
+  // Migración segura para añadir `exam_date` en bases de datos existentes
+  const profileCols = db.prepare('PRAGMA table_info(profiles)').all().map((c) => c.name);
+  if (!profileCols.includes('exam_date')) {
+    db.exec('ALTER TABLE profiles ADD COLUMN exam_date TEXT DEFAULT NULL');
+  }
+
   if (!customPath) {
     dbInstance = db;
   }

@@ -6,6 +6,8 @@ const express = require('express');
 const { initDb } = require('./db');
 const { createApiRouter } = require('./routes');
 const { startPushScheduler } = require('./push');
+const { verifyStripeSignature } = require('./stripe');
+const { restoreUsersFromCloud, syncUserToCloud } = require('./cloud-sync');
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -82,8 +84,48 @@ function createApp() {
   const db = initDb();
   ensureQuestionsLoaded(db);
   ensureDefaultProfile(db);
+  restoreUsersFromCloud(db).catch(() => {});
 
   const app = express();
+
+  // Webhook oficial de Stripe (debe leer el cuerpo raw antes de express.json)
+  app.post('/api/billing/webhook', express.raw({ type: 'application/json' }), (req, res) => {
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    const sig = req.headers['stripe-signature'];
+    if (webhookSecret && !verifyStripeSignature(req.body, sig, webhookSecret)) {
+      return res.status(400).send('Firma Stripe inválida.');
+    }
+
+    try {
+      const event = JSON.parse(req.body.toString('utf8'));
+      if (event.type === 'checkout.session.completed') {
+        const session = event.data?.object || {};
+        if (session.payment_status === 'paid') {
+          const userId = Number(session.client_reference_id || session.metadata?.user_id || 0);
+          const email = String(session.customer_email || session.customer_details?.email || session.metadata?.email || '')
+            .trim()
+            .toLowerCase();
+
+          let updatedRow = null;
+          if (userId) {
+            db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(userId);
+            updatedRow = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+          } else if (email) {
+            db.prepare('UPDATE users SET is_premium = 1 WHERE email = ?').run(email);
+            updatedRow = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+          }
+          if (updatedRow) {
+            syncUserToCloud(updatedRow);
+            console.log(`💳 Pago 14,99 € confirmado por Stripe Webhook → usuario #${updatedRow.id} desbloqueado.`);
+          }
+        }
+      }
+      res.json({ received: true });
+    } catch (err) {
+      res.status(400).send(`Webhook error: ${err.message}`);
+    }
+  });
+
   app.use(express.json({ limit: '2mb' }));
 
   // Evitar caché agresivo del Service Worker para asegurar actualizaciones limpias

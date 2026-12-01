@@ -1,4 +1,4 @@
-const APP_CACHE = 'ccse-studio-shell-v5';
+const APP_CACHE = 'ccse-studio-shell-v6';
 const IMAGES_CACHE = 'ccse-studio-images-v3';
 const API_CACHE = 'ccse-studio-api-v1';
 
@@ -10,6 +10,7 @@ const APP_SHELL_ASSETS = [
   '/js/icons.js',
   '/js/offline-db.js',
   '/js/charts.js',
+  '/js/studio-extras.js',
   '/js/app.js',
   '/icons/icon-192.png',
   '/icons/icon-512.png',

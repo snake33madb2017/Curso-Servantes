@@ -11,6 +11,8 @@ const {
 } = require('./db');
 const { TAREAS, DAILY_GOALS, SIMULACRO_CONFIG, XP_RULES } = require('./constants');
 const { ensureVapidKeys, sendNotificationToProfile } = require('./push');
+const { isStripeConfigured, createStripeCheckoutSession } = require('./stripe');
+const { isCloudSyncEnabled, syncUserToCloud } = require('./cloud-sync');
 
 const IMAGES_DIR = path.join(__dirname, '..', 'public', 'images', 'ccse');
 const SUPPORTED_IMG_EXTS = new Set(['.svg', '.webp', '.png', '.jpg', '.jpeg']);
@@ -63,6 +65,7 @@ function getProfileSummary(db, profileRow) {
     last_goal_completed_date: profileRow.last_goal_completed_date,
     notification_enabled: Boolean(profileRow.notification_enabled),
     notification_time: profileRow.notification_time || '17:30',
+    exam_date: profileRow.exam_date || null,
     push_subscribed: (subCountRow ? subCountRow.c : 0) > 0,
     today: {
       date: today,
@@ -473,6 +476,12 @@ function createApiRouter(db) {
       req.body.notification_time !== undefined
         ? String(req.body.notification_time).trim()
         : existing.notification_time;
+    const examDate =
+      req.body.exam_date !== undefined
+        ? req.body.exam_date && /^\d{4}-\d{2}-\d{2}$/.test(String(req.body.exam_date).trim())
+          ? String(req.body.exam_date).trim()
+          : null
+        : existing.exam_date;
 
     if (name.length < 1 || name.length > 32) {
       return res.status(400).json({ error: 'El nombre debe tener entre 1 y 32 caracteres.' });
@@ -480,9 +489,9 @@ function createApiRouter(db) {
 
     db.prepare(`
       UPDATE profiles
-      SET name = ?, avatar = ?, color = ?, daily_goal_questions = ?, notification_enabled = ?, notification_time = ?
+      SET name = ?, avatar = ?, color = ?, daily_goal_questions = ?, notification_enabled = ?, notification_time = ?, exam_date = ?
       WHERE id = ?
-    `).run(name, avatar, color, dailyGoal, notificationEnabled, notificationTime, id);
+    `).run(name, avatar, color, dailyGoal, notificationEnabled, notificationTime, examDate, id);
 
     const updated = db.prepare('SELECT * FROM profiles WHERE id = ?').get(id);
     res.json({ profile: getProfileSummary(db, updated) });
@@ -604,22 +613,87 @@ function createApiRouter(db) {
         breakdown: s.breakdown_json ? JSON.parse(s.breakdown_json) : null
       }));
 
-    // Progreso global del banco
+    // Progreso global del banco + Predictor APTO ponderado (10/3/2/3/7)
     const totalBank = tareas.reduce((acc, t) => acc + t.total_questions, 0);
     const totalMastered = tareas.reduce((acc, t) => acc + t.mastered_questions, 0);
     const totalAttemptsRow = db
       .prepare('SELECT COALESCE(SUM(attempts), 0) as a, COALESCE(SUM(correct_count), 0) as c FROM user_question_progress WHERE profile_id = ?')
       .get(profileId);
 
+    // Calcular nota estimada sobre 25 ponderada por los pesos oficiales del examen CCSE
+    let weightedExpected = 0;
+    let totalSeen = 0;
+    for (const t of tareas) {
+      totalSeen += t.seen_questions;
+      const seenRatio = t.total_questions > 0 ? t.seen_questions / t.total_questions : 0;
+      const accRate = t.accuracy_pct !== null ? t.accuracy_pct / 100 : 0.34;
+      // Mezcla realista: precisión demostrada en preguntas vistas + probabilidad base (33%) en no vistas
+      const effectiveProb = accRate * Math.min(1, seenRatio * 1.6 + 0.15) + 0.34 * Math.max(0, 1 - (seenRatio * 1.6 + 0.15));
+      weightedExpected += t.pesoSimulacro * effectiveProb;
+    }
+
+    const estimatedScore = totalAttemptsRow.a === 0 ? 0 : Math.min(25, Math.max(0, Math.round(weightedExpected)));
+    const passProbability =
+      totalAttemptsRow.a === 0
+        ? 0
+        : Math.min(99, Math.max(5, Math.round(100 / (1 + Math.exp(-(weightedExpected - 14.5) * 0.55)))));
+
+    let predStatus = 'inicio';
+    if (totalAttemptsRow.a > 0) {
+      if (estimatedScore >= 17) predStatus = 'apto';
+      else if (estimatedScore >= 14) predStatus = 'cerca';
+      else predStatus = 'riesgo';
+    }
+
+    let daysRemaining = null;
+    let recommendedDailyPace = null;
+    if (profile.exam_date) {
+      const todayMs = new Date(`${getLocalDateString()}T00:00:00`).getTime();
+      const targetMs = new Date(`${profile.exam_date}T00:00:00`).getTime();
+      daysRemaining = Math.ceil((targetMs - todayMs) / (1000 * 60 * 60 * 24));
+      const remainingQuestions = Math.max(0, totalBank - totalMastered);
+      if (daysRemaining > 0) {
+        recommendedDailyPace = Math.max(10, Math.min(40, Math.ceil((remainingQuestions * 1.3) / daysRemaining)));
+      }
+    }
+
+    let recommendation = 'Completa tu primera sesión de 3 minutos para calcular tu proyección oficial sobre 25.';
+    if (totalAttemptsRow.a > 0) {
+      if (predStatus === 'apto') {
+        recommendation = weakestTarea
+          ? `Proyección sólida de APTO (~${estimatedScore}/25). Refuerza ${weakestTarea.codigo} (${weakestTarea.nombreCorto}) para superar el 90% de seguridad.`
+          : `Proyección sólida de APTO (~${estimatedScore}/25). Mantén tu ritmo diario hasta el examen.`;
+      } else if (predStatus === 'cerca') {
+        recommendation = weakestTarea
+          ? `Estás muy cerca del mínimo oficial (15/25). Practica ${weakestTarea.codigo} para asegurar el APTO.`
+          : 'Estás muy cerca del aprobado. Haz un repaso inteligente hoy.';
+      } else {
+        recommendation = weakestTarea
+          ? `Aún necesitas consolidar el temario (~${estimatedScore}/25). Empieza reforzando ${weakestTarea.codigo} (${weakestTarea.nombreCorto}).`
+          : 'Continúa practicando a diario para subir tu nota proyectada por encima de 15/25.';
+      }
+    }
+
     res.json({
       profile,
       summary: {
         total_questions: totalBank,
+        seen_questions: totalSeen,
         mastered_questions: totalMastered,
         overall_mastery_pct: totalBank > 0 ? Math.round((totalMastered / totalBank) * 100) : 0,
         global_accuracy_pct:
           totalAttemptsRow.a > 0 ? Math.round((totalAttemptsRow.c / totalAttemptsRow.a) * 100) : 0,
         total_attempts: totalAttemptsRow.a
+      },
+      predictor: {
+        estimated_score: estimatedScore,
+        passing_score: SIMULACRO_CONFIG.passingScore,
+        pass_probability: passProbability,
+        status: predStatus,
+        recommendation,
+        exam_date: profile.exam_date,
+        days_remaining: daysRemaining,
+        recommended_daily_pace: recommendedDailyPace
       },
       tareas,
       weakestTarea,
@@ -918,6 +992,7 @@ function createApiRouter(db) {
         WHERE id = ?
       `).run(nombre, apellidos, telefono, authProvider, mergedUsed, existing.id);
       const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(existing.id);
+      syncUserToCloud(updated);
       return res.json({ user: formatUser(updated), existing: true });
     }
 
@@ -929,6 +1004,7 @@ function createApiRouter(db) {
       .run(nombre, apellidos, email, telefono, authProvider, guestUsed);
 
     const created = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
+    syncUserToCloud(created);
     res.status(201).json({ user: formatUser(created), existing: false });
   });
 
@@ -986,12 +1062,28 @@ function createApiRouter(db) {
     });
   });
 
-  // Pasarela de pago lista (Stripe Payment Link / Redsys vía env var) + resumen del Pack Completo 14,99 €
-  router.post('/billing/checkout', (req, res) => {
+  // Pasarela de pago real (Stripe Checkout API o Payment Link) + resumen del Pack Completo 14,99 €
+  router.post('/billing/checkout', async (req, res) => {
     const userId = req.body.userId ? Number(req.body.userId) : null;
     const user = userId ? db.prepare('SELECT * FROM users WHERE id = ?').get(userId) : null;
-    const paymentLink = process.env.STRIPE_PAYMENT_LINK || process.env.PAYMENT_GATEWAY_URL || null;
 
+    if (isStripeConfigured()) {
+      try {
+        const origin = `${req.protocol}://${req.get('host')}`;
+        const session = await createStripeCheckoutSession({ user, origin });
+        return res.json({
+          gatewayConfigured: true,
+          provider: 'stripe_checkout',
+          checkoutUrl: session.url,
+          sessionId: session.id,
+          priceEur: PACK_PRICE_EUR
+        });
+      } catch (err) {
+        return res.status(502).json({ error: `No se pudo iniciar Stripe Checkout: ${err.message}` });
+      }
+    }
+
+    const paymentLink = process.env.STRIPE_PAYMENT_LINK || process.env.PAYMENT_GATEWAY_URL || null;
     if (paymentLink) {
       const separator = paymentLink.includes('?') ? '&' : '?';
       const checkoutUrl = user
@@ -999,6 +1091,7 @@ function createApiRouter(db) {
         : paymentLink;
       return res.json({
         gatewayConfigured: true,
+        provider: 'payment_link',
         checkoutUrl,
         priceEur: PACK_PRICE_EUR
       });
@@ -1007,9 +1100,10 @@ function createApiRouter(db) {
     res.json({
       gatewayConfigured: false,
       checkoutUrl: null,
+      cloudPersistence: isCloudSyncEnabled(),
       priceEur: PACK_PRICE_EUR,
       product: 'CCSE Studio — Pack Completo (Pago único, sin mensualidades)',
-      message: 'Pasarela lista para conectar (configura STRIPE_PAYMENT_LINK o PAYMENT_GATEWAY_URL en las variables de entorno, o usa el botón/código de prueba local).'
+      message: 'Pasarela Stripe lista para conectar (añade STRIPE_SECRET_KEY o STRIPE_PAYMENT_LINK en Render, o usa el modo prueba local abajo).'
     });
   });
 
@@ -1036,6 +1130,7 @@ function createApiRouter(db) {
 
     db.prepare('UPDATE users SET is_premium = 1 WHERE id = ?').run(userId);
     const updated = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
+    syncUserToCloud(updated);
 
     res.json({
       unlocked: true,

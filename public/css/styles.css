@@ -1459,8 +1459,8 @@ kbd {
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
 }
 
 .mobile-nav-btn {
@@ -1844,6 +1844,318 @@ kbd {
 @media (min-width: 540px) {
   .form-grid-2 {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ================= PREDICTOR APTO + CUENTA ATRÁS ================= */
+.predictor-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+}
+
+.predictor-card.status-apto {
+  border-left-color: var(--success);
+}
+
+.predictor-card.status-cerca {
+  border-left-color: var(--amber);
+}
+
+.predictor-card.status-riesgo {
+  border-left-color: var(--accent);
+}
+
+.predictor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.predictor-metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.predictor-score {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.exam-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+/* ================= HERRAMIENTAS ESTUDIO+ ================= */
+.tools-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.tools-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.84rem;
+  transition: all 0.15s ease;
+}
+
+.tools-tab.active {
+  background: var(--primary);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+
+/* Audio Mode */
+.audio-controls-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.audio-select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.audio-player-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.audio-answer-reveal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--success);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 16px;
+  opacity: 0.22;
+  filter: blur(3px);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.audio-answer-reveal.visible {
+  opacity: 1;
+  filter: none;
+}
+
+.audio-transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Interactive Spain Cartogram Map */
+.spain-cartogram {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  background: #edf3f9;
+  border: 1px solid #d5e1ee;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.region-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 54px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: var(--tile-tone, var(--primary));
+  color: #ffffff;
+  text-align: center;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.region-tile:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.region-tile.selected {
+  box-shadow: 0 0 0 3px #0f172a;
+  transform: scale(1.03);
+}
+
+.region-tile.quiz-ok {
+  background: var(--success) !important;
+  box-shadow: 0 0 0 3px #0f172a;
+}
+
+.region-tile.quiz-fail {
+  background: var(--danger) !important;
+}
+
+.region-code {
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.region-short {
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.region-detail-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.region-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.map-quiz-banner {
+  background: var(--primary-soft);
+  border: 1px solid #cddbee;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.map-quiz-banner.ok {
+  background: var(--success-soft);
+  border-color: #a9dbc6;
+  color: var(--success-dark);
+}
+
+.map-quiz-banner.fail {
+  background: var(--danger-soft);
+  border-color: #eebcc3;
+  color: var(--danger-dark);
+}
+
+/* Flashcards Chuleta Express */
+.flashcard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 210px;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-strong);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.flashcard.is-flipped {
+  border-color: var(--success);
+  background: linear-gradient(180deg, #ffffff 0%, #eff8f4 100%);
+}
+
+.flashcard-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.flashcard-body {
+  padding: 20px 4px;
+  text-align: center;
+}
+
+.flashcard-question {
+  font-size: clamp(1.12rem, 3.2vw, 1.38rem);
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.flashcard-answer {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.flashcard-hint {
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.flashcard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .tools-tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .audio-controls-row {
+    grid-template-columns: 1.6fr 1fr 0.8fr;
+  }
+
+  .region-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .region-short {
+    font-size: 0.72rem;
   }
 }
 

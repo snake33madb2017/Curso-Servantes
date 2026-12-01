@@ -24,6 +24,16 @@ const {
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const RAW_DIR = path.join(DATA_DIR, 'raw');
+const EXPLANATIONS_FILE = path.join(DATA_DIR, 'explicaciones_ccse_2026.json');
+
+function loadExplanationsMap() {
+  if (!fs.existsSync(EXPLANATIONS_FILE)) return {};
+  try {
+    return JSON.parse(fs.readFileSync(EXPLANATIONS_FILE, 'utf8'));
+  } catch {
+    return {};
+  }
+}
 
 function resolveInputPath() {
   const arg = process.argv.find((a) => a.startsWith('--input='));
@@ -285,13 +295,17 @@ function main() {
     process.exit(1);
   }
 
-  // Deduplicate by ID (keeping latest) & validate
+  // Deduplicate by ID (keeping latest), enrich explanations & validate
+  const explanationsMap = loadExplanationsMap();
   const seenIds = new Set();
   const validQuestions = [];
   const allErrors = [];
 
   for (let i = 0; i < parsed.length; i++) {
     const q = parsed[i];
+    if (!q.explicacion_corta && explanationsMap[String(q.id)]) {
+      q.explicacion_corta = explanationsMap[String(q.id)];
+    }
     if (seenIds.has(q.id)) {
       allErrors.push(`Pregunta #${q.id}: ID duplicado en el archivo de entrada.`);
       continue;

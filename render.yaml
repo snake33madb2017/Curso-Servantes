@@ -11,3 +11,13 @@ services:
         value: production
       - key: TZ
         value: Europe/Madrid
+      # Opcional para cobro real con Stripe (14,99 € pago único):
+      # - key: STRIPE_SECRET_KEY
+      #   sync: false
+      # - key: STRIPE_WEBHOOK_SECRET
+      #   sync: false
+      # Opcional para persistencia en la nube (Supabase):
+      # - key: SUPABASE_URL
+      #   sync: false
+      # - key: SUPABASE_SERVICE_KEY
+      #   sync: false
