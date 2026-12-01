@@ -270,7 +270,7 @@
       <header class="cms-header">
         <div class="cms-header-inner">
           <div class="cms-brand">
-            <span class="brand-mark" style="width:32px; height:32px; background:rgba(255,255,255,0.16);">${ico('brand', 17)}</span>
+            <span class="brand-mark">${ico('brand', 16)}</span>
             <span>CCSE Studio</span>
             <span class="cms-brand-badge">CMS · Mesa de Ayuda</span>
           </div>

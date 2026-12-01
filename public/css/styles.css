@@ -1,50 +1,50 @@
 :root {
-  --bg: #f5f7fa;
-  --bg-subtle: #ebeff5;
-  --surface: #ffffff;
-  --surface-hover: #f8fafc;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --ring-track: #e6ebf2;
+  --bg: #F7F7F5;
+  --bg-subtle: #F0F0EC;
+  --surface: #FFFFFF;
+  --surface-hover: #FAFAFA;
+  --border: #E4E4DF;
+  --border-strong: #CECEC7;
+  --ring-track: #E8E8E3;
 
-  --ink: #0f172a;
-  --ink-soft: #334155;
-  --muted: #64748b;
+  --ink: #111827;
+  --ink-soft: #374151;
+  --muted: #6B7280;
 
-  --primary: #1b365d;
-  --primary-dark: #112440;
-  --primary-soft: #edf2f8;
+  --primary: #152238;
+  --primary-dark: #0D1726;
+  --primary-soft: #EEF1F6;
 
-  --accent: #8b2635;
-  --accent-soft: #f9ecee;
+  --accent: #8C2D38;
+  --accent-soft: #FAF0F1;
 
-  --success: #1e6b52;
-  --success-dark: #144d3a;
-  --success-soft: #e8f4ef;
+  --success: #1D5E46;
+  --success-dark: #144734;
+  --success-soft: #EDF5F1;
 
-  --danger: #b42336;
-  --danger-dark: #8c1a29;
-  --danger-soft: #fdf0f2;
+  --danger: #9B2C38;
+  --danger-dark: #7A1F2A;
+  --danger-soft: #FAF0F1;
 
-  --amber: #a67c2e;
-  --amber-soft: #fbf5e8;
+  --amber: #8F6A28;
+  --amber-soft: #FBF6EC;
 
-  --cobalt: #1b365d;
-  --cobalt-soft: #edf2f8;
+  --cobalt: #152238;
+  --cobalt-soft: #EEF1F6;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 11px;
   --radius-pill: 999px;
 
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.09);
-  --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.16);
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.035);
+  --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.045);
+  --shadow-md: 0 8px 20px rgba(17, 24, 39, 0.07);
+  --shadow-lg: 0 18px 40px rgba(17, 24, 39, 0.14);
 
-  --header-h: 62px;
-  --nav-h: 66px;
-  --max-w: 980px;
+  --header-h: 60px;
+  --nav-h: 64px;
+  --max-w: 960px;
 }
 
 *,
@@ -2455,4 +2455,245 @@ kbd {
   .showcase-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* ================= EDITORIAL EUROPEO SOBRIO — REFINAMIENTO CORPORATIVO ================= */
+.brand {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.stat-pill,
+.stat-pill.streak,
+.stat-pill.xp {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.78rem;
+  border-radius: 6px;
+}
+
+.stat-pill.streak .ico { color: var(--amber); }
+.stat-pill.xp .ico { color: var(--primary); }
+
+.profile-pill {
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.desktop-nav-btn {
+  font-weight: 500;
+  font-size: 0.87rem;
+}
+
+.desktop-nav-btn.active {
+  background: var(--bg);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.hero-card {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.hero-greeting {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.section-title {
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+.btn-primary,
+.btn-success {
+  box-shadow: none;
+}
+
+.badge {
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-soft);
+}
+
+.badge-primary,
+.badge-cobalt {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--primary);
+}
+
+.badge-success {
+  background: var(--success-soft);
+  border-color: #CDE3D8;
+  color: var(--success);
+}
+
+.badge-amber {
+  background: var(--amber-soft);
+  border-color: #E7D5B0;
+  color: var(--amber);
+}
+
+.badge-danger {
+  background: var(--danger-soft);
+  border-color: #E5C5C9;
+  color: var(--danger);
+}
+
+.plan-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.plan-strip.is-premium {
+  background: var(--surface);
+  border-color: #C7DFD3;
+}
+
+.teaser-card {
+  border-top: 1px solid var(--border);
+}
+
+.teaser-question {
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.teaser-opt {
+  border-width: 1px;
+  border-color: var(--border-strong);
+  font-weight: 500;
+}
+
+.teaser-opt:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.teaser-opt-key {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.predictor-card {
+  border-left: 1px solid var(--border);
+}
+
+.predictor-card.status-apto,
+.predictor-card.status-cerca,
+.predictor-card.status-riesgo {
+  border-left: 1px solid var(--border);
+}
+
+.predictor-score {
+  font-weight: 700;
+}
+
+/* Iconos arquitectónicos monocromáticos (sin arcoíris pastel) */
+.showcase-ico,
+.tile-icon {
+  background: var(--bg) !important;
+  color: var(--primary) !important;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.showcase-tile {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+}
+
+.showcase-tile:hover {
+  border-color: var(--border-strong);
+  background: var(--bg);
+  transform: none;
+}
+
+.showcase-text strong,
+.tile-title,
+.skill-title {
+  font-weight: 600;
+}
+
+.action-tile {
+  border-radius: var(--radius-md);
+  border-color: var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.action-tile:hover {
+  border-color: var(--border-strong);
+  transform: none;
+}
+
+.skill-node {
+  border-radius: var(--radius-md);
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.skill-node.is-weak {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.install-banner {
+  border: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.mobile-nav {
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--border);
+}
+
+.mobile-nav-btn {
+  font-weight: 500;
+}
+
+.mobile-nav-btn.active {
+  background: transparent;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.paywall-price-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.paywall-price {
+  font-weight: 700;
 }
